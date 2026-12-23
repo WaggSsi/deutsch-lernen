@@ -312,6 +312,7 @@
         const k = opt.err || F[card.f].err;
         r.e[k] = (r.e[k] || 0) + 1;
       }
+      r.f = g === 1 ? 0 : 1;
       this.P[card.id] = r;
       const d = this.day();
       d.n++;
@@ -904,7 +905,7 @@
       if (days[TODAY(d)] && days[TODAY(d)].n) streak++;
       else break;
     }
-    const h = React.createElement, plan = Lernplan.today(), left = newLeft(), [gd, gn] = Grammatik.progress(), wrong = E.cards.filter((x) => P[x.id] && P[x.id].w > 0).length;
+    const h = React.createElement, plan = Lernplan.today(), left = newLeft(), [gd, gn] = Grammatik.progress(), wrong = E.cards.filter((x) => P[x.id] && P[x.id].w > 0), open = wrong.filter((x) => SRS.open(P[x.id])).length;
     const Task = ({ ok, name, note, label, run }) => h("li", { className: ok ? "ok" : "" }, h("span", { className: "tick" + (ok ? " on" : ""), "aria-hidden": "true" }, ok ? "✓" : ""), h("span", null, h("b", null, name), h("small", null, note)), label && h("button", { type: "button", className: "btn ghost", onClick: run }, label));
     const Area = ({ ic, name, note, a, n: m, run }) => h("li", null, h("button", { type: "button", onClick: run }, h("i", null, h(Ic, { n: ic })), h("b", null, name), h("small", null, note), m > 0 && h("span", { className: "bar", "aria-hidden": "true" }, h("i", { style: { width: 100 * a / m + "%" } }))));
     return h("section", { className: "page home" },
@@ -916,7 +917,7 @@
       h("ul", { className: "tasks" },
         h(Task, { ok: !S.due, name: "Ôn từ đến hạn", note: S.due ? `${fmt(S.due)} thẻ cần ôn` : n ? "Không còn thẻ nào đến hạn" : "Chưa có thẻ nào cần ôn", label: S.due ? "Ôn tập" : null, run: () => go("wiederholen") }),
         h(Task, { ok: !left, name: "Học từ mới", note: left ? `Còn ${left} trong mục tiêu ${store.set.newPerDay} từ` : `Đã đủ mục tiêu ${store.set.newPerDay} từ`, label: left ? "Học từ" : null, run: () => start({ mode: "devi" }) }),
-        wrong > 0 && h(Task, { ok: false, name: "Sửa lỗi sai", note: `${fmt(wrong)} thẻ trong sổ lỗi`, label: "Xem lỗi", run: () => go("fehler") })),
+        wrong.length > 0 && h(Task, { ok: !open, name: "Sửa lỗi sai", note: open ? `${fmt(open)} thẻ cần sửa` : "Đã sửa hết lỗi", label: open ? "Sửa lỗi" : null, run: () => go("fehler") })),
       h("h2", null, "Bạn muốn học gì?"),
       h("ul", { className: "areas" },
         h(Area, { ic: "gram", name: "Ngữ pháp", note: `${gd}/${gn} chủ điểm`, a: gd, n: gn, run: () => go("grammatik") }),
@@ -1046,15 +1047,14 @@
   function Errors({ start, show }) {
     useStore();
     const E = APP.E;
-    const [cat, setCat] = useState(null);
-    const L = E.cards.map((c) => ({ c, r: store.P[c.id] })).filter((x) => x.r && x.r.w > 0);
-    const often = L.filter((x) => x.r.w >= 2 || x.r.s === "x");
+    const [cat, setCat] = useState(null), [tab, setTab] = useState("open");
+    const all = E.cards.map((c) => ({ c, r: store.P[c.id] })).filter((x) => x.r && x.r.w > 0), todo = all.filter((x) => SRS.open(x.r)), fixed = all.filter((x) => !SRS.open(x.r)), L = tab === "open" ? todo : fixed;
     const n = (k) => L.filter((x) => x.r.e && x.r.e[k]);
-    const cur = (cat ? n(cat) : often.length ? often : L).sort((a, b) => b.r.w - a.r.w || b.r.t - a.r.t);
-    return /* @__PURE__ */ React.createElement("section", { className: "page" }, /* @__PURE__ */ React.createElement("h1", null, "Fehlerliste"), /* @__PURE__ */ React.createElement("p", { className: "lead" }, L.length ? `${fmt(L.length)} thẻ từng trả lời sai, ${fmt(often.length)} thẻ sai từ hai lần hoặc đang học lại.` : "Sổ tay lỗi sai còn trống. Thẻ bạn trả lời sai sẽ tự vào đây, kèm loại lỗi."), /* @__PURE__ */ React.createElement("ul", { className: "tiles" }, Object.keys(ERR).map((k) => {
+    const cur = (cat ? n(cat) : [...L]).sort((a, b) => b.r.w - a.r.w || b.r.t - a.r.t);
+    return /* @__PURE__ */ React.createElement("section", { className: "page" }, /* @__PURE__ */ React.createElement("h1", null, "Fehlerliste"), /* @__PURE__ */ React.createElement("p", { className: "lead" }, todo.length ? "Học lại và trả lời đúng một lần thì thẻ chuyển sang „Đã sửa“. Nếu sau này sai lại, thẻ quay về „Cần sửa“." : all.length ? "Bạn đã sửa hết lỗi. Thẻ trả lời sai lần sau sẽ lại vào „Cần sửa“." : "Sổ tay lỗi sai còn trống. Thẻ bạn trả lời sai sẽ tự vào đây, kèm loại lỗi."), all.length > 0 && React.createElement(Chips, { multi: false, opts: [["open", `Cần sửa (${fmt(todo.length)})`], ["fixed", `Đã sửa (${fmt(fixed.length)})`]], val: tab, set: (x) => { setTab(x); setCat(null); } }), L.length > 0 && /* @__PURE__ */ React.createElement("ul", { className: "tiles" }, Object.keys(ERR).map((k) => {
       const m = n(k).length;
       return /* @__PURE__ */ React.createElement("li", { key: k }, /* @__PURE__ */ React.createElement("button", { type: "button", "aria-pressed": cat === k, className: cat === k ? "on" : "", disabled: !m, onClick: () => setCat(cat === k ? null : k) }, /* @__PURE__ */ React.createElement("b", null, m), /* @__PURE__ */ React.createElement("span", null, ERR[k])));
-    })), cur.length > 0 && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "row" }, /* @__PURE__ */ React.createElement("button", { type: "button", className: "btn", onClick: () => start({ cards: cur.map((x) => x.c), title: "Fehler: " + (cat ? ERR[cat] : "thường gặp"), style: "flip", size: 50, review: true }) }, "Học lại ", Math.min(50, cur.length), " thẻ"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "btn ghost", onClick: () => start({ cards: cur.map((x) => x.c), title: "Fehler: " + (cat ? ERR[cat] : "thường gặp"), style: "type", size: 50, review: true }) }, "Học lại bằng cách gõ")), /* @__PURE__ */ React.createElement("ul", { className: "words" }, cur.slice(0, 80).map(({ c, r }) => /* @__PURE__ */ React.createElement("li", { key: c.id }, /* @__PURE__ */ React.createElement("button", { type: "button", onClick: () => show(c.u) }, /* @__PURE__ */ React.createElement("span", { className: "h", lang: "de" }, /* @__PURE__ */ React.createElement(Struct, { u: c.u })), /* @__PURE__ */ React.createElement("span", null, c.u.vi || c.u.exvi || c.u.tip || ""), /* @__PURE__ */ React.createElement("small", null, F[c.f].vi, " · sai ", r.w, ", đúng ", r.c, " · ", Object.entries(r.e || {}).map(([k, v]) => `${ERR[k].toLowerCase()} ${v}`).join(", "))))))));
+    })), cur.length > 0 && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "row" }, /* @__PURE__ */ React.createElement("button", { type: "button", className: "btn", onClick: () => start({ cards: cur.map((x) => x.c), title: "Fehler: " + (cat ? ERR[cat] : tab === "open" ? "cần sửa" : "đã sửa"), style: "flip", size: 50, review: true }) }, "Học lại ", Math.min(50, cur.length), " thẻ"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "btn ghost", onClick: () => start({ cards: cur.map((x) => x.c), title: "Fehler: " + (cat ? ERR[cat] : tab === "open" ? "cần sửa" : "đã sửa"), style: "type", size: 50, review: true }) }, "Học lại bằng cách gõ")), /* @__PURE__ */ React.createElement("ul", { className: "words" }, cur.slice(0, 80).map(({ c, r }) => /* @__PURE__ */ React.createElement("li", { key: c.id }, /* @__PURE__ */ React.createElement("button", { type: "button", onClick: () => show(c.u) }, /* @__PURE__ */ React.createElement("span", { className: "h", lang: "de" }, /* @__PURE__ */ React.createElement(Struct, { u: c.u })), /* @__PURE__ */ React.createElement("span", null, c.u.vi || c.u.exvi || c.u.tip || ""), /* @__PURE__ */ React.createElement("small", null, F[c.f].vi, " · sai ", r.w, ", đúng ", r.c, " · ", Object.entries(r.e || {}).map(([k, v]) => `${ERR[k].toLowerCase()} ${v}`).join(", "))))))));
   }
   const KIND = { word: "Từ vựng", verb: "Động từ + giới từ", refl: "Động từ phản thân", noun: "Danh từ", adj: "Tính từ", multi: "Nhiều giới từ", group: "Nhóm so sánh", combo: "Hai giới từ", decl: "Bảng chia đuôi", time: "Cụm thời gian", sent: "Câu luyện đuôi", contrast: "Đối chiếu", wclass: "Từ loại", fix: "Lỗi dễ sai", pron: "Đại từ phản thân" };
   function Words({ show, focus, start }) {

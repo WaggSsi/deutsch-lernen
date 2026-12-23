@@ -390,7 +390,7 @@ function Engine(units) {
 /* ================= SRS: SM-2 rút gọn ================= */
 const MIN = 60e3, DAY = 864e5;
 const fresh = () => ({ s: 'n', d: 0, i: 0, z: 2.5, n: 0, l: 0, c: 0, w: 0, t: 0 });
-/* s: n new, l learning, r review, x relearning | d hạn ôn | i khoảng cách (ngày) | z độ dễ | n số lần | l số lần quên | c đúng | w sai | t lần cuối | e lỗi theo loại */
+/* s: n new, l learning, r review, x relearning | d hạn ôn | i khoảng cách (ngày) | z độ dễ | n số lần | l số lần quên | c đúng | w sai | t lần cuối | e lỗi theo loại | f đã sửa lỗi gần nhất */
 function grade(r0, g, now) {
   const r = Object.assign(fresh(), r0); r.e = r0 && r0.e ? Object.assign({}, r0.e) : undefined; if (!r.e) delete r.e;
   r.n++; r.t = now;
@@ -415,6 +415,9 @@ function grade(r0, g, now) {
 const ivlText = (r, now) => { const m = (r.d - now) / MIN; if (m < 60) return Math.round(m) + ' phút'; const d = Math.round((r.d - now) / DAY); return d < 60 ? d + ' ngày' : Math.round(d / 30) + ' tháng'; };
 const known = r => r && r.s === 'r' && r.i >= 21;
 const weak = r => r && (r.s === 'x' || (r.w >= 2 && r.w / (r.w + r.c) > 0.3));
+/* a mistake stays open until the card is answered right again. f: 1 answered right since the last mistake, 0 not yet;
+   records from before f existed are judged by their state and counts */
+const open = r => !!r && r.w > 0 && (r.f === undefined ? !(r.s === 'r' || (r.s === 'l' && r.c > r.w)) : !r.f);
 
-root.Eng = { Engine, withWords, F, ERR, MODES, KN, KS, GN, LV, DTN, NOCHOICE, NOTYPE, ALT, CON, speakText, fold, shuffle, uniq, SRS: { fresh, grade, ivlText, known, weak, MIN, DAY } };
+root.Eng = { Engine, withWords, F, ERR, MODES, KN, KS, GN, LV, DTN, NOCHOICE, NOTYPE, ALT, CON, speakText, fold, shuffle, uniq, SRS: { fresh, grade, ivlText, known, weak, open, MIN, DAY } };
 })(typeof window !== 'undefined' ? window : globalThis);
