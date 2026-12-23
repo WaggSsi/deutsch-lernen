@@ -1,6 +1,6 @@
 {
   "name": "deutsch-lernen-app",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "private": true,
   "dependencies": {
     "@capacitor-community/text-to-speech": "^9.0.0",

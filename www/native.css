@@ -1,5 +1,5 @@
 /* Safe areas for notches and home indicator in the native app */
-body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
-.app{min-height:calc(100vh - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
-@media(max-width:900px){nav{position:sticky;top:env(safe-area-inset-top)}}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+.app{min-height:calc(100vh - env(safe-area-inset-top))}
 .ov{padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}
+@media(min-width:901px){.side{padding-bottom:calc(22px + env(safe-area-inset-bottom))}}

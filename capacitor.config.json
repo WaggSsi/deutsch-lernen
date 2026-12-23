@@ -2,7 +2,7 @@
   "appId": "com.quang.deutschlernen",
   "appName": "Deutsch lernen",
   "webDir": "www",
-  "backgroundColor": "#ffd22e",
+  "backgroundColor": "#fff3f7",
   "android": { "allowMixedContent": false },
   "ios": { "contentInset": "never" }
 }

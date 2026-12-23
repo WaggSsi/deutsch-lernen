@@ -11,7 +11,7 @@ window.LernplanCore = (function () {
   const str = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   const add = (s, n) => { const d = at(s); d.setDate(d.getDate() + n); return str(d); };
   const gap = (a, b) => Math.round((at(b) - at(a)) / 864e5);
-  const dates = (from, to, wd) => { const L = []; if (wd.length) for (let d = from; d <= to && L.length < 500; d = add(d, 1)) if (wd.includes(at(d).getDay())) L.push(d); return L; };
+  const dates = (from, to, wd) => { const L = []; if (wd.length) for (let d = from; d <= to && L.length < 800; d = add(d, 1)) if (wd.includes(at(d).getDay())) L.push(d); return L; };
   // every 7th session is a test, and the last one when enough was learned since the previous test
   const isTest = (i, n) => i % EVERY === EVERY - 1 || i === n - 1 && n > 3 && i % EVERY >= 2;
   const study = (n) => { let c = 0; for (let i = 0; i < n; i++) if (!isTest(i, n)) c++; return c; };
@@ -39,8 +39,8 @@ window.LernplanCore = (function () {
       const it = { i: next++, d: days[i] };
       if (isTest(i, n)) { Object.assign(it, { x: 1, t: since.t, u: thin(since.u, 24) }); since = { t: [], u: [] }; }
       else {
-        const cut = (L) => L.slice(Math.floor(k * L.length / S), Math.floor((k + 1) * L.length / S));
-        it.t = cut(t); it.u = cut(u); k++;
+        const cut = (L, f) => L.slice(f(k * L.length / S), f((k + 1) * L.length / S));
+        it.t = cut(t, Math.ceil); it.u = cut(u, Math.floor); k++;
         since = { t: [...since.t, ...it.t], u: [...since.u, ...it.u] };
       }
       items.push(it);
@@ -71,6 +71,8 @@ window.Lernplan = function (ui) {
   "use strict";
   const { store, useStore, APP, Chips, Modal, Ic, Quiz, dueCount, pct } = ui, C = window.LernplanCore;
   const { useState, useEffect, useMemo } = React, h = React.createElement;
+  // weekdays for 1 to 7 sessions a week, spread so that rest days lie between them
+  const WEEK = [[1], [1, 4], [1, 3, 5], [1, 2, 4, 5], [1, 2, 3, 4, 5], [1, 2, 3, 4, 5, 6], [1, 2, 3, 4, 5, 6, 0]];
   const WD = [[1, "T2"], [2, "T3"], [3, "T4"], [4, "T5"], [5, "T6"], [6, "T7"], [0, "CN"]];
   const today = () => C.str(new Date());
   const day = (s, o) => C.at(s).toLocaleDateString("vi-VN", o || { weekday: "short", day: "numeric", month: "numeric" });
@@ -93,44 +95,57 @@ window.Lernplan = function (ui) {
     if (n > had) store.touch("fav");
   }
 
-  function Days({ wd, set }) { return h("div", { className: "fg" }, h("label", null, "Ngày học trong tuần"), h(Chips, { opts: WD, val: wd, set })); }
-  function Fit({ n, load, end, wish, best, use }) {
+  function Days({ wd, set }) {
+    return h(React.Fragment, null,
+      h("div", { className: "fg" }, h("label", null, "Số buổi mỗi tuần"), h(Chips, { multi: false, opts: WEEK.map((x, i) => [i + 1, i + 1 + " buổi"]), val: wd.length, set: (n) => n && set(WEEK[n - 1]) })),
+      h("div", { className: "fg" }, h("label", null, "Học vào các ngày (chạm để đổi)"), h(Chips, { opts: WD, val: wd, set })));
+  }
+  const SPAN = [30, 60, 90, 120, 180];
+  function Span({ n, set, best }) {
+    const [txt, setTxt] = useState(null);
+    return h("div", { className: "fg" }, h("label", null, "Học trong bao nhiêu ngày"),
+      h(Chips, { multi: false, opts: SPAN.map((x) => [x, x + " ngày"]), val: n, set: (x) => { setTxt(null); set(x || n); } }),
+      h("div", { className: "lpspan" }, h("label", null, "Số ngày khác ", h("input", { type: "number", inputMode: "numeric", min: 1, max: 730, value: txt === null ? n : txt, onChange: (e) => { setTxt(e.target.value); const v = Math.round(+e.target.value); if (v >= 1) set(Math.min(730, v)); }, onBlur: () => setTxt(null) })),
+        best !== n && h("button", { type: "button", className: "link", onClick: () => { setTxt(null); set(null); } }, "Gợi ý vừa sức: ", best, " ngày")));
+  }
+  function Fit({ n, load, end, short, best, use }) {
     const heavy = load.w > 25 || load.t > 2;
     return h("div", { className: heavy ? "warn" : "go", role: "status" },
       h("p", null, h("b", null, n, " buổi"), ", học xong ngày ", h("b", null, day(end, { day: "numeric", month: "numeric", year: "numeric" })), "."),
       h("p", null, "Mỗi buổi nhiều nhất ", load.t, " chủ điểm ngữ pháp và ", load.w, " từ hoặc cấu trúc."),
-      end < wish && h("p", null, "Bạn xong sớm hơn ngày đã chọn vì nội dung không cần nhiều buổi hơn."),
-      heavy && h("p", null, "Lịch này khá dày. Muốn vừa sức hơn, hãy kéo dài đến ", day(best, { day: "numeric", month: "numeric", year: "numeric" }), ". ", h("button", { type: "button", className: "link", onClick: use }, "Dùng ngày này")));
+      short && h("p", null, "Bạn xong sớm hơn số ngày đã chọn, vì phần nội dung này chỉ đủ cho ", n, " buổi. Muốn học lâu hơn, hãy thêm trình độ hoặc giảm số buổi mỗi tuần."),
+      heavy && h("p", null, "Lịch này khá dày. Muốn vừa sức hơn, hãy học trong ", best, " ngày. ", h("button", { type: "button", className: "link", onClick: use }, "Dùng ", best, " ngày")));
   }
 
   function Create({ cancel }) {
-    const [lv, setLv] = useState(["A1", "A2", "B1"]), [none, setNone] = useState("1"), [wd, setWd] = useState([1, 2, 3, 4, 5, 6]), [start, setStart] = useState(today()), [end, setEnd] = useState(null);
+    const [lv, setLv] = useState(["A1", "A2", "B1"]), [none, setNone] = useState("1"), [wd, setWd] = useState(WEEK[4]), [start, setStart] = useState(today()), [len, setLen] = useState(null);
     const c = useMemo(() => C.content(APP.L, APP.E.units, lv, none === "1"), [lv, none]);
     const any = c.t.length + c.u.length > 0, from = start || today();
-    const best = wd.length && any ? C.nth(from, wd, C.comfy(c.t.length, c.u.length)) : from, to = end || best;
-    const days = C.dates(from, to, wd), plan = any && days.length ? C.split(c.t, c.u, days, 1) : null;
-    const make = () => { save({ id: Date.now().toString(36), lv, none: none === "1", wd, start: from, end: plan.items[plan.items.length - 1].d, next: plan.next, items: plan.items }); window.scrollTo(0, 0); cancel && cancel(); };
+    const best = wd.length && any ? C.gap(from, C.nth(from, wd, C.comfy(c.t.length, c.u.length))) + 1 : 30, n = len || best, to = C.add(from, n - 1);
+    const days = C.dates(from, to, wd), plan = any && days.length ? C.split(c.t, c.u, days, 1) : null, short = plan && plan.items.length < days.length;
+    const make = () => { save({ id: Date.now().toString(36), lv, none: none === "1", wd, start: from, end: short ? plan.items[plan.items.length - 1].d : to, next: plan.next, items: plan.items }); window.scrollTo(0, 0); cancel && cancel(); };
     return h("section", { className: "page lpnew" }, h("h1", null, "Tạo Lernplan"),
-      h("p", { className: "lead" }, "Chọn trình độ và ngày muốn học xong. App chia ngữ pháp và từ vựng thành từng buổi, cứ sáu buổi học có một buổi kiểm tra."),
+      h("p", { className: "lead" }, "Chọn trình độ, số buổi mỗi tuần và số ngày muốn học. App chia ngữ pháp và từ vựng thành từng buổi, cứ sáu buổi học có một buổi kiểm tra."),
       h("div", { className: "fg" }, h("label", null, "Trình độ"), h(Chips, { opts: C.LEVELS.map((l) => [l, l]), val: lv, set: (x) => setLv(C.LEVELS.filter((l) => x.includes(l))) })),
       h("div", { className: "fg" }, h("label", null, "Thẻ không ghi cấp độ (danh từ, tính từ, chia đuôi, nhóm dễ nhầm)"), h(Chips, { multi: false, opts: [["1", "Học cùng"], ["0", "Bỏ qua"]], val: none, set: setNone })),
       h(Days, { wd, set: setWd }),
-      h("div", { className: "lpdates" }, h("label", null, "Bắt đầu", h("input", { type: "date", value: from, min: today(), onChange: (e) => setStart(e.target.value) })), h("label", null, "Muốn xong trước", h("input", { type: "date", value: to, min: from, onChange: (e) => setEnd(e.target.value || null) }))),
+      h(Span, { n, set: setLen, best }),
+      h("div", { className: "lpdates" }, h("label", null, "Bắt đầu từ ngày", h("input", { type: "date", value: from, min: today(), onChange: (e) => setStart(e.target.value) }))),
       h("p", { className: "muted" }, "Nội dung: ", c.t.length, " chủ điểm ngữ pháp, ", c.u.length, " từ và cấu trúc.", lv.some((l) => l[0] === "C") && " Phần ngữ pháp có từ A1 đến B2."),
-      plan ? h(Fit, { n: plan.items.length, load: C.load(plan.items), end: plan.items[plan.items.length - 1].d, wish: to, best, use: () => setEnd(null) }) : h("p", { className: "warn" }, !any ? "Hãy chọn ít nhất một trình độ." : !wd.length ? "Hãy chọn ít nhất một ngày trong tuần." : "Không có ngày học nào trong khoảng này."),
+      plan ? h(Fit, { n: plan.items.length, load: C.load(plan.items), end: plan.items[plan.items.length - 1].d, short, best, use: () => setLen(null) }) : h("p", { className: "warn" }, !any ? "Hãy chọn ít nhất một trình độ." : !wd.length ? "Hãy chọn ít nhất một ngày trong tuần." : "Không có ngày học nào trong khoảng này."),
       h("div", { className: "row" }, h("button", { type: "button", className: "btn", disabled: !plan, onClick: make }, "Tạo plan"), cancel && h("button", { type: "button", className: "btn ghost", onClick: cancel }, "Huỷ")));
   }
 
   function Again({ close }) {
-    const p = store.plan, [wd, setWd] = useState(p.wd), [end, setEnd] = useState(p.end > today() ? p.end : null);
+    const p = store.plan, [wd, setWd] = useState(p.wd), [len, setLen] = useState(p.end > today() ? C.gap(today(), p.end) + 1 : null);
     const probe = C.again(store.fav, p, today(), C.add(today(), 3), [0, 1, 2, 3, 4, 5, 6]);
-    const best = wd.length ? C.nth(probe.from, wd, probe.begun + (probe.T + probe.U ? C.comfy(probe.T, probe.U) : 0)) : today(), to = end || best;
-    const r = C.again(store.fav, p, today(), to, wd), last = r.items.length ? r.items.reduce((a, x) => x.d > a ? x.d : a, "") : to;
-    return h(Modal, { title: "Xếp lại lịch", close },
+    const best = wd.length ? C.gap(today(), C.nth(probe.from, wd, Math.max(1, probe.begun + (probe.T + probe.U ? C.comfy(probe.T, probe.U) : 0)))) + 1 : 30, n = len || best, to = C.add(today(), n - 1);
+    const r = C.again(store.fav, p, today(), to, wd), last = r.items.length ? r.items.reduce((a, x) => x.d > a ? x.d : a, "") : to, short = r.ok && C.dates(C.add(last, 1), to, wd).length > 0;
+    return h(Modal, { title: "Đổi lịch học", close },
       h("p", { className: "muted" }, "Các buổi đã học và số cúp được giữ nguyên. Phần chưa học được chia lại từ hôm nay."),
-      h(Days, { wd, set: setWd }), h("div", { className: "lpdates" }, h("label", null, "Muốn xong trước", h("input", { type: "date", value: to, min: today(), onChange: (e) => setEnd(e.target.value || null) }))),
-      r.ok ? h(Fit, { n: r.items.length, load: C.load(r.fresh), end: last, wish: to, best, use: () => setEnd(best) }) : h("p", { className: "warn" }, "Không đủ ngày học trong khoảng này. Hãy chọn ngày xa hơn hoặc thêm ngày trong tuần."),
-      h("div", { className: "row" }, h("button", { type: "button", className: "btn", disabled: !r.ok, onClick: () => { save({ ...p, wd, end: last, next: r.next, items: r.items }); close(); } }, "Xếp lại"), h("button", { type: "button", className: "btn ghost", onClick: close }, "Huỷ")));
+      h(Days, { wd, set: setWd }), h(Span, { n, set: setLen, best }),
+      r.ok ? h(Fit, { n: r.items.filter((x) => !st(x).done).length, load: C.load(r.fresh), end: last, short, best, use: () => setLen(null) }) : h("p", { className: "warn" }, "Không đủ ngày học trong khoảng này. Hãy tăng số ngày hoặc số buổi mỗi tuần."),
+      h("div", { className: "row" }, h("button", { type: "button", className: "btn", disabled: !r.ok, onClick: () => { save({ ...p, wd, end: short ? last : to, next: r.next, items: r.items }); close(); } }, "Lưu lịch mới"), h("button", { type: "button", className: "btn ghost", onClick: close }, "Huỷ")));
   }
 
   // one multiple-choice question per word, recorded like an exam answer
@@ -215,14 +230,14 @@ window.Lernplan = function (ui) {
     const got = S.reduce((a, s) => a + s.got, 0), max = S.reduce((a, s) => a + s.max, 0), left = Math.max(0, C.gap(T, p.end) + 1), all = C.gap(p.start, p.end) + 1;
     const months = [...new Set(L.map((x) => x.it.d.slice(0, 7)))].sort(), diff = done - plan, no = cur && p.items.indexOf(cur) + 1;
     const jump = () => { if (mode === "cal") return; const e = document.getElementById("lp-" + cur.i); if (e) e.scrollIntoView({ block: "center" }); };
-    return h("section", { className: "page lp" }, h("div", { className: "lptop" }, h("h1", null, "Lernplan"), h("p", { className: "lead" }, p.lv.join(", "), ", đến ", day(p.end, { day: "numeric", month: "numeric", year: "numeric" }))),
+    return h("section", { className: "page lp" }, h("div", { className: "lptop" }, h("h1", null, "Lernplan"), h("p", { className: "lead" }, p.lv.join(", "), ", ", p.wd.length, " buổi mỗi tuần, đến ", day(p.end, { day: "numeric", month: "numeric", year: "numeric" }))),
       h("aside", null,
         h("div", { className: "lpnow" }, cur ? h(React.Fragment, null, h("p", null, h("b", null, cur.d > T ? "Hôm nay không còn buổi nào. Buổi tới: " + day(cur.d) : cur.d < T ? "Bạn còn buổi chưa xong từ " + day(cur.d) : "Buổi học hôm nay")), h("p", null, "Buổi ", no, ": ", cur.x ? "Kiểm tra tổng hợp" : [...cur.t.map((t) => topic(t).de), cur.u.length ? cur.u.length + " từ" : null].filter(Boolean).join(", ")), h("button", { type: "button", className: "btn", onClick: () => { view.y = window.scrollY; location.hash = "lernplan/" + cur.i; } }, cur.d > T ? "Học trước" : "Vào học")) : h("p", null, h("b", null, "Bạn đã học xong toàn bộ plan."))),
-        h("div", { className: "lpstat" }, h("h2", null, "Tiến độ học", h("button", { type: "button", className: "link", onClick: () => setDlg("again"), disabled: !cur }, "Xếp lại lịch")),
+        h("div", { className: "lpstat" }, h("h2", null, "Tiến độ học", h("button", { type: "button", className: "link", onClick: () => setDlg("again"), disabled: !cur }, "Đổi lịch học")),
           h("p", null, "Số ngày còn lại", h("span", null, left, "/", all, " ngày")), h("p", null, "Số cúp đã đạt", h(Cups, { n: got, max })),
           h("span", { className: "bar", role: "img", "aria-label": `Đã xong ${done} trên ${n} buổi` }, h("b", { style: { width: pct(done, n) + "%" } })),
           h("p", null, "Đã xong", h("span", null, done, "/", n, " buổi")), h("p", null, "Theo kế hoạch", h("span", null, plan, "/", n, " buổi")),
-          h("p", { className: "muted" }, diff < 0 ? `Bạn đang trễ ${-diff} buổi. Hãy học bù hoặc bấm „Xếp lại lịch“.` : diff > 0 ? `Bạn đang nhanh hơn kế hoạch ${diff} buổi.` : "Bạn đang học đúng kế hoạch."))),
+          h("p", { className: "muted" }, diff < 0 ? `Bạn đang trễ ${-diff} buổi. Hãy học bù hoặc bấm „Đổi lịch học“.` : diff > 0 ? `Bạn đang nhanh hơn kế hoạch ${diff} buổi.` : "Bạn đang học đúng kế hoạch."))),
       h("div", { className: "lpmain" }, h("div", { className: "row" }, h(Chips, { multi: false, opts: [["grid", "Ô"], ["cal", "Lịch"], ["list", "Danh sách"]], val: mode, set: setMode }), cur && mode !== "cal" && h("button", { type: "button", className: "link", onClick: jump }, cur.d === T ? "Tới hôm nay" : "Tới buổi hiện tại")),
         months.map((m) => { const X = L.filter((x) => x.it.d.startsWith(m)); return h("section", { key: m }, h("h2", { className: "lpm" }, month(m)), mode === "cal" ? h(Month, { m, L: X }) : h("ul", { className: mode === "grid" ? "lpgrid" : "lplist" }, X.map((x) => h(Tile, { key: x.it.i, ...x, now: x.it === cur })))); }),
         h("div", { className: "row" }, h("button", { type: "button", className: "btn ghost", onClick: () => setDlg("ask") }, "Tạo plan khác"))),
@@ -232,7 +247,11 @@ window.Lernplan = function (ui) {
 
   const Page = (props) => { useStore(); const p = store.plan; if (!p) return h(Create, {}); const it = props.focus && p.items.find((x) => String(x.i) === props.focus); return it ? h(Day, { key: p.id + it.i, it, ...props }) : h(Overview, { key: p.id, ...props }); };
   Page.award = award;
-  Page.badge = () => { const p = store.plan; if (!p) return "Tạo Lernplan"; const c = current(p); return c ? "Lernplan: buổi " + (p.items.indexOf(c) + 1) : "Lernplan"; };
+  Page.today = () => {
+    const p = store.plan; if (!p) return null;
+    const it = current(p), T = today(), done = p.items.filter((x) => st(x).done).length;
+    return !it ? { n: p.items.length, done } : { it, no: p.items.indexOf(it) + 1, n: p.items.length, done, future: it.d > T, when: it.d > T ? "Buổi tới: " + day(it.d) : it.d < T ? "Buổi chưa xong từ " + day(it.d) : "Buổi học hôm nay", text: it.x ? "Kiểm tra tổng hợp" : [...it.t.map((t) => topic(t).de), it.u.length ? it.u.length + " từ" : null].filter(Boolean).join(", ") };
+  };
   Page.now = () => { const c = store.plan && current(store.plan); return c ? String(c.i) : null; };
   return Page;
 };

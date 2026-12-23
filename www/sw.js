@@ -1,5 +1,5 @@
 // Offline cache for the web (PWA) version. Not used inside the native app.
-const CACHE='dlsf-f9fded110e';
+const CACHE='dlsf-97f261559c';
 const FILES=['./', 'app.js', 'engine.js', 'firebase-config.js', 'fonts/inter-latin-400-normal.woff2', 'fonts/inter-latin-500-normal.woff2', 'fonts/inter-latin-600-normal.woff2', 'fonts/inter-latin-700-normal.woff2', 'fonts/inter-latin-ext-400-normal.woff2', 'fonts/inter-latin-ext-500-normal.woff2', 'fonts/inter-latin-ext-600-normal.woff2', 'fonts/inter-latin-ext-700-normal.woff2', 'fonts/inter-vietnamese-400-normal.woff2', 'fonts/inter-vietnamese-500-normal.woff2', 'fonts/inter-vietnamese-600-normal.woff2', 'fonts/inter-vietnamese-700-normal.woff2', 'fonts/inter.css', 'grammar.json', 'grammatik.js', 'icons/apple-touch-icon.png', 'icons/icon-192.png', 'icons/icon-512.png', 'index.html', 'lernplan.js', 'lessons.json', 'manifest.webmanifest', 'native.css', 'native.js', 'react-dom.production.min.js', 'react.production.min.js', 'style.css', 'sync.js', 'units.json'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
