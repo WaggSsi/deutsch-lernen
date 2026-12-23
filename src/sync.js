@@ -26,7 +26,7 @@ export function combine(id, old, next) {
     for (const [k, t] of Object.entries(old.u || {})) if (u[k] === undefined || Math.abs(t) > Math.abs(u[k])) u[k] = t;
     return { ...next, u };
   }
-  if (id === 'set') return (old.t || 0) > (next.t || 0) ? null : next;
+  if (id === 'set' || id === 'plan') return (old.t || 0) > (next.t || 0) ? null : next;
   return next; // log-<device> is written by its own device only
 }
 

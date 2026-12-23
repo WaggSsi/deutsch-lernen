@@ -23,6 +23,8 @@
     logs: {},
     set: { ...DEF },
     setT: 0,
+    plan: null,
+    planT: 0,
     ep: 1,
     dev: "x",
     uid: null,
@@ -66,6 +68,8 @@
       this.logs = j.logs || {};
       this.set = { ...DEF, ...j.set || {} };
       this.setT = j.setT || 0;
+      this.plan = j.plan || null;
+      this.planT = j.planT || 0;
       this.ep = j.ep || 1;
       this.uid = j.uid || null;
     },
@@ -113,6 +117,8 @@
         this.logs = { [this.dev]: {} };
         this.set = { ...DEF };
         this.setT = 0;
+        this.plan = null;
+        this.planT = 0;
         this.ep = 1;
       }
       this.uid = id;
@@ -168,6 +174,8 @@
         this.P = {};
         this.fav = {};
         this.logs = { [this.dev]: {} };
+        this.plan = null;
+        this.planT = 0;
       }
       const seen = {};
       for (const [k, d] of Object.entries(docs)) {
@@ -186,6 +194,11 @@
             this.set = { ...DEF, ...d.v };
             this.setT = d.t;
           }
+        } else if (k === "plan") {
+          if ((d.t || 0) > this.planT) {
+            this.plan = d.v || null;
+            this.planT = d.t;
+          }
         } else if (k.startsWith("log-")) {
           const dv = k.slice(4), cur = this.logs[dv] = this.logs[dv] || {};
           for (const [day, x] of Object.entries(d.days || {})) if (!cur[day] || x.n > cur[day].n) cur[day] = { ...x };
@@ -201,12 +214,14 @@
         const rf = docs.fav && docs.fav.u || {};
         if (Object.entries(this.fav).some(([k, t]) => Math.abs(rf[k] || 0) < Math.abs(t))) this.dirty.add("fav");
         if (this.setT && (!docs.set || docs.set.t < this.setT)) this.dirty.add("set");
+        if (this.planT && (!docs.plan || (docs.plan.ep || 1) !== this.ep || docs.plan.t < this.planT)) this.dirty.add("plan");
         if (this.dirty.size) this.later();
       }
       this.saveLocal();
       this.emit();
     },
     body(k) {
+      if (k === "plan") return { ep: this.ep, v: this.plan, t: this.planT };
       if (k[0] === "p") {
         const n = +k.slice(1), c = {};
         for (const [id, r] of Object.entries(this.P)) if (shard(id) === n) c[id] = r;
@@ -257,7 +272,7 @@
     localNow() {
       if (!this.local) return;
       try {
-        localStorage.setItem(KEY, JSON.stringify({ P: this.P, fav: this.fav, logs: this.logs, set: this.set, setT: this.setT, ep: this.ep, uid: this.uid }));
+        localStorage.setItem(KEY, JSON.stringify({ P: this.P, fav: this.fav, logs: this.logs, set: this.set, setT: this.setT, plan: this.plan, planT: this.planT, ep: this.ep, uid: this.uid }));
       } catch (e) {
         this.local = false;
       }
@@ -317,7 +332,7 @@
       this.touch("set");
     },
     dump() {
-      return { app: "DEUTSCH LERNEN – SMART FLASHCARDS", format: 1, exported: (/* @__PURE__ */ new Date()).toISOString(), progress: this.P, favorites: this.fav, logs: this.logs, settings: this.set };
+      return { app: "DEUTSCH LERNEN – SMART FLASHCARDS", format: 1, exported: (/* @__PURE__ */ new Date()).toISOString(), progress: this.P, favorites: this.fav, logs: this.logs, settings: this.set, plan: this.plan };
     },
     restore(j, replace) {
       if (!j || typeof j.progress !== "object") throw new Error("Tệp không đúng định dạng tiến độ của ứng dụng.");
@@ -337,6 +352,8 @@
           for (const k in y) y[k] += x[k] || 0;
         }));
         this.logs = { [this.dev]: days };
+        this.plan = j.plan || null;
+        this.planT = Date.now();
         if (j.settings) {
           this.set = { ...DEF, ...j.settings };
           this.setT = Date.now();
@@ -344,12 +361,16 @@
       } else {
         for (const [id, r] of Object.entries(good)) if (!this.P[id] || r.t > this.P[id].t) this.P[id] = r;
         for (const [id, t] of Object.entries(j.favorites || {})) if (Math.abs(t) > Math.abs(this.fav[id] || 0)) this.fav[id] = t;
+        if (j.plan && !this.plan) {
+          this.plan = j.plan;
+          this.planT = Date.now();
+        }
         for (const [dv, L] of Object.entries(j.logs || {})) {
           const cur = this.logs[dv] = this.logs[dv] || {};
           for (const [d, x] of Object.entries(L)) if (!cur[d] || x.n > cur[d].n) cur[d] = x;
         }
       }
-      this.touch(...Array.from({ length: SH }, (_, i) => "p" + i), "fav", "set", "log");
+      this.touch(...Array.from({ length: SH }, (_, i) => "p" + i), "fav", "set", "plan", "log");
       return { n: Object.keys(good).length, skip };
     },
     /* điểm sao lưu trong vùng riêng của người dùng */
@@ -474,7 +495,7 @@
     return voice.kind();
   };
   const APP = { E: null, G: null, L: null };
-  const Ic = ({ n }) => /* @__PURE__ */ React.createElement("svg", { viewBox: "0 0 24 24", width: "20", height: "20", fill: "none", stroke: "currentColor", strokeWidth: "1.9", strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true" }, { dash: /* @__PURE__ */ React.createElement("path", { d: "M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-3H4zM14 7h6V4h-6z" }), cards: /* @__PURE__ */ React.createElement("path", { d: "M4 8h12v12H4zM8 8V4h12v12h-4" }), gram: /* @__PURE__ */ React.createElement("path", { d: "M4 5h16M4 10h10M4 15h16M4 20h7" }), learn: /* @__PURE__ */ React.createElement("path", { d: "M5 4l14 8-14 8z" }), rep: /* @__PURE__ */ React.createElement("path", { d: "M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5" }), exam: /* @__PURE__ */ React.createElement("path", { d: "M6 3h12v18H6zM9 8h6M9 12h6M9 16h3" }), err: /* @__PURE__ */ React.createElement("path", { d: "M12 4l9 16H3zM12 10v4M12 17v.1" }), book: /* @__PURE__ */ React.createElement("path", { d: "M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2zM4 19V5" }), set: /* @__PURE__ */ React.createElement("path", { d: "M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M6 14v6" }), say: /* @__PURE__ */ React.createElement("path", { d: "M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" }), star: /* @__PURE__ */ React.createElement("path", { d: "M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.500 9.700l5.900-.8z" }), left: /* @__PURE__ */ React.createElement("path", { d: "M15 5l-7 7 7 7" }), right: /* @__PURE__ */ React.createElement("path", { d: "M9 5l7 7-7 7" }) }[n]);
+  const Ic = ({ n }) => /* @__PURE__ */ React.createElement("svg", { viewBox: "0 0 24 24", width: "20", height: "20", fill: "none", stroke: "currentColor", strokeWidth: "1.9", strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true" }, { dash: /* @__PURE__ */ React.createElement("path", { d: "M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-3H4zM14 7h6V4h-6z" }), cards: /* @__PURE__ */ React.createElement("path", { d: "M4 8h12v12H4zM8 8V4h12v12h-4" }), plan: /* @__PURE__ */ React.createElement("path", { d: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4" }), gram: /* @__PURE__ */ React.createElement("path", { d: "M4 5h16M4 10h10M4 15h16M4 20h7" }), learn: /* @__PURE__ */ React.createElement("path", { d: "M5 4l14 8-14 8z" }), rep: /* @__PURE__ */ React.createElement("path", { d: "M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5" }), exam: /* @__PURE__ */ React.createElement("path", { d: "M6 3h12v18H6zM9 8h6M9 12h6M9 16h3" }), err: /* @__PURE__ */ React.createElement("path", { d: "M12 4l9 16H3zM12 10v4M12 17v.1" }), book: /* @__PURE__ */ React.createElement("path", { d: "M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2zM4 19V5" }), set: /* @__PURE__ */ React.createElement("path", { d: "M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M6 14v6" }), say: /* @__PURE__ */ React.createElement("path", { d: "M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" }), star: /* @__PURE__ */ React.createElement("path", { d: "M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.500 9.700l5.900-.8z" }), left: /* @__PURE__ */ React.createElement("path", { d: "M15 5l-7 7 7 7" }), right: /* @__PURE__ */ React.createElement("path", { d: "M9 5l7 7-7 7" }) }[n]);
   const Say = ({ t, label }) => {
     const k = useVoice();
     return /* @__PURE__ */ React.createElement("button", { className: "ic", type: "button", disabled: !k || !t, title: k ? "Phát âm" + (label ? " " + label : "") : "Thiết bị này không có giọng đọc tiếng Đức", "aria-label": "Phát âm " + (label || t || ""), onClick: (e) => {
@@ -714,7 +735,7 @@
     if (st === "choice") return NOCHOICE.has(c.f) ? "flip" : "choice";
     return "flip";
   };
-  function Session({ title, queue, style, done, restart }) {
+  function Session({ title, queue, style, done, restart, home }) {
     const E = APP.E;
     useStore();
     const [list] = useState(() => ({ q: queue.slice(), wait: [], i: 0 }));
@@ -832,7 +853,7 @@
         const r = store.P[id];
         return r && r.s !== "r";
       }).length;
-      return /* @__PURE__ */ React.createElement("section", { className: "page" }, /* @__PURE__ */ React.createElement("div", { className: "end" }, /* @__PURE__ */ React.createElement("h1", null, "Phiên học đã xong"), /* @__PURE__ */ React.createElement("p", { className: "big" }, pct(s.ok, s.ok + s.bad), /* @__PURE__ */ React.createElement("small", null, "% nhớ được")), /* @__PURE__ */ React.createElement("p", null, s.seen.size, " thẻ khác nhau, ", s.ok + s.bad, " lượt trả lời, ", s.bad, " lượt chưa nhớ, ", mins(Date.now() - s.t), "."), soon > 0 && /* @__PURE__ */ React.createElement("p", null, soon, " thẻ sẽ quay lại trong vòng 10 phút nữa."), /* @__PURE__ */ React.createElement("div", { className: "row" }, /* @__PURE__ */ React.createElement("button", { type: "button", className: "btn", onClick: restart }, "Học tiếp"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "btn ghost", onClick: done }, "Về Dashboard"))));
+      return /* @__PURE__ */ React.createElement("section", { className: "page" }, /* @__PURE__ */ React.createElement("div", { className: "end" }, /* @__PURE__ */ React.createElement("h1", null, "Phiên học đã xong"), /* @__PURE__ */ React.createElement("p", { className: "big" }, pct(s.ok, s.ok + s.bad), /* @__PURE__ */ React.createElement("small", null, "% nhớ được")), /* @__PURE__ */ React.createElement("p", null, s.seen.size, " thẻ khác nhau, ", s.ok + s.bad, " lượt trả lời, ", s.bad, " lượt chưa nhớ, ", mins(Date.now() - s.t), "."), soon > 0 && /* @__PURE__ */ React.createElement("p", null, soon, " thẻ sẽ quay lại trong vòng 10 phút nữa."), /* @__PURE__ */ React.createElement("div", { className: "row" }, /* @__PURE__ */ React.createElement("button", { type: "button", className: "btn", onClick: restart }, "Học tiếp"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "btn ghost", onClick: done }, home || "Về Dashboard"))));
     }
     const total = list.q.length, pos = Math.min(list.i + 1, total);
     const now = Date.now();
@@ -883,7 +904,7 @@
       if (days[TODAY(d)] && days[TODAY(d)].n) streak++;
       else break;
     }
-    return /* @__PURE__ */ React.createElement("section", { className: "page" }, /* @__PURE__ */ React.createElement("div", { className: "hero" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("h1", null, "Deutsch lernen – Smart Flashcards"), /* @__PURE__ */ React.createElement("p", null, S.due ? `Hôm nay có ${fmt(S.due)} thẻ đến hạn ôn.` : n ? "Không có thẻ nào đến hạn lúc này." : "Chưa có thẻ nào được học. Bắt đầu với 20 thẻ đầu tiên.", " Còn ", newLeft(), " từ mới trong mục tiêu hôm nay."), /* @__PURE__ */ React.createElement("div", { className: "row" }, S.due > 0 && /* @__PURE__ */ React.createElement("button", { type: "button", className: "btn", onClick: () => go("wiederholen") }, "Ôn ", fmt(S.due), " thẻ"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "btn" + (S.due ? " ghost" : ""), onClick: () => start({ mode: "devi" }) }, "Học từ mới"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "btn ghost", onClick: () => go("lernen") }, "Chọn chế độ"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "btn ghost", onClick: () => go("grammatik") }, "Ngữ pháp ", Grammatik.progress().join("/")))), /* @__PURE__ */ React.createElement("div", { className: "stack", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement("i", null), /* @__PURE__ */ React.createElement("i", null), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("span", { lang: "de" }, "sich kümmern ＿＿"), /* @__PURE__ */ React.createElement("small", null, "chăm sóc, lo liệu")))), /* @__PURE__ */ React.createElement("dl", { className: "figs" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("dt", null, "Đơn vị kiến thức"), /* @__PURE__ */ React.createElement("dd", null, fmt(S.all.n))), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("dt", null, "Flashcard"), /* @__PURE__ */ React.createElement("dd", null, fmt(E.cards.length))), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("dt", null, "Từ mới, chưa học"), /* @__PURE__ */ React.createElement("dd", null, fmt(S.all.n - S.all.a))), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("dt", null, "Thẻ đến hạn"), /* @__PURE__ */ React.createElement("dd", null, fmt(S.due))), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("dt", { title: "Mọi thẻ đã học của đơn vị có khoảng cách ôn từ 21 ngày" }, "Đã thuộc"), /* @__PURE__ */ React.createElement("dd", null, fmt(S.all.b))), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("dt", null, "Thẻ cần cải thiện"), /* @__PURE__ */ React.createElement("dd", null, fmt(S.weak))), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("dt", null, "Trả lời đúng"), /* @__PURE__ */ React.createElement("dd", null, n ? pct(c, n) + "%" : "–")), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("dt", null, "Thời gian học"), /* @__PURE__ */ React.createElement("dd", { className: "sm" }, mins(ms)))), /* @__PURE__ */ React.createElement("div", { className: "two" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("h2", null, "Tiến độ từng Deck"), /* @__PURE__ */ React.createElement("ul", { className: "plist" }, S.dk.map((x) => /* @__PURE__ */ React.createElement("li", { key: x.d.id }, /* @__PURE__ */ React.createElement("button", { type: "button", onClick: () => go("karten", x.d.id) }, /* @__PURE__ */ React.createElement("span", null, x.d.de, /* @__PURE__ */ React.createElement("small", null, x.d.vi)), /* @__PURE__ */ React.createElement("em", null, x.a, " / ", x.n), /* @__PURE__ */ React.createElement(Bar, { ...x })))))), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("h2", null, "Tiến độ theo cấp độ"), /* @__PURE__ */ React.createElement("ul", { className: "plist lv2" }, S.lv.map((x) => /* @__PURE__ */ React.createElement("li", { key: x.l || "-" }, /* @__PURE__ */ React.createElement("span", null, x.l || "Không ghi cấp độ"), /* @__PURE__ */ React.createElement("em", null, x.a, " / ", x.n), /* @__PURE__ */ React.createElement(Bar, { ...x })))), /* @__PURE__ */ React.createElement("p", { className: "legend" }, /* @__PURE__ */ React.createElement("i", null), " đã học ", /* @__PURE__ */ React.createElement("b", null), " đã thuộc"), /* @__PURE__ */ React.createElement("h2", null, "14 ngày gần đây"), /* @__PURE__ */ React.createElement("div", { className: "hist", role: "img", "aria-label": "Số lượt trả lời mỗi ngày: " + hist.map((x) => x.n).join(", ") }, hist.map((x, i) => /* @__PURE__ */ React.createElement("div", { key: i, title: `${x.d.toLocaleDateString("vi-VN")}: ${x.n} lượt, đúng ${pct(x.c, x.n)}%, ${mins(x.ms)}` }, /* @__PURE__ */ React.createElement("em", null, x.n || ""), /* @__PURE__ */ React.createElement("i", { style: { height: 100 * x.n / mx + "%" } }), /* @__PURE__ */ React.createElement("small", null, x.d.getDate())))), /* @__PURE__ */ React.createElement("p", { className: "muted" }, "Hôm nay: ", t.n, " lượt, ", t.nu, " từ mới, ", mins(t.ms), ". Chuỗi ngày học liên tiếp: ", streak, "."))));
+    return /* @__PURE__ */ React.createElement("section", { className: "page" }, /* @__PURE__ */ React.createElement("div", { className: "hero" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("h1", null, "Deutsch lernen – Smart Flashcards"), /* @__PURE__ */ React.createElement("p", null, S.due ? `Hôm nay có ${fmt(S.due)} thẻ đến hạn ôn.` : n ? "Không có thẻ nào đến hạn lúc này." : "Chưa có thẻ nào được học. Bắt đầu với 20 thẻ đầu tiên.", " Còn ", newLeft(), " từ mới trong mục tiêu hôm nay."), /* @__PURE__ */ React.createElement("div", { className: "row" }, S.due > 0 && /* @__PURE__ */ React.createElement("button", { type: "button", className: "btn", onClick: () => go("wiederholen") }, "Ôn ", fmt(S.due), " thẻ"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "btn" + (S.due ? " ghost" : ""), onClick: () => start({ mode: "devi" }) }, "Học từ mới"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "btn ghost", onClick: () => go("lernen") }, "Chọn chế độ"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "btn ghost", onClick: () => go("lernplan") }, Lernplan.badge()), /* @__PURE__ */ React.createElement("button", { type: "button", className: "btn ghost", onClick: () => go("grammatik") }, "Ngữ pháp ", Grammatik.progress().join("/")))), /* @__PURE__ */ React.createElement("div", { className: "stack", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement("i", null), /* @__PURE__ */ React.createElement("i", null), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("span", { lang: "de" }, "sich kümmern ＿＿"), /* @__PURE__ */ React.createElement("small", null, "chăm sóc, lo liệu")))), /* @__PURE__ */ React.createElement("dl", { className: "figs" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("dt", null, "Đơn vị kiến thức"), /* @__PURE__ */ React.createElement("dd", null, fmt(S.all.n))), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("dt", null, "Flashcard"), /* @__PURE__ */ React.createElement("dd", null, fmt(E.cards.length))), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("dt", null, "Từ mới, chưa học"), /* @__PURE__ */ React.createElement("dd", null, fmt(S.all.n - S.all.a))), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("dt", null, "Thẻ đến hạn"), /* @__PURE__ */ React.createElement("dd", null, fmt(S.due))), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("dt", { title: "Mọi thẻ đã học của đơn vị có khoảng cách ôn từ 21 ngày" }, "Đã thuộc"), /* @__PURE__ */ React.createElement("dd", null, fmt(S.all.b))), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("dt", null, "Thẻ cần cải thiện"), /* @__PURE__ */ React.createElement("dd", null, fmt(S.weak))), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("dt", null, "Trả lời đúng"), /* @__PURE__ */ React.createElement("dd", null, n ? pct(c, n) + "%" : "–")), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("dt", null, "Thời gian học"), /* @__PURE__ */ React.createElement("dd", { className: "sm" }, mins(ms)))), /* @__PURE__ */ React.createElement("div", { className: "two" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("h2", null, "Tiến độ từng Deck"), /* @__PURE__ */ React.createElement("ul", { className: "plist" }, S.dk.map((x) => /* @__PURE__ */ React.createElement("li", { key: x.d.id }, /* @__PURE__ */ React.createElement("button", { type: "button", onClick: () => go("karten", x.d.id) }, /* @__PURE__ */ React.createElement("span", null, x.d.de, /* @__PURE__ */ React.createElement("small", null, x.d.vi)), /* @__PURE__ */ React.createElement("em", null, x.a, " / ", x.n), /* @__PURE__ */ React.createElement(Bar, { ...x })))))), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("h2", null, "Tiến độ theo cấp độ"), /* @__PURE__ */ React.createElement("ul", { className: "plist lv2" }, S.lv.map((x) => /* @__PURE__ */ React.createElement("li", { key: x.l || "-" }, /* @__PURE__ */ React.createElement("span", null, x.l || "Không ghi cấp độ"), /* @__PURE__ */ React.createElement("em", null, x.a, " / ", x.n), /* @__PURE__ */ React.createElement(Bar, { ...x })))), /* @__PURE__ */ React.createElement("p", { className: "legend" }, /* @__PURE__ */ React.createElement("i", null), " đã học ", /* @__PURE__ */ React.createElement("b", null), " đã thuộc"), /* @__PURE__ */ React.createElement("h2", null, "14 ngày gần đây"), /* @__PURE__ */ React.createElement("div", { className: "hist", role: "img", "aria-label": "Số lượt trả lời mỗi ngày: " + hist.map((x) => x.n).join(", ") }, hist.map((x, i) => /* @__PURE__ */ React.createElement("div", { key: i, title: `${x.d.toLocaleDateString("vi-VN")}: ${x.n} lượt, đúng ${pct(x.c, x.n)}%, ${mins(x.ms)}` }, /* @__PURE__ */ React.createElement("em", null, x.n || ""), /* @__PURE__ */ React.createElement("i", { style: { height: 100 * x.n / mx + "%" } }), /* @__PURE__ */ React.createElement("small", null, x.d.getDate())))), /* @__PURE__ */ React.createElement("p", { className: "muted" }, "Hôm nay: ", t.n, " lượt, ", t.nu, " từ mới, ", mins(t.ms), ". Chuỗi ngày học liên tiếp: ", streak, "."))));
   }
   function Decks({ go, start, focus }) {
     useStore();
@@ -1195,8 +1216,11 @@
     const sum = (i) => R.reduce((a, r) => a + r[i], 0);
     return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "scroll" }, /* @__PURE__ */ React.createElement("table", { className: "aud" }, /* @__PURE__ */ React.createElement("thead", null, /* @__PURE__ */ React.createElement("tr", null, ["Nhóm dữ liệu", "Trong tài liệu", "Đã trích xuất", "Bản ghi duy nhất", "Flashcard", "Còn thiếu"].map((x) => /* @__PURE__ */ React.createElement("th", { key: x }, x)))), /* @__PURE__ */ React.createElement("tbody", null, R.map((r) => /* @__PURE__ */ React.createElement("tr", { key: r[0] }, r.map((x, i) => /* @__PURE__ */ React.createElement("td", { key: i }, i ? fmt(x) : x)))), /* @__PURE__ */ React.createElement("tr", { className: "sum" }, /* @__PURE__ */ React.createElement("td", null, "Tổng"), [1, 2, 3, 4, 5].map((i) => /* @__PURE__ */ React.createElement("td", { key: i }, fmt(sum(i)))))))), /* @__PURE__ */ React.createElement("ul", { className: "nt" }, /* @__PURE__ */ React.createElement("li", null, "357 cấu trúc sau chuẩn hoá ở Phụ lục 8.2 = 332 cấu trúc có giới từ hoặc als + 25 động từ phản thân không có giới từ cố định."), /* @__PURE__ */ React.createElement("li", null, "Toàn bộ 439 dòng của bảng tra 8.3 khớp từng dòng với dữ liệu về cấu trúc, Kasus và STT."), /* @__PURE__ */ React.createElement("li", null, "82 động từ phản thân còn lại đã có nghĩa ở Phần 3, nên chỉ tạo thẻ về sich và dạng động từ để không trùng thẻ nghĩa."), /* @__PURE__ */ React.createElement("li", null, "Ba mục ở 4.4 (sich vorstellen hai nghĩa, sich etw. waschen) trùng với R104, R105, R106: đã gộp, giữ cả hai câu ví dụ."), /* @__PURE__ */ React.createElement("li", null, "Nguồn không ghi cấp độ cho danh từ, tính từ và phần chia đuôi; ứng dụng để „Không ghi cấp độ“, không tự đoán.")));
   }
-  const NAV = [["dashboard", "Dashboard", "Tổng quan", "dash"], ["karten", "Meine Karteikarten", "Bộ thẻ", "cards"], ["grammatik", "Grammatik", "Ngữ pháp", "gram"], ["lernen", "Lernen", "Học", "learn"], ["wiederholen", "Wiederholen", "Ôn tập", "rep"], ["pruefung", "Prüfung", "Kiểm tra", "exam"], ["fehler", "Fehlerliste", "Sổ lỗi", "err"], ["wortschatz", "Wortschatz", "Tra cứu", "book"], ["optionen", "Einstellungen", "Cài đặt", "set"]];
-  const Grammatik = window.Grammatik({ store, useStore, APP, Say, Star, Chips, Bar, rich, pct });
+  const NAV = [["dashboard", "Dashboard", "Tổng quan", "dash"], ["lernplan", "Lernplan", "Kế hoạch học", "plan"], ["karten", "Meine Karteikarten", "Bộ thẻ", "cards"], ["grammatik", "Grammatik", "Ngữ pháp", "gram"], ["lernen", "Lernen", "Học", "learn"], ["wiederholen", "Wiederholen", "Ôn tập", "rep"], ["pruefung", "Prüfung", "Kiểm tra", "exam"], ["fehler", "Fehlerliste", "Sổ lỗi", "err"], ["wortschatz", "Wortschatz", "Tra cứu", "book"], ["optionen", "Einstellungen", "Cài đặt", "set"]];
+  const gui = { store, useStore, APP, Say, Star, Chips, Bar, rich, pct };
+  const Grammatik = window.Grammatik(gui);
+  const Lernplan = window.Lernplan({ store, useStore, APP, Chips, Modal, Ic, pct, Quiz: Grammatik.Quiz, dueCount: () => APP.E.cards.filter((c) => isDue(store.P[c.id])).length });
+  gui.award = Lernplan.award;
   function App() {
     useStore();
     const at = () => {
@@ -1221,7 +1245,7 @@
       else r.setAttribute("data-mode", store.set.theme);
     }, [store.set.theme]);
     useEffect(() => {
-      if (page !== "grammatik" || arg) window.scrollTo(0, 0);
+      if (page !== "grammatik" && page !== "lernplan" || arg) window.scrollTo(0, 0);
     }, [page, ses, arg]);
     const go = (p, a = null) => {
       setArg(a);
@@ -1244,8 +1268,11 @@
       setSes({ key: Date.now(), o, title: o.title || `${m.de}`, q: B.q, style });
     };
     const due = APP.E.cards.filter((c) => isDue(store.P[c.id])).length;
-    const P = { dashboard: Dashboard, karten: Decks, grammatik: Grammatik, lernen: Learn, wiederholen: Review, pruefung: Exam, fehler: Errors, wortschatz: Words, optionen: Settings }[page];
-    return /* @__PURE__ */ React.createElement("div", { className: "app" }, /* @__PURE__ */ React.createElement("nav", { "aria-label": "Menü" }, /* @__PURE__ */ React.createElement("p", { className: "logo", lang: "de" }, "Deutsch lernen", /* @__PURE__ */ React.createElement("small", null, "Smart Flashcards")), NAV.map(([id, de, vi, ic]) => /* @__PURE__ */ React.createElement("button", { type: "button", key: id, className: page === id && !ses ? "on" : "", "aria-current": page === id ? "page" : void 0, onClick: () => go(id) }, /* @__PURE__ */ React.createElement(Ic, { n: ic }), /* @__PURE__ */ React.createElement("span", null, de, /* @__PURE__ */ React.createElement("small", null, vi)), id === "wiederholen" && due > 0 && /* @__PURE__ */ React.createElement("em", null, due))), /* @__PURE__ */ React.createElement("p", { className: "sync " + store.cloud }, store.cloud === "ok" ? "Đã lưu theo tài khoản" : store.cloud === "wait" ? "Đang kết nối…" : window.SYNC && store.cloud === "retry" ? "Chờ mạng để đồng bộ" : store.local ? "Lưu trong trình duyệt" : "Chưa lưu bền vững")), /* @__PURE__ */ React.createElement("main", { ref: main }, store.cloud === "none" && !store.local && /* @__PURE__ */ React.createElement("p", { className: "warn top" }, "Trang này không có nơi lưu bền vững. Tiến độ sẽ mất khi đóng trang; hãy xuất JSON ở Einstellungen."), ses ? /* @__PURE__ */ React.createElement(Session, { key: ses.key, title: ses.title, queue: ses.q, style: ses.style, done: () => go("dashboard"), restart: () => start(ses.o) }) : /* @__PURE__ */ React.createElement(P, { key: page + (arg || ""), go, start, focus: arg, show: setUnit })), unit && /* @__PURE__ */ React.createElement(UnitModal, { u: unit, close: () => setUnit(null), start }), none && /* @__PURE__ */ React.createElement(Modal, { title: "Không còn thẻ để học lúc này", close: () => setNone(null) }, /* @__PURE__ */ React.createElement("p", null, none.B.fresh ? "Bạn đã học đủ số từ mới của hôm nay và không có thẻ đến hạn trong lựa chọn này." : none.B.rest ? "Mọi thẻ trong lựa chọn này đã học và chưa đến hạn." : "Không có thẻ nào khớp với chế độ và bộ lọc đã chọn."), /* @__PURE__ */ React.createElement("div", { className: "row" }, none.B.fresh > 0 && /* @__PURE__ */ React.createElement("button", { type: "button", className: "btn", onClick: () => start(none.o, 10) }, "Học thêm 10 từ mới"), none.B.rest > 0 && /* @__PURE__ */ React.createElement("button", { type: "button", className: "btn ghost", onClick: () => start({ ...none.o, review: true }) }, "Ôn trước hạn"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "btn ghost", onClick: () => setNone(null) }, "Đóng"))));
+    const P = { dashboard: Dashboard, lernplan: Lernplan, karten: Decks, grammatik: Grammatik, lernen: Learn, wiederholen: Review, pruefung: Exam, fehler: Errors, wortschatz: Words, optionen: Settings }[page];
+    return /* @__PURE__ */ React.createElement("div", { className: "app" }, /* @__PURE__ */ React.createElement("nav", { "aria-label": "Menü" }, /* @__PURE__ */ React.createElement("p", { className: "logo", lang: "de" }, "Deutsch lernen", /* @__PURE__ */ React.createElement("small", null, "Smart Flashcards")), NAV.map(([id, de, vi, ic]) => /* @__PURE__ */ React.createElement("button", { type: "button", key: id, className: page === id && !ses ? "on" : "", "aria-current": page === id ? "page" : void 0, onClick: () => go(id) }, /* @__PURE__ */ React.createElement(Ic, { n: ic }), /* @__PURE__ */ React.createElement("span", null, de, /* @__PURE__ */ React.createElement("small", null, vi)), id === "wiederholen" && due > 0 && /* @__PURE__ */ React.createElement("em", null, due))), /* @__PURE__ */ React.createElement("p", { className: "sync " + store.cloud }, store.cloud === "ok" ? "Đã lưu theo tài khoản" : store.cloud === "wait" ? "Đang kết nối…" : window.SYNC && store.cloud === "retry" ? "Chờ mạng để đồng bộ" : store.local ? "Lưu trong trình duyệt" : "Chưa lưu bền vững")), /* @__PURE__ */ React.createElement("main", { ref: main }, store.cloud === "none" && !store.local && /* @__PURE__ */ React.createElement("p", { className: "warn top" }, "Trang này không có nơi lưu bền vững. Tiến độ sẽ mất khi đóng trang; hãy xuất JSON ở Einstellungen."), ses ? /* @__PURE__ */ React.createElement(Session, { key: ses.key, title: ses.title, queue: ses.q, style: ses.style, home: ses.o.from ? "Về buổi học" : null, done: () => {
+      go(ses.o.from || "dashboard", ses.o.arg || null);
+      if (ses.o.arg) history.replaceState(null, "", "#" + ses.o.from + "/" + ses.o.arg);
+    }, restart: () => start(ses.o) }) : /* @__PURE__ */ React.createElement(P, { key: page + (arg || ""), go, start, focus: arg, show: setUnit })), unit && /* @__PURE__ */ React.createElement(UnitModal, { u: unit, close: () => setUnit(null), start }), none && /* @__PURE__ */ React.createElement(Modal, { title: "Không còn thẻ để học lúc này", close: () => setNone(null) }, /* @__PURE__ */ React.createElement("p", null, none.B.fresh ? "Bạn đã học đủ số từ mới của hôm nay và không có thẻ đến hạn trong lựa chọn này." : none.B.rest ? "Mọi thẻ trong lựa chọn này đã học và chưa đến hạn." : "Không có thẻ nào khớp với chế độ và bộ lọc đã chọn."), /* @__PURE__ */ React.createElement("div", { className: "row" }, none.B.fresh > 0 && /* @__PURE__ */ React.createElement("button", { type: "button", className: "btn", onClick: () => start(none.o, 10) }, "Học thêm 10 từ mới"), none.B.rest > 0 && /* @__PURE__ */ React.createElement("button", { type: "button", className: "btn ghost", onClick: () => start({ ...none.o, review: true }) }, "Ôn trước hạn"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "btn ghost", onClick: () => setNone(null) }, "Đóng"))));
   }
   class Guard extends React.Component {
     constructor(p) {

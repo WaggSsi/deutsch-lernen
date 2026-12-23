@@ -47,9 +47,11 @@ window.Grammatik = function (ui) {
       h("em", null, t.lv.join(" "), s && h("small", null, s[0], "/", s[1], " câu đúng"))));
   };
 
-  function Quiz({ items, done, again }) {
+  function Quiz({ items, done, again, onEnd, end }) {
     const Q = useMemo(() => items.map((x) => ({ ...x, o: shuffle([x.q.a, ...x.q.w]) })), [items]);
     const [i, setI] = useState(0), [pick, setPick] = useState(null), [ok, setOk] = useState(0);
+    useEffect(() => { if (onEnd && Q.length && i === Q.length) onEnd(ok / Q.length); }, [i]);
+    if (i >= Q.length && end) return end(ok, Q.length);
     if (i >= Q.length) return h("div", { className: "end gend" },
       h("p", { className: "big" }, ok, "/", Q.length, h("small", null, "câu đúng")),
       h("p", null, ok === Q.length ? "Bạn trả lời đúng tất cả." : "Các câu sai được lưu ở nút „Ôn câu sai“ của trang Grammatik."),
@@ -87,7 +89,7 @@ window.Grammatik = function (ui) {
       h("h2", null, "Lỗi hay gặp"),
       h("ul", { className: "wrong" }, t.err.map(([a, b, c]) => h("li", { key: a }, h("p", { lang: "de" }, h("s", null, a)), h("p", { lang: "de" }, h("b", null, b)), h("small", null, c)))),
       h("h2", null, "Tự kiểm tra"),
-      h(Quiz, { key: run, items, again: () => setRun(run + 1) }),
+      h(Quiz, { key: run, items, again: () => setRun(run + 1), onEnd: (r) => ui.award && ui.award("g:" + t.id, r) }),
       h("div", { className: "row" }, h("button", { type: "button", className: "btn" + (is ? " ghost" : ""), "aria-pressed": is, onClick: () => mark("gl:" + t.id, !is) }, is ? "✓ Đã học (bấm để bỏ)" : "Đánh dấu đã học"),
         at < L.length - 1 && h("button", { type: "button", className: "btn ghost", onClick: () => { location.hash = "grammatik/" + L[at + 1].id; } }, "Tiếp: ", L[at + 1].de)),
       t.decks && h(React.Fragment, null, h("h2", null, "Luyện bằng thẻ"),
@@ -129,6 +131,7 @@ window.Grammatik = function (ui) {
   }
 
   const Page = ({ go, focus }) => { const t = focus && byId(focus); return t ? h(Topic, { key: t.id, t, go }) : h(Home, { go }); };
+  Page.Quiz = Quiz;
   Page.progress = () => [D().topics.filter(learned).length, D().topics.length];
   return Page;
 };
