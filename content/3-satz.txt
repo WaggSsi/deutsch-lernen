@@ -1,0 +1,502 @@
+%% praep :: Präpositionen :: Giới từ và cụm cố định
+
+@ praepositionen :: Präpositionen mit Akkusativ und Dativ :: Giới từ và cách :: 8
+> Mỗi giới từ kéo theo một cách. Chín giới từ hai cách: đi tới đâu (Wohin) thì Akkusativ, ở đâu (Wo) thì Dativ.
+## Ba nhóm [A1]
+| Nhóm | Giới từ
+| luôn {A:Akkusativ} | durch, für, gegen, ohne, um, bis, entlang (đứng sau danh từ)
+| luôn {D:Dativ} | aus, außer, bei, gegenüber, mit, nach, seit, von, zu
+| hai cách | an, auf, hinter, in, neben, über, unter, vor, zwischen
+## Hai cách: Wohin hay Wo [A1]
+| Wohin? {A:Akk.} | Wo? {D:Dat.}
+| Ich lege den Brief **auf den** Tisch. | Der Brief liegt **auf dem** Tisch.
+| Wir gehen **ins** Kino. | Wir sind **im** Kino.
+- Điều quyết định là **có đổi vị trí tới đích mới hay không**, không phải có chuyển động hay không: Die Kinder laufen **im** Garten herum (chạy quanh trong vườn, Dativ).
+## Dạng rút gọn [A1]
+- an dem → am, in dem → im, bei dem → beim, von dem → vom, zu dem → zum, zu der → zur, an das → ans, in das → ins.
+## Đi đâu, ở đâu, từ đâu [A1]
+| Nơi chốn | Wohin? | Wo? | Woher?
+| thành phố, nước không quán từ | nach Berlin | in Berlin | aus Berlin
+| nước có quán từ | in die Türkei | in der Türkei | aus der Türkei
+| người, công ty | zu Anna, zum Arzt | bei Anna, beim Arzt | von Anna, vom Arzt
+| nhà mình | nach Hause | zu Hause | von zu Hause
+| toà nhà, không gian kín | in die Schule | in der Schule | aus der Schule
+## Thời gian [A1]
+| Giới từ | Dùng với | Ví dụ
+| um | giờ | um acht Uhr
+| am | ngày, buổi | am Montag, am Abend (nhưng: in der Nacht)
+| im | tháng, mùa | im Mai, im Winter
+| seit + {D:Dat.} | từ quá khứ tới giờ | seit einem Jahr
+| vor + {D:Dat.} | cách đây | vor einem Jahr
+| in + {D:Dat.} | sau … nữa | in einem Jahr
+| von … bis | từ … đến | von neun bis zwölf
+- Năm đứng một mình không có „in“: Ich bin **2001** geboren, hoặc im Jahr 2001.
+= Wir fahren mit dem Zug zu meinen Großeltern. :: Chúng tôi đi tàu tới nhà ông bà.
+= Die Katze sitzt unter dem Sofa. :: Con mèo ngồi dưới ghế sofa.
+! Ich fahre zu Berlin. :: Ich fahre nach Berlin. :: Thành phố và nước không quán từ dùng nach.
+! Ich lerne seit ein Jahr Deutsch. :: Ich lerne seit einem Jahr Deutsch. :: seit luôn đi với Dativ.
+? Häng das Bild bitte an ___ Wand! :: die :: der :: den :: Wohin: Akkusativ, die Wand.
+? Das Geschenk ist für ___ Vater. (mein) :: meinen :: meinem :: mein :: für luôn đi với Akkusativ.
+? Am Samstag gehe ich ___ Arzt. :: zum :: nach :: beim :: Đi tới một người dùng zu + Dativ.
+? ___ drei Tagen habe ich ihn getroffen. (cách đây) :: Vor :: Seit :: In :: vor + Dativ: cách đây.
+~ kasus, praep-genitiv, verben-praepositionen, verwechslung
+
+@ praep-genitiv :: Präpositionen mit Genitiv :: Giới từ đi với Genitiv :: 25,58
+> wegen, während, trotz, (an)statt đi với Genitiv trong văn viết. Khi nói, người ta hay dùng Dativ.
+## Thường gặp [A2]
+| Giới từ | Nghĩa | Ví dụ
+| wegen | vì | wegen des Regens
+| während | trong khi, trong suốt | während der Ferien
+| trotz | mặc dù | trotz des Lärms
+| statt, anstatt | thay vì | statt eines Briefes
+| innerhalb, außerhalb | trong vòng, ngoài | innerhalb einer Woche
+## Trang trọng [B2]
+| Giới từ | Nghĩa | Ví dụ
+| aufgrund | do, bởi | aufgrund der hohen Kosten
+| infolge | do hậu quả của | infolge des Unfalls
+| dank | nhờ | dank ihrer Hilfe
+| angesichts | trước tình hình | angesichts der Lage
+| anhand | dựa trên | anhand mehrerer Beispiele
+| mithilfe | với sự giúp đỡ của | mithilfe eines Wörterbuchs
+| hinsichtlich, bezüglich | về, liên quan đến | hinsichtlich des Termins
+| laut | theo | laut des Berichts, laut dem Bericht
+- dank và laut đi được với cả Genitiv và Dativ.
+- Với đại từ: **wegen mir** (khi nói), **meinetwegen**, deinetwegen.
+## Đổi từ mệnh đề phụ [B2]
+| Mệnh đề phụ | Giới từ + danh từ
+| weil es regnet | wegen des Regens
+| obwohl es laut ist | trotz des Lärms
+| während wir essen | während des Essens
+= Trotz der Kälte gingen sie spazieren. :: Bất chấp trời lạnh, họ vẫn đi dạo.
+= Aufgrund eines technischen Fehlers fällt der Zug aus. :: Do lỗi kỹ thuật, chuyến tàu bị huỷ.
+! wegen das Wetter :: wegen des Wetters :: wegen đi với Genitiv, das Wetter thêm -s.
+? ___ des schlechten Wetters fand das Fest statt. (mặc dù) :: Trotz :: Wegen :: Während :: trotz = mặc dù.
+? Während ___ Pause trinke ich Kaffee. :: der :: die :: des :: die Pause ở Genitiv là der Pause.
+? Innerhalb ___ müssen Sie antworten. :: eines Monats :: einem Monats :: einen Monat :: innerhalb + Genitiv: eines Monats.
+~ genitiv, praepositionen, temporal-kausal, konzessiv, nominalisierung
+
+@ verben-praepositionen :: Verben und Adjektive mit Präpositionen :: Động từ và tính từ đi với giới từ :: 29,40,41
+> Học cả cụm động từ + giới từ + cách. Hỏi và thay thế: vật dùng wo(r)- và da(r)-, người dùng giới từ + đại từ.
+## Động từ thường gặp [B1]
+| Giới từ | Động từ
+| auf + {A:Akk.} | warten, sich freuen (mong chờ), achten, hoffen, sich vorbereiten, sich konzentrieren, sich verlassen, sich beziehen
+| über + {A:Akk.} | sich freuen (vui về), sich ärgern, sprechen, nachdenken, sich beschweren, sich informieren
+| an + {A:Akk.} | denken, sich erinnern, glauben, sich gewöhnen
+| an + {D:Dat.} | teilnehmen, arbeiten, zweifeln
+| für + {A:Akk.} | sich interessieren, sich entscheiden, danken, sorgen
+| um + {A:Akk.} | bitten, sich kümmern, sich bewerben
+| mit + {D:Dat.} | sprechen, telefonieren, anfangen, sich beschäftigen, sich befassen
+| von + {D:Dat.} | träumen, abhängen, erzählen, handeln
+| nach + {D:Dat.} | fragen, suchen, sich erkundigen, riechen
+| vor + {D:Dat.} | Angst haben, warnen, sich fürchten
+## Tính từ thường gặp [B1]
+| + {A:Akk.} | + {D:Dat.}
+| stolz auf, gespannt auf, wütend auf, eifersüchtig auf, neidisch auf | zufrieden mit, einverstanden mit, verwandt mit, beschäftigt mit
+| verantwortlich für, bekannt für, dankbar für | abhängig von, begeistert von, überzeugt von
+| froh über, traurig über | interessiert an, reich an, arm an
+## Da- và Wo- [B1]
+| | Vật, sự việc | Người
+| Hỏi | **Worauf** wartest du? | **Auf wen** wartest du?
+| Thay thế | Ich warte **darauf**. | Ich warte **auf ihn**.
+- Chèn **-r-** khi giới từ bắt đầu bằng nguyên âm: dar**auf**, wor**an**. Còn lại: dafür, womit.
+- da(r)- báo trước một mệnh đề: Ich freue mich **darauf, dass** du kommst. Ich denke **daran**, früher zu gehen.
+## Danh từ hoá trong văn viết [B1]
+- Danh từ thường giữ nguyên giới từ: teilnehmen an → die Teilnahme **an**; abhängig von → die Abhängigkeit **von**. Nhưng interessiert sich **für** → das Interesse **an**.
+= Erinnerst du dich an unseren ersten Lehrer? :: Bạn có nhớ thầy giáo đầu tiên của chúng ta không?
+= Sie ist sehr stolz auf ihren Sohn. :: Cô ấy rất tự hào về con trai.
+= Worüber habt ihr gesprochen? :: Các bạn đã nói về chuyện gì?
+! Ich warte für den Bus. :: Ich warte auf den Bus. :: warten đi với auf + Akkusativ, không dịch từ „wait for“.
+! Ich bin interessiert für Kunst. :: Ich bin interessiert an Kunst. :: Tính từ interessiert đi với an; động từ sich interessieren đi với für.
+? ___ denkst du? An meine Prüfung. :: Woran :: Worauf :: An wen :: Hỏi về vật: wo + r + an.
+? Ich interessiere mich ___ Geschichte. :: für :: an :: über :: sich interessieren für + Akkusativ.
+? Kennst du Frau Lang? Ja, ich habe oft ___ gesprochen. :: mit ihr :: damit :: womit :: Chỉ người thì dùng giới từ + đại từ.
+? Er ist mit ___ zufrieden. :: seinem Gehalt :: sein Gehalt :: seines Gehalts :: zufrieden mit + Dativ.
+~ praepositionen, reflexiv, verwechslung, nominalisierung, relativsaetze
+
+%% satz :: Satzbau :: Câu và trật tự từ
+
+@ fragen :: W-Fragen und Ja/Nein-Fragen :: Câu hỏi :: 3
+> Câu hỏi có từ hỏi: động từ ở vị trí 2. Câu hỏi có/không: động từ đứng đầu.
+## Từ hỏi [A1]
+| Từ hỏi | Hỏi về | Từ hỏi | Hỏi về
+| wer / wen / wem | ai (Nom. / Akk. / Dat.) | wo | ở đâu
+| wessen | của ai | wohin | đi đâu
+| was | cái gì | woher | từ đâu
+| wann | khi nào | wie | thế nào
+| warum | tại sao | wie viel / wie viele | bao nhiêu (không đếm / đếm được)
+| welcher, welche, welches | cái nào | wie lange / wie oft | bao lâu / bao nhiêu lần
+- welcher chọn trong một nhóm đã biết. **Was für ein** hỏi về loại: Was für ein Auto hast du?
+## Trả lời ja, nein, doch [A1]
+- Câu hỏi có phủ định mà câu trả lời là „có“ thì dùng **doch**: Hast du keinen Hunger? **Doch**, sehr!
+= Wem gehört diese Jacke? :: Áo khoác này của ai?
+= Kommst du aus Vietnam? :: Bạn đến từ Việt Nam à?
+! Wo du wohnst? :: Wo wohnst du? :: Động từ phải ở vị trí 2, trước chủ ngữ.
+? ___ hilfst du? Meinem Vater. :: Wem :: Wen :: Wer :: helfen đi với Dativ nên hỏi bằng wem.
+? Magst du keinen Kaffee? – ___, ich trinke ihn jeden Tag. :: Doch :: Ja :: Nein :: Phản bác câu hỏi phủ định bằng doch.
+? ___ fährst du im Sommer? Nach Italien. :: Wohin :: Wo :: Woher :: Hỏi đích đến dùng wohin.
+~ wortstellung, kasus, nebensaetze, verben-praepositionen
+
+@ negation :: Negation :: Phủ định với nicht và kein :: 9
+> kein phủ định danh từ có ein hoặc không có quán từ. nicht phủ định mọi thứ còn lại.
+## kein hay nicht [A1]
+| kein | nicht
+| Ich habe **ein** Auto. → Ich habe **kein** Auto. | Ich kaufe **das** Auto **nicht**.
+| Ich trinke Milch. → Ich trinke **keine** Milch. | Ich arbeite **nicht**.
+| Ich habe Zeit. → Ich habe **keine** Zeit. | Das ist **nicht** mein Auto.
+- kein chia đuôi như ein, có thêm số nhiều keine.
+## nicht đứng ở đâu [A1]
+| Phủ định | Vị trí | Ví dụ
+| cả câu | cuối câu, sau tân ngữ xác định | Ich verstehe die Frage nicht.
+| câu có động từ ở cuối | trước động từ cuối | Ich habe ihn nicht gesehen. Ich stehe nicht auf.
+| tính từ, trạng từ | ngay trước | Das ist nicht teuer. Er fährt nicht schnell.
+| cụm giới từ, nơi chốn | ngay trước | Ich wohne nicht in Bonn.
+| một phần cụ thể | ngay trước phần đó | Nicht ich, sondern er hat angerufen.
+## Từ phủ định khác [A1]
+| Khẳng định | Phủ định
+| etwas, alles | nichts
+| jemand | niemand
+| immer, oft, manchmal | nie, niemals
+| schon | noch nicht
+| noch | nicht mehr, kein … mehr
+| überall, irgendwo | nirgends, nirgendwo
+= Ich habe leider keine Geschwister. :: Tiếc là tôi không có anh chị em.
+= Er wohnt nicht mehr in München. :: Anh ấy không còn sống ở München nữa.
+! Ich habe nicht Zeit. :: Ich habe keine Zeit. :: Danh từ không có quán từ được phủ định bằng kein.
+! Ich nicht verstehe das. :: Ich verstehe das nicht. :: Động từ luôn ở vị trí 2, nicht không chen vào trước.
+? Das ist ___ mein Hund. :: nicht :: kein :: keinen :: Trước mein, dein … dùng nicht.
+? Wir haben heute ___ Unterricht. (der) :: keinen :: nicht :: kein :: Akkusativ giống đực: keinen.
+? Ist er schon da? Nein, ___. :: noch nicht :: nicht mehr :: nie :: Phủ định của schon là noch nicht.
+~ artikelwoerter, wortstellung, fragen
+
+@ wortstellung :: Wortstellung :: Trật tự từ trong câu :: 32,64
+> Động từ chia đứng vị trí 2, phần động từ còn lại đứng cuối. Mọi thứ khác nằm giữa hai phần đó.
+## Vị trí của động từ [B1]
+| Loại câu | Vị trí động từ chia | Ví dụ
+| câu kể, câu hỏi W | 2 | Morgen **kommt** mein Bruder.
+| câu hỏi có/không, mệnh lệnh | 1 | **Kommt** er morgen?
+| mệnh đề phụ | cuối | …, weil er morgen **kommt**.
+- Trước động từ chỉ có **một** thành phần. Thành phần đó có thể dài: **Am letzten Montag im Mai** beginnt der Kurs.
+## Khung động từ [B1]
+| Cấu trúc | Vị trí 2 | Phần giữa | Cuối câu
+| Perfekt | Ich habe | gestern lange | gewartet.
+| Modalverb | Sie muss | heute noch | arbeiten.
+| Futur | Er wird | uns bald | besuchen.
+| Passiv | Das Bad wird | gerade | geputzt.
+| tách được | Wir laden | alle Nachbarn | ein.
+## Trong phần giữa [B1]
+- **Đại từ trước danh từ.** Hai danh từ: Dativ trước Akkusativ. Hai đại từ: Akkusativ trước Dativ.
+- Trạng ngữ thường theo **TeKaMoLo**: khi nào (temporal), vì sao (kausal), thế nào (modal), ở đâu (lokal).
+| Te | Ka | Mo | Lo
+| Er fährt **morgen** | **wegen der Arbeit** | **mit dem Auto** | **nach Kiel**.
+- TeKaMoLo là gợi ý, không phải luật cứng. Phần muốn nhấn mạnh có thể đưa lên đầu câu hoặc dời về gần cuối.
+## Sau động từ cuối câu [B2]
+- Mệnh đề phụ, mệnh đề zu và vế so sánh đứng sau phần động từ cuối: Ich habe gehofft, **dass du kommst**. Es hat länger gedauert **als geplant**.
+## Trong mệnh đề phụ [B2]
+- Khi có hai nguyên mẫu cuối câu, haben hoặc werden đứng **trước** chúng: …, weil ich lange **habe** warten müssen.
+= Gestern hat mir meine Kollegin ihr neues Büro gezeigt. :: Hôm qua đồng nghiệp cho tôi xem văn phòng mới của cô ấy.
+= Wir gehen am Sonntag bei schönem Wetter gemeinsam in den Park. :: Chủ nhật nếu trời đẹp chúng tôi cùng ra công viên.
+! Heute ich gehe ins Kino. :: Heute gehe ich ins Kino. :: Chỉ một thành phần đứng trước động từ.
+! Ich habe gegessen heute Pizza. :: Ich habe heute Pizza gegessen. :: Partizip II đứng cuối câu.
+? Welcher Satz ist richtig? :: Am Montag fängt der Kurs an. :: Am Montag der Kurs fängt an. :: Am Montag der Kurs anfängt. :: Động từ chia ở vị trí 2, tiền tố ở cuối.
+? Ich habe ___ gekauft. :: meiner Mutter Blumen :: Blumen meine Mutter :: meine Mutter Blumen :: Hai danh từ: Dativ (meiner Mutter) trước Akkusativ.
+? Wir fahren ___ nach Rom. :: im Mai mit dem Zug :: dem Zug mit im Mai :: im Mai Zug mit dem :: TeKaMoLo: thời gian trước, cách thức sau.
+~ nebensaetze, konjunktionen, zwei-objekte, negation, fragen
+
+%% konn :: Konnektoren und Nebensätze :: Liên từ và mệnh đề phụ
+
+@ konjunktionen :: Konjunktionen im Überblick :: Tổng quan về từ nối :: 10
+> Từ nối quyết định chỗ của động từ. Có ba nhóm: vị trí 0, vị trí 1 và động từ cuối câu.
+## Ba nhóm [A1]
+| Nhóm | Từ nối | Trật tự | Ví dụ
+| vị trí 0 (nối hai câu chính) | und, aber, oder, denn, sondern | không đổi | Ich bleibe hier, **denn ich bin** müde.
+| vị trí 1 (trạng từ nối) | deshalb, trotzdem, dann, danach, außerdem, sonst | động từ rồi chủ ngữ | Ich bin müde, **deshalb bleibe ich** hier.
+| đầu mệnh đề phụ | weil, dass, wenn, ob, obwohl, als, damit … | động từ cuối | Ich bleibe hier, **weil** ich müde **bin**.
+- Mẹo nhớ nhóm 0: **ADUSO** (aber, denn, und, sondern, oder).
+## Dễ lẫn [A1]
+- **aber** = nhưng. **sondern** = mà là, chỉ dùng sau phủ định: nicht rot, **sondern** blau.
+- **denn** và **weil** cùng nghĩa „vì“, khác vị trí động từ.
+- Khi mệnh đề phụ đứng trước, câu chính bắt đầu bằng động từ: Weil ich müde bin, **bleibe** ich hier.
+= Sie wollte anrufen, aber ihr Akku war leer. :: Cô ấy định gọi nhưng điện thoại hết pin.
+= Es regnet, trotzdem gehen wir raus. :: Trời mưa, dù vậy chúng tôi vẫn ra ngoài.
+! Ich bin krank, deshalb ich bleibe im Bett. :: Ich bin krank, deshalb bleibe ich im Bett. :: deshalb chiếm vị trí 1, động từ đứng ngay sau.
+! Ich lerne, weil ich habe Prüfung. :: Ich lerne, weil ich eine Prüfung habe. :: Sau weil động từ đứng cuối.
+? Das ist kein Tee, ___ Kaffee. :: sondern :: aber :: oder :: Sau phủ định, sửa lại cho đúng: sondern.
+? Er ist müde, denn ___ schlecht geschlafen. :: er hat :: hat er :: er :: denn ở vị trí 0 nên trật tự câu không đổi: chủ ngữ rồi động từ.
+? Ich komme später, weil ich noch ___. :: arbeiten muss :: muss arbeiten :: arbeite muss :: Modalverb chia đứng cuối mệnh đề phụ.
+~ nebensaetze, wortstellung, doppelkonnektoren, temporal-kausal
+
+@ nebensaetze :: Nebensätze im Überblick :: Tổng quan về mệnh đề phụ :: 19
+> Dấu phẩy, từ nối, chủ ngữ, …, động từ chia ở cuối. Đứng trước thì câu chính bắt đầu bằng động từ.
+## Chọn từ nối theo ý [A2]
+| Ý muốn nói | Từ nối | Ví dụ
+| điều kiện | wenn, falls | Wenn du willst, helfe ich dir.
+| lý do | weil, da | Da es spät ist, gehen wir.
+| nhượng bộ | obwohl | Obwohl er krank ist, arbeitet er.
+| cách thức | indem | Man lernt, indem man übt.
+| kết quả | sodass | Es war laut, sodass ich nichts hörte.
+| thời gian | als, wenn, während, bevor, nachdem, seit(dem), bis, sobald | Bevor du gehst, mach das Licht aus.
+| mục đích | damit, um … zu | Ich spare, damit wir reisen können.
+| nội dung | dass, ob, từ hỏi W | Ich weiß nicht, ob sie kommt.
+## dass hay ob [A2]
+- **dass**: nội dung chắc là vậy. **ob**: có hay không, chưa rõ. Câu hỏi có từ hỏi giữ nguyên từ hỏi: Weißt du, **wann** der Zug fährt?
+## Động từ ở cuối [A2]
+- Động từ tách viết liền: …, weil ich früh **aufstehe**.
+- Perfekt: …, dass er schon **gegessen hat**. Modalverb: …, weil ich **gehen muss**.
+= Ich glaube, dass sie recht hat. :: Tôi nghĩ là cô ấy đúng.
+= Wenn ich Zeit habe, koche ich selbst. :: Khi có thời gian, tôi tự nấu ăn.
+! Ich weiß nicht, wo ist der Bahnhof. :: Ich weiß nicht, wo der Bahnhof ist. :: Câu hỏi gián tiếp có động từ ở cuối.
+! Wenn es regnet, wir bleiben zu Hause. :: Wenn es regnet, bleiben wir zu Hause. :: Sau mệnh đề phụ, câu chính bắt đầu bằng động từ.
+? Weißt du, ___ der Laden heute offen ist? :: ob :: dass :: wenn :: Câu hỏi có/không gián tiếp dùng ob.
+? Er ruft an, sobald er ___. :: ankommt :: kommt an :: an kommt :: Động từ tách viết liền ở cuối mệnh đề phụ.
+? Ich mache einen Kurs, ___ ich besser schreiben kann. :: damit :: um :: denn :: Mục đích, có chủ ngữ riêng và động từ chia: damit.
+~ konjunktionen, temporal-kausal, konditional, konzessiv, konsekutiv, modalsaetze, subjekt-objekt
+
+@ temporal-kausal :: Temporale und kausale Konnektoren :: Thời gian và nguyên nhân :: 19,53
+> als = một lần trong quá khứ. wenn = lặp lại, hoặc hiện tại và tương lai. Lý do đi với weil, kết quả đi với deshalb.
+## Thời gian [A2]
+| Từ nối | Nghĩa | Ghi chú
+| als | khi | một lần hoặc một giai đoạn trong quá khứ
+| wenn | khi, mỗi khi | lặp lại, hiện tại, tương lai
+| während | trong khi | hai việc cùng lúc; cũng dùng để đối lập
+| bevor, ehe | trước khi |
+| nachdem | sau khi | lùi một thì so với câu chính
+| seit(dem) | từ khi | việc còn kéo dài: hay dùng Präsens
+| bis | cho đến khi |
+| sobald | ngay khi |
+| solange | chừng nào |
+## Cùng ý, ba cách nói [B2]
+| Mệnh đề phụ | Trạng từ nối (vị trí 1) | Giới từ + danh từ
+| bevor | davor, vorher | vor + {D:Dat.}
+| nachdem | danach, dann | nach + {D:Dat.}
+| während | währenddessen, gleichzeitig | während + {G:Gen.}
+| seitdem | seitdem | seit + {D:Dat.}
+| weil, da | nämlich (đứng sau động từ) | wegen + {G:Gen.}, aufgrund + {G:Gen.}
+| (kết quả) sodass | deshalb, daher, darum, deswegen | infolge + {G:Gen.}
+## Lý do [B2]
+- **da** hay đứng đầu câu, khi lý do đã biết. **weil** dùng để trả lời warum.
+- **nämlich** không bao giờ đứng đầu câu: Ich gehe, ich habe **nämlich** einen Termin.
+- **aus** Liebe, aus Angst: động cơ có chủ ý. **vor** Freude, vor Angst: phản ứng không kiểm soát (vor Kälte zittern).
+= Als ich sechs war, zogen wir nach Hue. :: Khi tôi sáu tuổi, chúng tôi chuyển đến Huế.
+= Seitdem er Sport treibt, schläft er besser. :: Từ khi chơi thể thao, anh ấy ngủ ngon hơn.
+= Sie weinte vor Freude. :: Cô ấy khóc vì vui sướng.
+! Wenn ich gestern nach Hause kam, war niemand da. :: Als ich gestern nach Hause kam, war niemand da. :: Một lần trong quá khứ dùng als.
+! Ich gehe, nämlich ich bin müde. :: Ich gehe, ich bin nämlich müde. :: nämlich đứng sau động từ.
+? Immer ___ wir Oma besuchten, gab es Kuchen. :: wenn :: als :: ob :: Lặp lại trong quá khứ: wenn.
+? ___ sie arbeitet, passt der Opa auf das Kind auf. :: Während :: Bis :: Nachdem :: Hai việc cùng lúc: während.
+? Er zitterte ___ Kälte. :: vor :: aus :: wegen den :: Phản ứng không kiểm soát được: vor.
+~ nebensaetze, plusquamperfekt, praep-genitiv, konsekutiv, nominalisierung
+
+@ konditional :: Konditionalsätze :: Câu điều kiện :: 57
+> Có thể xảy ra: Indikativ. Không có thật: Konjunktiv II ở cả hai vế.
+## Ba mức [B2]
+| Mức | Thì | Ví dụ
+| có thể xảy ra | Indikativ | Wenn ich Zeit **habe**, **komme** ich.
+| không thật ở hiện tại | Konjunktiv II | Wenn ich Zeit **hätte**, **würde** ich **kommen**.
+| không thật ở quá khứ | hätte/wäre + Partizip II | Wenn ich Zeit **gehabt hätte**, **wäre** ich **gekommen**.
+## Bỏ wenn [B2]
+- Đưa động từ lên đầu, thường trong văn viết: **Hätte** ich mehr Geld, würde ich reisen. **Sollten** Sie Fragen haben, rufen Sie an.
+## Từ nối khác [B2]
+| Từ nối | Nghĩa | Trật tự
+| falls | phòng khi, nếu lỡ | động từ cuối
+| sofern | miễn là | động từ cuối
+| vorausgesetzt, (dass) | với điều kiện là | với dass: động từ cuối
+| angenommen, (dass) | giả sử | với dass: động từ cuối
+| es sei denn, … | trừ khi | như câu chính; với dass: động từ cuối
+| sonst, andernfalls | nếu không thì | động từ ngay sau
+| bei + {D:Dat.} | khi, nếu có | bei Regen = wenn es regnet
+= Falls du den Bus verpasst, hole ich dich ab. :: Nếu lỡ xe buýt thì tôi sẽ đón bạn.
+= Wir grillen am Samstag, es sei denn, es regnet. :: Thứ bảy chúng ta nướng thịt, trừ khi trời mưa.
+! Wenn ich würde reich sein, … :: Wenn ich reich wäre, … :: Với sein, haben và Modalverben dùng wäre, hätte, könnte.
+! Wenn ich das gewusst habe, wäre ich gekommen. :: Wenn ich das gewusst hätte, wäre ich gekommen. :: Quá khứ không thật cần hätte + Partizip II.
+? Wenn ich du ___, würde ich mich entschuldigen. :: wäre :: bin :: würde :: Không có thật: Konjunktiv II của sein.
+? ___ du Hilfe brauchen, melde dich. :: Solltest :: Wenn :: Falls :: Bỏ wenn: động từ (solltest) đứng đầu.
+? Hätte er besser aufgepasst, ___ der Unfall nicht passiert. :: wäre :: hätte :: würde :: passieren dùng sein nên wäre … passiert.
+~ konjunktiv2, nebensaetze, temporal-kausal
+
+@ konzessiv :: Konzessive Sätze :: Nhượng bộ: mặc dù, tuy nhiên :: 56
+> obwohl mở đầu mệnh đề phụ, trotzdem mở đầu câu kết quả, trotz đi với danh từ.
+## Cùng ý, bốn cách nói [B2]
+| Cách | Trật tự | Ví dụ
+| obwohl | động từ cuối | **Obwohl** es kalt ist, schwimmt er.
+| trotzdem, dennoch | động từ ngay sau | Es ist kalt. **Trotzdem** schwimmt er.
+| trotz + {G:Gen.} | giới từ + danh từ | **Trotz** der Kälte schwimmt er.
+| zwar …, aber … | hai câu chính | Es ist **zwar** kalt, **aber** er schwimmt.
+- **obgleich, obschon, wenngleich** = obwohl, trang trọng hơn.
+- **auch wenn, selbst wenn** = cho dù, kể cả khi: Auch wenn es regnet, gehe ich joggen.
+- **Từ hỏi + (auch) immer** = dù … đi nữa: Was auch immer du sagst, ich glaube dir.
+## Phân biệt [B2]
+- **während, wohingegen** nêu sự đối lập, không phải nhượng bộ: Sie ist fleißig, während ihr Bruder faul ist.
+= Obwohl er wenig Zeit hatte, half er uns. :: Mặc dù ít thời gian, anh ấy vẫn giúp chúng tôi.
+= Das Hotel war teuer, dennoch waren wir unzufrieden. :: Khách sạn đắt, vậy mà chúng tôi vẫn không hài lòng.
+! Trotzdem es regnet, gehe ich raus. :: Obwohl es regnet, gehe ich raus. :: Trong tiếng Đức chuẩn, trotzdem không mở đầu mệnh đề phụ.
+! Obwohl er krank ist, aber er arbeitet. :: Obwohl er krank ist, arbeitet er. :: Không dùng obwohl và aber cùng lúc như „tuy … nhưng“.
+? ___ sie müde war, tanzte sie weiter. :: Obwohl :: Trotzdem :: Trotz :: Động từ ở cuối nên cần từ nối obwohl.
+? Er hat viel gelernt. ___ hat er die Prüfung nicht bestanden. :: Trotzdem :: Obwohl :: Deshalb :: Động từ ngay sau, ý trái mong đợi: trotzdem.
+? ___ seines Alters ist er sehr fit. :: Trotz :: Obwohl :: Dennoch :: Đứng trước danh từ ở Genitiv: trotz.
+~ nebensaetze, praep-genitiv, doppelkonnektoren, konsekutiv
+
+@ konsekutiv :: Konsekutive Sätze :: Kết quả: đến nỗi, vì vậy :: 60
+> sodass nêu kết quả của cả câu trước. so … dass nêu mức độ dẫn tới kết quả.
+## Các cách nói [B2]
+| Cách | Ví dụ
+| sodass (so dass) | Der Strom fiel aus, **sodass** wir nicht kochen konnten.
+| so + tính từ/trạng từ …, dass | Es war **so** heiß, **dass** niemand schlafen konnte.
+| solch-, ein so … dass | Er hatte **solche** Angst, **dass** er zitterte.
+| deshalb, daher, folglich, infolgedessen, somit | Der Strom fiel aus, **folglich** blieb die Küche kalt.
+| zu …, um … zu | Der Koffer ist **zu** schwer, **um** ihn **zu** tragen.
+| zu …, als dass + Konjunktiv II | Er ist zu müde, **als dass** er noch fahren könnte.
+- Mệnh đề sodass luôn đứng **sau** câu chính.
+## sodass hay damit [B2]
+- **sodass** = kết quả đã xảy ra. **damit** = mục đích mong muốn.
+= Sie sprach so leise, dass man sie kaum verstand. :: Cô ấy nói nhỏ đến mức hầu như không ai hiểu.
+= Ich habe den Zug verpasst, sodass ich zu spät kam. :: Tôi lỡ tàu nên đến muộn.
+! Sodass ich zu spät kam, habe ich den Zug verpasst. :: Ich habe den Zug verpasst, sodass ich zu spät kam. :: Kết quả phải đứng sau nguyên nhân.
+? Der Film war ___ langweilig, dass ich einschlief. :: so :: sehr :: zu :: so + tính từ …, dass.
+? Es hat geschneit, ___ fielen viele Flüge aus. :: infolgedessen :: sodass :: weil :: Động từ đứng ngay sau nên cần trạng từ nối.
+? Ich schreibe es auf, ___ ich es nicht vergesse. :: damit :: sodass :: so dass :: Đây là mục đích, không phải kết quả đã xảy ra.
+~ nebensaetze, temporal-kausal, infinitiv-zu, konzessiv
+
+@ modalsaetze :: Modale Nebensätze :: Cách thức: bằng cách, như thể :: 61
+> indem = bằng cách. ohne dass = mà không. als ob = như thể, đi với Konjunktiv II.
+## Từ nối [B2]
+| Từ nối | Nghĩa | Ví dụ
+| indem | bằng cách | Man spart Strom, **indem** man das Licht ausmacht.
+| dadurch, dass | nhờ việc | **Dadurch, dass** wir früh buchten, war es billig.
+| ohne dass / ohne … zu | mà không | Er ging, **ohne** etwas **zu** sagen.
+| (an)statt dass / (an)statt … zu | thay vì | Sie schläft, **statt zu** lernen.
+| als ob, als wenn | như thể | Er tut, **als ob** er schliefe.
+| wie | như | Alles lief, **wie** wir es geplant hatten.
+| je …, desto/umso | càng … càng | **Je** mehr ich lese, **desto** mehr verstehe ich.
+## Chọn dạng zu hay dass [B2]
+- Cùng chủ ngữ: ohne … zu, statt … zu. Khác chủ ngữ: ohne dass, statt dass.
+## als ob [B2]
+- Thường dùng Konjunktiv II: Sie tut so, als ob sie nichts **wüsste**. Bỏ ob thì động từ đứng ngay sau als: …, als **wüsste** sie nichts.
+- Danh từ thay cho indem: **durch + Akkusativ**: durch regelmäßiges Üben.
+= Er lernt Vokabeln, indem er Karten schreibt. :: Anh ấy học từ bằng cách viết thẻ.
+= Sie kam herein, ohne dass wir sie hörten. :: Cô ấy vào mà chúng tôi không nghe thấy.
+! Er ging, ohne zu verabschieden sich. :: Er ging, ohne sich zu verabschieden. :: zu + Infinitiv đứng cuối cùng.
+? Sie wurde gesund, ___ sie viel schlief. :: indem :: ohne dass :: als ob :: Cách thức: bằng cách ngủ nhiều.
+? Er tut so, als ob er reich ___. :: wäre :: ist gewesen :: sein :: als ob đi với Konjunktiv II.
+? ___ zu helfen, sah er nur zu. :: Statt :: Indem :: Als :: Thay vì giúp: statt … zu.
+~ nebensaetze, infinitiv-zu, doppelkonnektoren, konjunktiv2
+
+@ subjekt-objekt :: Subjekt- und Objektsätze :: Mệnh đề làm chủ ngữ hoặc tân ngữ :: 63
+> Cả một mệnh đề có thể thay cho chủ ngữ (Was?) hoặc tân ngữ. Mở đầu bằng dass, ob hoặc từ hỏi.
+## Hai vai trò [B2]
+| Vai trò | Thay cho | Ví dụ
+| chủ ngữ | Das ist wichtig. | **Dass du ehrlich bist**, ist wichtig. / Es ist wichtig, **dass du ehrlich bist**.
+| tân ngữ | Ich weiß das. | Ich weiß, **dass du ehrlich bist**.
+- **es** giữ chỗ cho mệnh đề chủ ngữ. Khi mệnh đề đứng đầu câu, **es biến mất**.
+## Từ mở đầu [B2]
+| Từ | Khi nào
+| dass | nội dung, khẳng định
+| ob | có hay không, sau fragen, nicht wissen, sich fragen
+| wer, wann, wie, warum … | hỏi gián tiếp về một chi tiết
+## Động từ có giới từ [B2]
+- Dùng da(r)- báo trước: Es hängt **davon** ab, **ob** wir Zeit haben. Ich verlasse mich **darauf**, **dass** du kommst.
+## Khi nào đổi sang zu [B2]
+- Cùng chủ ngữ thì thường gọn hơn với zu: Ich hoffe, dass ich gewinne. → Ich hoffe **zu** gewinnen.
+= Es freut mich, dass Sie gekommen sind. :: Tôi vui vì ông/bà đã đến.
+= Ob er die Stelle bekommt, ist noch offen. :: Anh ấy có được nhận việc không thì vẫn chưa rõ.
+! Es dass du hilfst, ist nett. :: Dass du hilfst, ist nett. :: Mệnh đề đứng đầu thì không còn es.
+? Ich frage mich, ___ das stimmt. :: ob :: dass :: wenn :: Chưa rõ có hay không: ob.
+? Es kommt ___ an, wie viel es kostet. :: darauf :: daran :: davon :: ankommen auf: darauf báo trước mệnh đề.
+? ___ sie gewonnen hat, überrascht mich nicht. :: Dass :: Das :: Es :: Mệnh đề chủ ngữ mở đầu bằng dass.
+~ nebensaetze, infinitiv-zu, verben-praepositionen, indirekte-rede
+
+@ relativsaetze :: Relativsätze :: Mệnh đề quan hệ :: 27,46
+> Giống và số theo danh từ đứng trước. Cách theo vai trò trong mệnh đề quan hệ. Động từ đứng cuối.
+## Đại từ quan hệ [B1]
+| | {m:maskulin} | {f:feminin} | {n:neutral} | Plural
+| {N:Nom.} | der | die | das | die
+| {A:Akk.} | den | die | das | die
+| {D:Dat.} | dem | der | dem | **denen**
+| {G:Gen.} | **dessen** | **deren** | **dessen** | **deren**
+- Giống quán từ xác định, trừ Dativ số nhiều và Genitiv.
+## Tìm đúng dạng [B1]
+- 1. Danh từ được giải thích: giống gì, số gì? 2. Trong mệnh đề sau, nó làm gì: chủ ngữ, tân ngữ …?
+| Vai trò | Ví dụ
+| chủ ngữ | der Mann, **der** dort steht
+| tân ngữ Akk. | der Mann, **den** ich kenne
+| tân ngữ Dat. | der Mann, **dem** ich helfe
+| sở hữu | der Mann, **dessen** Hund bellt
+- Sau dessen, deren **không có quán từ**; tính từ sau đó mang đuôi như khi không có quán từ: deren neu**es** Auto.
+## Có giới từ [B2]
+- Giới từ đứng **trước** đại từ quan hệ và quyết định cách: die Freundin, **mit der** ich reise; das Thema, **über das** wir reden.
+- Nơi chốn: **wo** hoặc in dem: die Stadt, **wo / in der** ich wohne.
+## was và wo(r)- [B2]
+- **was** sau alles, etwas, nichts, vieles, das, và khi chỉ cả câu trước: Er kam nicht, **was** mich ärgerte.
+- **wo(r)-** khi có giới từ và chỉ cả câu: Sie hat bestanden, **worüber** sich alle freuen.
+= Das ist die Kollegin, der ich das Buch geliehen habe. :: Đây là đồng nghiệp mà tôi đã cho mượn sách.
+= Die Leute, mit denen wir feiern, sind sehr nett. :: Những người chúng tôi ăn mừng cùng rất dễ mến.
+! der Mann, der ich gesehen habe :: der Mann, den ich gesehen habe :: Trong mệnh đề sau, „người đàn ông“ là tân ngữ Akkusativ.
+! das Haus, das ich wohne in :: das Haus, in dem ich wohne :: Giới từ đứng trước đại từ quan hệ.
+? Die Kinder, ___ ich helfe, sind sechs Jahre alt. :: denen :: den :: die :: helfen + Dativ, số nhiều: denen.
+? Das ist alles, ___ ich weiß. :: was :: das :: welches :: Sau alles dùng was.
+? die Frau, ___ Auto gestohlen wurde :: deren :: dessen :: der :: Sở hữu, danh từ trước là giống cái: deren.
+? der Film, ___ alle sprechen :: über den :: über dem :: den über :: sprechen über + Akkusativ, giống đực: den.
+~ kasus, partizip, verben-praepositionen, nebensaetze
+
+@ doppelkonnektoren :: Doppelkonnektoren :: Từ nối đôi :: 28,44
+> Từ nối đi theo cặp. Chú ý chỗ của động từ và hai vế phải cùng loại.
+## Sáu cặp chính [B1]
+| Cặp | Nghĩa | Ví dụ
+| zwar …, aber … | tuy … nhưng | Die Wohnung ist **zwar** klein, **aber** gemütlich.
+| entweder … oder | hoặc … hoặc | **Entweder** kochen wir, **oder** wir bestellen Pizza.
+| nicht nur …, sondern auch | không chỉ … mà còn | Er spielt **nicht nur** Gitarre, **sondern auch** Klavier.
+| sowohl … als auch | cả … lẫn | Sie spricht **sowohl** Englisch **als auch** Deutsch.
+| weder … noch | không … cũng không | Ich mag **weder** Tee **noch** Kaffee.
+| je …, desto/umso | càng … càng | **Je** älter er wird, **desto** ruhiger ist er.
+| einerseits …, andererseits | một mặt … mặt khác | **Einerseits** ist es teuer, **andererseits** hält es lange.
+## Trật tự [B1]
+| Vế | Động từ
+| je + so sánh hơn | động từ **cuối**
+| desto/umso + so sánh hơn | động từ **ngay sau** cụm so sánh
+| weder, noch (đầu mệnh đề) | động từ ngay sau: **Weder** raucht er, **noch** trinkt er.
+| oder, aber, sondern | không đổi trật tự
+## Lưu ý [B2]
+- weder … noch đã mang nghĩa phủ định, **không thêm nicht hoặc kein**.
+- sowohl … als auch nối hai thành phần cùng loại, không nối hai câu có động từ riêng.
+- Hai chủ ngữ nối bằng sowohl … als auch: động từ thường ở số nhiều. Với entweder … oder và nicht nur … sondern auch: động từ chia theo chủ ngữ gần nó nhất.
+= Je früher du anfängst, desto schneller bist du fertig. :: Bắt đầu càng sớm thì xong càng nhanh.
+= Weder mein Bruder noch meine Schwester hat ein Auto. :: Cả anh lẫn chị tôi đều không có ô tô.
+! Ich habe weder keine Zeit noch Geld. :: Ich habe weder Zeit noch Geld. :: weder … noch đã là phủ định.
+! Je mehr ich übe, desto ich werde besser. :: Je mehr ich übe, desto besser werde ich. :: Sau desto là so sánh hơn, rồi tới động từ.
+? Das Essen war zwar teuer, ___ sehr gut. :: aber :: sondern :: oder :: zwar luôn đi với aber.
+? Je länger wir warten, ___. :: desto teurer wird es :: desto es wird teurer :: desto wird es teurer :: desto + so sánh hơn + động từ + chủ ngữ.
+? Sie lernt ___ Deutsch als auch Spanisch. :: sowohl :: entweder :: nicht nur :: sowohl … als auch.
+~ konjunktionen, komparativ, konzessiv, negation
+
+@ infinitiv-zu :: Infinitiv mit zu, um … zu, damit :: Nguyên mẫu với zu :: 39,45
+> Hai động từ trong câu thì động từ thứ hai thường có zu, trừ sau Modalverben, lassen, gehen, sehen, hören, bleiben.
+## Khi nào có zu [B1]
+| Sau | Ví dụ
+| động từ như versuchen, beginnen, hoffen, vergessen, vorhaben, sich entscheiden | Ich versuche, früher **zu** schlafen.
+| danh từ như Lust, Zeit, Angst, Möglichkeit, Problem | Hast du Lust, ins Kino **zu** gehen?
+| Es ist + tính từ | Es ist wichtig, genug **zu** trinken.
+- Động từ tách: zu nằm giữa: auf**zu**stehen, an**zu**rufen.
+## Khi nào không có zu [B1]
+- Modalverben, werden (Futur), lassen, sehen, hören, fühlen, gehen, fahren, bleiben, thường cả lernen và helfen với cụm ngắn.
+- Ich gehe **einkaufen**. Ich höre ihn **singen**. Bleib **sitzen**!
+## um … zu, damit [B1]
+| Chủ ngữ | Dùng | Ví dụ
+| hai vế cùng chủ ngữ | um … zu | Ich jogge, **um** fit **zu** bleiben.
+| hai vế khác chủ ngữ | damit | Ich spreche langsam, **damit** du mich verstehst.
+- um … zu trả lời „để làm gì“. zu đơn thuần chỉ bổ sung nội dung cho động từ hoặc danh từ.
+- Cùng kiểu: **ohne … zu** (mà không), **statt … zu** (thay vì).
+## Dạng nâng cao [B2]
+| Dạng | Cấu trúc | Ví dụ
+| quá khứ (việc xảy ra trước) | Partizip II + zu haben/sein | Er behauptet, das Buch gelesen **zu haben**.
+| bị động | Partizip II + zu werden | Sie hofft, eingeladen **zu werden**.
+| sein + zu | phải hoặc có thể được làm | Das Formular ist bis Freitag abzugeben.
+| haben + zu | phải làm | Ich habe noch viel zu tun.
+- Chỉ rút gọn thành zu khi chủ ngữ ngầm hiểu trùng với một người trong câu chính: Ich bitte **dich**, leise zu sein.
+= Vergiss nicht, die Tür abzuschließen. :: Đừng quên khoá cửa.
+= Sie geht nach Leipzig, um dort zu studieren. :: Cô ấy đến Leipzig để học đại học ở đó.
+! Ich lerne Deutsch, um in Deutschland arbeiten. :: Ich lerne Deutsch, um in Deutschland zu arbeiten. :: um luôn cần zu ở cuối.
+! Ich habe vergessen, dich zu anrufen. :: Ich habe vergessen, dich anzurufen. :: Động từ tách: zu nằm giữa.
+? Ich habe keine Zeit, ___. :: heute zu kochen :: heute kochen :: zu heute kochen :: Danh từ Zeit cần zu + Infinitiv.
+? Sie arbeitet viel, ___ ihre Kinder studieren können. :: damit :: um :: ohne :: Khác chủ ngữ nên dùng damit.
+? Ich höre die Vögel ___. :: singen :: zu singen :: gesungen :: Sau hören không có zu.
+? Er gibt zu, den Fehler gemacht ___. :: zu haben :: haben zu :: zu sein :: Việc xảy ra trước: Partizip II + zu haben.
+~ nebensaetze, modalverben, trennbar, modalsaetze, lassen

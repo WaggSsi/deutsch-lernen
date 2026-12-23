@@ -1,0 +1,309 @@
+%% modus :: Passiv und Konjunktiv :: Bị động và thể giả định
+
+@ passiv :: Passiv :: Câu bị động :: 20,48,54
+> werden + Partizip II: quan tâm đến việc gì xảy ra, không phải ai làm. Tân ngữ Akkusativ của câu chủ động trở thành chủ ngữ.
+## Cách đổi [A2]
+| | Chủ ngữ | Động từ | Phần còn lại
+| Aktiv | Der Techniker | repariert | {A:den Drucker}.
+| Passiv | {N:Der Drucker} | wird | (vom Techniker) repariert.
+- Người làm: **von + Dativ**. Phương tiện, nguyên nhân: **durch + Akkusativ**. Thường bỏ hẳn.
+- Tân ngữ **Dativ giữ nguyên Dativ**: Man hilft **dem Kind**. → **Dem Kind** wird geholfen.
+## Các thì [A2]
+| Thì | Ví dụ
+| Präsens | Das Auto **wird** repariert.
+| Präteritum | Das Auto **wurde** repariert.
+| Perfekt | Das Auto **ist** repariert **worden**.
+| Plusquamperfekt | Das Auto **war** repariert **worden**.
+| Futur I | Das Auto **wird** repariert **werden**.
+| với Modalverb | Das Auto **muss** repariert **werden**.
+| Modalverb Präteritum | Das Auto **musste** repariert **werden**.
+- Dùng **worden**, không phải geworden.
+## Vorgangspassiv và Zustandspassiv [B2]
+| Quá trình: werden | Trạng thái sau đó: sein
+| Die Tür **wird** geschlossen. (đang được đóng) | Die Tür **ist** geschlossen. (đã đóng)
+## Bị động không có chủ ngữ [B2]
+- Động từ không có tân ngữ Akkusativ vẫn làm được bị động. **es** chỉ giữ chỗ đầu câu, câu có từ khác đứng đầu thì bỏ es, động từ luôn số ít.
+- **Es** wird heute gefeiert. → Heute wird gefeiert.
+## Mở rộng [B2]
+| Dạng | Ví dụ
+| Mệnh đề phụ | Ich weiß, dass das Auto repariert werden **muss**.
+| Konjunktiv II hiện tại | Das Auto **würde** repariert.
+| Konjunktiv II quá khứ | Das Auto **wäre** repariert **worden**.
+| Modalverb, quá khứ không thật | Das Auto **hätte** repariert **werden müssen**.
+| bekommen-Passiv (người nhận làm chủ ngữ) | Er **bekommt** das Paket **geschickt**.
+= In diesem Laden wird Vietnamesisch gesprochen. :: Ở cửa hàng này người ta nói tiếng Việt.
+= Die Rechnung muss heute noch bezahlt werden. :: Hoá đơn phải được thanh toán ngay hôm nay.
+= Die Fenster sind gerade geputzt worden. :: Cửa sổ vừa được lau xong.
+! Das Haus ist 1950 gebaut geworden. :: Das Haus ist 1950 gebaut worden. :: Trong bị động dùng worden.
+! Der Mann wurde geholfen. :: Dem Mann wurde geholfen. :: helfen đi với Dativ và Dativ được giữ nguyên.
+? Die Briefe ___ gestern verschickt. :: wurden :: wurde :: worden :: Chủ ngữ số nhiều, Präteritum: wurden.
+? Der Müll muss noch rausgebracht ___. :: werden :: worden :: sein werden :: Modalverb + Partizip II + werden.
+? „Der Laden ist geöffnet.“ Das ist … :: Zustandspassiv :: Vorgangspassiv :: Perfekt Aktiv :: sein + Partizip II chỉ trạng thái.
+? ___ wurde nicht geantwortet. (ich) :: Mir :: Ich :: Mich :: antworten đi với Dativ, giữ nguyên trong bị động.
+~ passiv-ersatz, lassen, partizip, kasus, futur
+
+@ passiv-ersatz :: Alternativen zum Passiv :: Cách nói thay bị động :: 22,54
+> Nói cùng ý bị động nhưng dùng câu chủ động: man, sich lassen, sein + zu, tính từ -bar.
+## Bốn cách [A2]
+| Câu gốc: Das Problem kann gelöst werden. | Ý nghĩa
+| **Man kann** das Problem lösen. | chủ ngữ chung chung
+| Das Problem **lässt sich** lösen. | có thể
+| Das Problem **ist zu** lösen. | có thể, hoặc phải (tuỳ ngữ cảnh)
+| Das Problem ist lös**bar**. | có thể
+- Mang nghĩa **phải**: Das Formular **ist** bis Montag ab**zu**geben. = muss abgegeben werden.
+- Phủ định của -bar: **un**- + … + -bar: unlösbar, unbezahlbar.
+## Thêm cho văn viết [B2]
+| Cách | Ví dụ
+| sich + động từ | Das Buch **verkauft sich** gut.
+| tính từ -lich | Der Text ist leicht verständ**lich**.
+| gehören + Partizip II (nên, phải) | Das **gehört verboten**.
+| cụm danh từ + động từ | **Anwendung finden** = angewendet werden
+= Das Fenster lässt sich nicht schließen. :: Cửa sổ không đóng được.
+= Diese Pilze sind nicht essbar. :: Loại nấm này không ăn được.
+! Man kann das Problem gelöst werden. :: Man kann das Problem lösen. :: Với man câu là chủ động.
+! Das Auto lässt sich zu reparieren. :: Das Auto lässt sich reparieren. :: Sau lassen không có zu.
+? „Die Aufgabe ist zu schaffen“ bedeutet: :: Die Aufgabe kann geschafft werden. :: Die Aufgabe wurde geschafft. :: Die Aufgabe ist zu schwer. :: sein + zu + Infinitiv: có thể hoặc phải được làm.
+? Seine Schrift ist kaum ___. (lesen) :: lesbar :: gelesen kann :: lesend :: -bar = có thể được …
+? Hier ___ nicht rauchen. (người ta, dürfen) :: darf man :: dürfen man :: wird man darf :: man chia như er/sie/es.
+~ passiv, lassen, infinitiv-zu, wortbildung
+
+@ konjunktiv2 :: Konjunktiv II :: Thể giả định II :: 30,43
+> Nói điều không có thật, ước muốn, lời khuyên và câu lịch sự: würde + Infinitiv, hoặc wäre, hätte, könnte.
+## Hiện tại [B1]
+| Ngôi | sein | haben | werden | können
+| ich, er/sie/es | wäre | hätte | würde | könnte
+| du | wär(e)st | hättest | würdest | könntest
+| wir, sie/Sie | wären | hätten | würden | könnten
+| ihr | wär(e)t | hättet | würdet | könntet
+- Tạo từ Präteritum + Umlaut: müsste, dürfte, könnte, möchte. **sollte và wollte không có Umlaut**.
+- Hầu hết động từ khác: **würde + Infinitiv**. Một số dạng riêng vẫn hay gặp: käme, ginge, wüsste, bräuchte, fände, gäbe.
+## Quá khứ [B1]
+| Dạng | Ví dụ
+| hätte / wäre + Partizip II | Ich **hätte** angerufen. Ich **wäre** gekommen.
+| với Modalverb | Ich **hätte** anrufen **sollen**.
+- Chỉ có **một** dạng quá khứ, dùng cho mọi mốc quá khứ.
+## Dùng để làm gì [B1]
+| Ý | Ví dụ
+| lịch sự | **Könnten** Sie mir helfen? Ich **hätte** gern ein Brot.
+| lời khuyên | An deiner Stelle **würde** ich warten. Du **solltest** mehr schlafen.
+| ước muốn | Wenn ich doch mehr Zeit **hätte**!
+| điều kiện không thật | Wenn ich Flügel **hätte**, **würde** ich fliegen.
+| so sánh không thật | Er redet, als ob er alles **wüsste**.
+| tiếc nuối về quá khứ | **Hätte** ich nur mehr gelernt!
+| suýt nữa | Fast **wäre** ich gefallen.
+| đề nghị | Wir **könnten** ins Museum gehen.
+## Bị động [B2]
+- Hiện tại: Das Haus **würde** verkauft. Quá khứ: Das Haus **wäre** verkauft **worden**.
+- Có Modalverb: Das Haus **könnte** verkauft **werden**. Quá khứ: Das Haus **hätte** verkauft **werden können**.
+= Wärst du bitte so nett und machst die Tür zu? :: Bạn làm ơn đóng cửa giúp được không?
+= Ohne deine Hilfe hätte ich es nicht geschafft. :: Không có bạn giúp thì tôi đã không làm được.
+! Wenn ich Zeit haben würde, … (vụng) :: Wenn ich Zeit hätte, … :: Với haben, sein và Modalverben nên dùng dạng ngắn.
+! Ich hätte gegangen. :: Ich wäre gegangen. :: Chọn hätte/wäre như haben/sein trong Perfekt.
+? ___ Sie mir bitte das Salz geben? :: Könnten :: Konnten :: Kannten :: Lịch sự: Konjunktiv II có Umlaut.
+? Du ___ früher kommen sollen! :: hättest :: wärst :: würdest :: Modalverb ở quá khứ giả định luôn dùng hätte.
+? Er tut so, als ob er mich nicht ___. :: kennen würde :: kennen :: gekannt :: Sau als ob dùng Konjunktiv II: kennen würde.
+? Fast ___ wir den Zug verpasst. :: hätten :: wären :: würden :: verpassen dùng haben.
+~ konditional, praeteritum, modalsaetze, indirekte-rede, modalverben
+
+@ indirekte-rede :: Konjunktiv I und indirekte Rede :: Lời nói gián tiếp :: 38,47
+> Thuật lại lời người khác mà không xác nhận đúng sai: er sagt, er sei krank. Hay gặp trong báo chí và văn viết.
+## Konjunktiv I [B1]
+| Ngôi | sein | haben | kommen | können
+| ich | sei | (habe) | (komme) | könne
+| du | sei(e)st | habest | kommest | könnest
+| er/sie/es | **sei** | **habe** | **komme** | **könne**
+| wir, sie/Sie | seien | (haben) | (kommen) | (können)
+| ihr | sei(e)t | habet | kommet | könnet
+- Tạo từ gốc nguyên mẫu + -e, -est, -e, -en, -et, -en. Chỉ **sein** bất quy tắc.
+- Dạng trong ngoặc trùng Indikativ nên **thay bằng Konjunktiv II**: Sie sagen, sie **hätten** keine Zeit.
+## Các thì [B1]
+| Lời nói trực tiếp | Gián tiếp
+| „Ich arbeite.“ | Er sagt, er **arbeite**.
+| „Ich arbeitete / habe gearbeitet.“ | Er sagt, er **habe** gearbeitet.
+| „Ich bin gegangen.“ | Er sagt, er **sei** gegangen.
+| „Ich werde kommen.“ | Er sagt, er **werde** kommen.
+- Quá khứ chỉ có một dạng: habe/sei + Partizip II.
+## Đổi khi thuật lại [B2]
+- **Ngôi:** ich → er/sie; mein → sein/ihr. **Thời gian, nơi chốn:** heute → an diesem Tag, morgen → am nächsten Tag, hier → dort.
+- **Câu hỏi:** Er fragt, **ob** … / Er fragt, **wann** …
+- **Mệnh lệnh:** dùng sollen hoặc mögen: Sie sagt, ich **solle** warten.
+- Có dass thì động từ cuối, không có dass thì động từ ở vị trí 2.
+## Các cách dùng khác của Konjunktiv I [B1]
+- Lời chúc, công thức cố định: Es **lebe** die Freiheit! Gott **sei** Dank! Man **nehme** zwei Eier.
+= Der Minister erklärte, die Steuern würden nicht steigen. :: Bộ trưởng tuyên bố thuế sẽ không tăng.
+= Sie schreibt, ihr Sohn sei krank gewesen. :: Cô ấy viết rằng con trai cô ấy đã bị ốm.
+! Er sagt, er seie müde. :: Er sagt, er sei müde. :: Ngôi er của sein là sei, không có -e.
+! Sie sagte, dass sei sie krank. :: Sie sagte, dass sie krank sei. :: Có dass thì động từ đứng cuối.
+? Er behauptet, er ___ nichts davon. (wissen) :: wisse :: wisst :: wissen :: Konjunktiv I ngôi er: gốc + -e.
+? Die Nachbarn sagen, sie ___ nichts gehört. :: hätten :: hat :: seien :: haben trùng Indikativ nên thay bằng hätten.
+? „Komm!“ → Sie sagt, ich ___ kommen. :: solle :: komme :: werde :: Mệnh lệnh thuật lại bằng sollen.
+~ konjunktiv2, nebensaetze, subjekt-objekt, perfekt
+
+%% wort :: Wörter und Wortbildung :: Từ dễ nhầm và cấu tạo từ
+
+@ verwechslung :: Leicht verwechselbare Wörter :: 34 cặp từ dễ nhầm :: 33,34,35,36
+> Học theo cặp, kèm một câu ngắn cho mỗi từ.
+## Số lượng và mức độ [B1]
+| Cặp từ | Khác nhau | Ví dụ
+| alle / alles | mọi người, mọi cái (số nhiều) / mọi thứ | Alle sind da. Alles ist fertig.
+| beide / beides | cả hai người, vật / cả hai điều | Beide Kinder schlafen. Beides stimmt.
+| mehr / mehrere | nhiều hơn / vài, nhiều cái | mehr Zeit; mehrere Fehler
+| meist, meistens / die meisten | thường thường / phần lớn (+ danh từ) | Meistens koche ich. Die meisten Gäste sind weg.
+| lang / lange | dài / lâu | ein langer Weg; Ich warte schon lange.
+| allein / alleine | một mình; alleine thân mật hơn | Er wohnt allein.
+| selbst / selber | tự mình; selber thân mật hơn | Ich backe selbst.
+| gern / gerne | cùng nghĩa: thích | Ich singe gern(e).
+## Vị trí: động tác và trạng thái [B1]
+| Đặt (Wohin? + {A:Akk.}) | Đang ở (Wo? + {D:Dat.}) | Quá khứ
+| stellen: đặt đứng | stehen: đứng | stellte, gestellt / stand, gestanden
+| legen: đặt nằm | liegen: nằm | legte, gelegt / lag, gelegen
+| setzen: đặt ngồi | sitzen: ngồi | setzte, gesetzt / saß, gesessen
+| hängen: treo lên | hängen: đang treo | hängte, gehängt / hing, gehangen
+- Động từ đặt là động từ yếu và có tân ngữ. Động từ trạng thái là động từ mạnh.
+## Đổi giới từ, đổi nghĩa [B1]
+| Cặp từ | Khác nhau | Ví dụ
+| bestehen aus / bestehen in + {D:Dat.} | gồm có / bản chất nằm ở | Das Team besteht aus fünf Personen. Das Problem besteht darin, dass …
+| gehören + {D:Dat.} / gehören zu | của ai / thuộc nhóm | Das Rad gehört mir. Er gehört zum Team.
+| handeln von / es handelt sich um | kể về / đó là | Der Roman handelt von Liebe. Es handelt sich um einen Irrtum.
+| kämpfen für / um / gegen | vì / để giành / chống lại | für Freiheit, um den Sieg, gegen Armut kämpfen
+| leiden an / leiden unter + {D:Dat.} | mắc bệnh / khổ vì | Sie leidet an Asthma. Er leidet unter dem Stress.
+| sich freuen auf / über + {A:Akk.} | mong chờ / vui vì đã có | auf den Urlaub; über das Geschenk
+| wissen über / wissen von | biết rõ về / hay biết | viel über Tiere wissen; nichts von dem Plan wissen
+| sich beteiligen an / teilnehmen an + {D:Dat.} | góp phần tích cực / tham dự | sich am Gespräch beteiligen; am Kurs teilnehmen
+| sich informieren / jdn. informieren über | tự tìm hiểu / báo cho ai | Ich informiere mich. Ich informiere dich.
+| sich beschäftigen mit / beschäftigt sein mit | tìm hiểu, dành thời gian / đang bận | Ich beschäftige mich mit Kunst. Ich bin mit Putzen beschäftigt.
+| zuständig für / verantwortlich für | có thẩm quyền / chịu trách nhiệm | Wer ist für Visa zuständig? Er ist für den Fehler verantwortlich.
+## Động từ gần nghĩa [B1]
+| Cặp từ | Khác nhau | Ví dụ
+| denken an / nachdenken über / überlegen | nghĩ đến / suy ngẫm / cân nhắc để quyết định | Ich überlege, ob ich gehe.
+| sagen / sprechen / reden | nói ra một nội dung / nói chuyện, nói tiếng / trò chuyện | Er sagt „ja“. Sie spricht Deutsch. Wir reden viel.
+| leben / wohnen | sống / cư trú tại | Sie lebt gesund. Sie wohnt im dritten Stock.
+| es gibt + {A:Akk.} / es ist, es sind + {N:Nom.} | có tồn tại / là, đang có mặt | Es gibt hier einen See. Es sind nur drei Gäste da.
+| es gibt / haben | có ở đâu đó / ai có | Es gibt ein Problem. Ich habe ein Problem.
+| machen / tun | làm (cụ thể) / làm (chung), hay trong cụm cố định | Ich mache Tee. Das tut mir leid.
+| anrufen + {A:Akk.} / telefonieren mit | gọi cho / nói chuyện điện thoại với | Ich rufe dich an. Ich telefoniere mit dir.
+| essen / fressen | người ăn / thú ăn | Die Kuh frisst Gras.
+| suchen / finden | tìm / tìm thấy | Ich suche meine Brille und finde sie nicht.
+| nutzen / benutzen | tận dụng / dùng một đồ vật | die Chance nutzen; den Aufzug benutzen
+| frei sein / frei haben | rảnh, còn trống, tự do / được nghỉ | Ist der Platz frei? Morgen habe ich frei.
+= Stell die Vase ans Fenster. Sie steht dort gut. :: Đặt bình hoa cạnh cửa sổ đi. Nó đứng đó đẹp.
+= Ich habe lange überlegt, ob ich die Wohnung nehme. :: Tôi đã cân nhắc rất lâu có nên thuê căn hộ đó không.
+! Ich anrufe mit meiner Mutter. :: Ich telefoniere mit meiner Mutter. / Ich rufe meine Mutter an. :: anrufen + Akkusativ, telefonieren mit + Dativ.
+! In meiner Stadt sind es viele Parks. :: In meiner Stadt gibt es viele Parks. :: Nói về sự tồn tại dùng es gibt.
+? Ich ___ das Buch ins Regal. :: stelle :: stehe :: sitze :: Động tác đặt, có tân ngữ: stellen.
+? Ich freue mich ___ das nächste Wochenende. :: auf :: über :: an :: Việc sắp tới: sich freuen auf.
+? ___ Leute hier sprechen Englisch. :: Die meisten :: Meistens :: Meist die :: Trước danh từ: die meisten.
+? Er leidet ___ einer schweren Krankheit. :: an :: auf :: von :: Mắc bệnh: leiden an + Dativ.
+? Ich habe ___ auf dich gewartet. :: lange :: langen :: länglich :: Khoảng thời gian: lange.
+~ verben-praepositionen, praepositionen, reflexiv
+
+@ wortbildung :: Wortbildung :: Cấu tạo từ :: 51
+> Nhận ra tiền tố, gốc và hậu tố thì đoán được loại từ, giống và thường cả nghĩa.
+## Tiền tố không tách [B2]
+| Tiền tố | Gợi ý nghĩa | Ví dụ
+| be- | hướng vào đối tượng, thêm tân ngữ | antworten auf → **be**antworten
+| ent- | rời ra, bỏ đi | **ent**fernen, **ent**kommen
+| er- | đạt kết quả | **er**reichen, **er**finden
+| miss- | sai, xấu | **miss**verstehen, **miss**trauen
+| ver- | thay đổi, hết, làm sai | **ver**größern, **ver**brauchen, sich **ver**laufen
+| zer- | vỡ, tan ra | **zer**reißen, **zer**brechen
+## Hậu tố danh từ [B2]
+| Hậu tố | Giống | Từ gốc | Ví dụ
+| -ung | {f:die} | động từ | wohnen → die Wohnung
+| -heit, -keit | {f:die} | tính từ | gesund → die Gesundheit; möglich → die Möglichkeit
+| -schaft | {f:die} | danh từ, tính từ | der Freund → die Freundschaft
+| -er, -erin | {m:der}, {f:die} | động từ | verkaufen → der Verkäufer
+| -ismus | {m:der} | gốc quốc tế | der Tourismus
+| -chen, -lein | {n:das} | danh từ, chỉ vật nhỏ | die Katze → das Kätzchen
+## Hậu tố tính từ [B2]
+| Hậu tố | Nghĩa | Ví dụ
+| -bar | có thể được … | essbar, bezahlbar
+| -los | không có | arbeitslos, kostenlos
+| -frei | không chứa, miễn | zuckerfrei, steuerfrei
+| -voll | đầy | wertvoll, humorvoll
+| -lich, -ig, -isch | có tính chất | freundlich, sonnig, politisch
+| -haft | giống như, mang tính | fehlerhaft, traumhaft
+- Tiền tố **un-** đảo nghĩa tính từ: unfreundlich, unmöglich.
+## Hậu tố động từ [B2]
+- -ieren: từ gốc nước ngoài, Partizip II không có ge- (organisieren → organisiert). -eln: nhẹ, lặp lại (lachen → lächeln).
+## Từ ghép [B2]
+- Đọc từ **cuối**: từ cuối quyết định nghĩa chính và giống. Haustürschlüssel = Schlüssel của Haustür, nên là **der**.
+- Có thể có chữ nối **-s-, -n-, -en-**: die Arbeit**s**zeit, die Tasche**n**lampe.
+= Das Kätzchen ist in unser Wohnzimmer gelaufen. :: Chú mèo con đã chạy vào phòng khách.
+= Die Fahrt mit dem Bus ist kostenlos. :: Đi xe buýt miễn phí.
+! das Haustürschlüssel :: der Haustürschlüssel :: Giống theo từ cuối: der Schlüssel.
+? Nomen zu „frei“: :: die Freiheit :: die Freikeit :: das Freiung :: Tính từ + -heit, luôn là die.
+? „unbezahlbar“ bedeutet: :: kann man nicht bezahlen :: wurde nicht bezahlt :: kostet nichts :: -bar = có thể được, un- = không.
+? ___ Arbeitszeit :: die :: der :: das :: Giống theo từ cuối: die Zeit.
+~ nominalisierung, trennbar, genus-plural, passiv-ersatz
+
+@ nominalisierung :: Nominalisierung :: Danh từ hoá :: 52
+> Biến động từ hoặc tính từ thành danh từ để câu gọn và trang trọng hơn. Danh từ luôn viết hoa.
+## Cách tạo [B2]
+| Cách | Ví dụ
+| das + nguyên mẫu | schwimmen → **das Schwimmen**
+| -ung | entwickeln → die Entwicklung
+| gốc động từ (đôi khi đổi nguyên âm) | beginnen → der Beginn; fliegen → der Flug
+| gốc + -e | reisen → die Reise; helfen → die Hilfe
+| -t và các dạng khác | fahren → die Fahrt; ankommen → die Ankunft
+| tính từ | schön → das Schöne; krank → der/die Kranke
+## Đổi mệnh đề thành cụm danh từ [B2]
+| Mệnh đề | Cụm danh từ
+| nachdem er angekommen ist | **nach** seiner Ankunft
+| bevor wir abfahren | **vor** der Abfahrt
+| während sie studierte | **während** ihres Studiums
+| weil es stark regnete | **wegen** des starken Regens
+| obwohl es Probleme gab | **trotz** der Probleme
+| um die Lage zu verbessern | **zur** Verbesserung der Lage
+| wenn es brennt | **bei** Feuer
+| indem man viel übt | **durch** viel Übung
+## Các bước [B2]
+- 1. Chọn giới từ thay cho từ nối. 2. Đổi động từ thành danh từ. 3. Chủ ngữ hoặc tân ngữ Akkusativ thành **Genitiv** (hoặc quán từ sở hữu). 4. Trạng từ thành **tính từ có đuôi**.
+- Dùng vừa phải: trong thư từ và khi nói, mệnh đề phụ dễ hiểu hơn.
+= Vor der Abfahrt prüfen wir das Gepäck. :: Trước khi khởi hành chúng tôi kiểm tra hành lý.
+= Das Rauchen ist im ganzen Gebäude verboten. :: Cấm hút thuốc trong toàn bộ toà nhà.
+! nach das Ankommen von ihm :: nach seiner Ankunft :: nach + Dativ, chủ ngữ đại từ thành quán từ sở hữu.
+! beim schwimmen :: beim Schwimmen :: Nguyên mẫu dùng như danh từ phải viết hoa.
+? weil er krank war → ___ :: wegen seiner Krankheit :: trotz seiner Krankheit :: bei seine Krankheit :: Lý do: wegen + Genitiv.
+? Nomen zu „ankommen“: :: die Ankunft :: die Ankommung :: der Ankomm :: Dạng riêng, cần học thuộc.
+? ___ Lesen brauche ich meine Brille. :: Beim :: Bei der :: Durch die :: beim = bei dem; das Lesen.
+~ wortbildung, praep-genitiv, temporal-kausal, verben-praepositionen
+
+%% schreiben :: Schreiben und Argumentieren :: Viết và lập luận
+
+@ argumentation :: Argumentieren: Aufbau und Redemittel :: Lập luận: dàn ý và mẫu câu :: 50,55
+> Một lập luận tốt có bốn bước: luận đề, lý do, ví dụ, kết luận. Mẫu câu nối các bước lại.
+## Ba dạng bài [B2]
+| Dạng | Mục đích | Dàn ý
+| Stellungnahme | nêu và bảo vệ ý kiến của mình | giới thiệu, lý lẽ chính, kết luận
+| Erörterung | cân nhắc hai mặt | đặt vấn đề, ưu và nhược điểm, ý kiến riêng
+| Kommentar | đánh giá một sự việc | sự việc, phân tích, nhận định
+## Một lập luận hoàn chỉnh [B2]
+| Bước | Ví dụ
+| These | Kinder sollten in der Schule kochen lernen.
+| Argument | Denn so ernähren sie sich später gesünder.
+| Beispiel | An der Schule meiner Nichte gibt es zum Beispiel einen Kochkurs.
+| Schluss | Deshalb gehört Kochen auf den Stundenplan.
+## Mẫu câu theo chức năng [B2]
+| Chức năng | Mẫu câu
+| mở đề | Die Frage, ob …, beschäftigt viele Menschen. / Es wird oft darüber diskutiert, ob …
+| nêu ý kiến | Meiner Meinung nach + động từ … / Ich bin der Meinung, dass … / Ich halte es für wichtig, … zu …
+| ủng hộ | Dafür spricht, dass … / Ein weiterer Vorteil ist …
+| phản đối | Dagegen spricht, dass … / Ein Nachteil ist jedoch …
+| lý do | Das liegt daran, dass … / Aus diesem Grund + động từ …
+| ví dụ | Ein gutes Beispiel dafür ist … / Das zeigt sich, wenn …
+| đối lập | Einerseits …, andererseits … / Im Gegensatz dazu + động từ …
+| nhấn mạnh | Besonders wichtig ist, dass … / Man darf nicht vergessen, dass …
+| kết luận | Zusammenfassend lässt sich sagen, dass … / Alles in allem + động từ …
+## Trật tự từ sau mẫu câu [B2]
+- Mẫu câu chiếm vị trí 1 thì **động từ đứng ngay sau**: Meiner Meinung nach **ist** das falsch.
+- Mẫu câu kết thúc bằng dass thì **động từ đứng cuối**.
+- Trộn từ nối: đừng lặp lại một mẫu nhiều lần. Mỗi đoạn một ý.
+= Einerseits spart man Zeit, andererseits verliert man den Kontakt zu Kollegen. :: Một mặt tiết kiệm thời gian, mặt khác mất liên hệ với đồng nghiệp.
+= Alles in allem überwiegen für mich die Vorteile. :: Nhìn chung, với tôi ưu điểm nhiều hơn.
+! Meiner Meinung nach das ist gut. :: Meiner Meinung nach ist das gut. :: Cụm mở đầu chiếm vị trí 1.
+! Ich bin Meinung, dass … :: Ich bin der Meinung, dass … :: Cụm cố định ở Genitiv: der Meinung sein.
+? Aus diesem Grund ___ dagegen. :: bin ich :: ich bin :: dass ich bin :: Cụm mở đầu ở vị trí 1, động từ ngay sau.
+? Dafür spricht, dass es weniger ___. :: kostet :: kosten :: kostet es :: Sau dass động từ đứng cuối.
+? Welcher Satz leitet einen Nachteil ein? :: Dagegen spricht, dass … :: Dafür spricht, dass … :: Alles in allem … :: dagegen = chống lại ý đó.
+~ doppelkonnektoren, konsekutiv, konzessiv, wortstellung, nebensaetze

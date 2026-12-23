@@ -1,6 +1,6 @@
 {
   "name": "deutsch-lernen-app",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "dependencies": {
     "@capacitor-community/text-to-speech": "^9.0.0",
@@ -18,7 +18,7 @@
     "esbuild": "^0.28.2"
   },
   "scripts": {
-    "build:web": "esbuild src/native.js --bundle --minify --format=iife --target=es2019 --outfile=www/native.js && python3 scripts/make-sw.py",
+    "build:web": "python3 scripts/build-grammar.py && esbuild src/native.js --bundle --minify --format=iife --target=es2019 --outfile=www/native.js && python3 scripts/make-sw.py",
     "sync": "npm run build:web && cap sync",
     "apk": "npm run sync && cd android && ./gradlew assembleRelease"
   },

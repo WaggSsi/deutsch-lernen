@@ -1,0 +1,267 @@
+%% nomen :: Nomen, Artikel und Kasus :: Danh từ, quán từ và các cách
+
+@ genus-plural :: Genus und Plural :: Giống và số nhiều của danh từ :: 2
+> Mỗi danh từ có một giống cố định. Học luôn cả cụm: der Tisch, die Tische.
+## Đoán giống theo đuôi [A1]
+| {m:der} | {f:die} | {n:das}
+| -ismus, -ling, -or, -ig: der Lehrling, der Motor | -ung, -heit, -keit, -schaft, -tät, -ion, -ei, -ik: die Zeitung, die Musik | -chen, -lein: das Mädchen
+| người nam, -er chỉ người làm nghề | người nữ, -in: die Lehrerin | nguyên mẫu dùng như danh từ: das Essen
+| ngày, tháng, mùa, phương hướng, đa số hiện tượng thời tiết: der Montag, der Regen | đa số danh từ đuôi -e không chỉ người nam: die Lampe | đa số -um, -ment: das Museum, das Dokument
+- Đây là quy tắc hay đúng, không phải tuyệt đối: das Ende, der Käse, der Moment.
+- Danh từ ghép lấy giống của **từ cuối**: die Haus**tür** vì die Tür.
+## Số nhiều [A1]
+| Dấu hiệu | Nhóm hay gặp | Ví dụ
+| -e (có thể kèm Umlaut) | nhiều danh từ der | der Tag, die Tage; der Stuhl, die Stühle
+| -(e)n | hầu hết danh từ die | die Frau, die Frauen; die Blume, die Blumen
+| -er (kèm Umlaut nếu được) | nhiều danh từ das ngắn | das Kind, die Kinder; das Buch, die Bücher
+| -s | từ mượn, từ kết thúc bằng nguyên âm | das Auto, die Autos
+| không đổi (có thể thêm Umlaut) | -er, -en, -el, -chen, -lein | der Lehrer, die Lehrer; der Garten, die Gärten
+- Số nhiều luôn có quán từ **die** ở Nominativ. Danh từ -in nhân đôi n: die Lehrerin**nen**.
+= Die Kinder spielen mit den Hunden. :: Bọn trẻ chơi với mấy con chó.
+= Im Zimmer stehen zwei Tische und vier Stühle. :: Trong phòng có hai cái bàn và bốn cái ghế.
+! die Mädchen ist nett (số ít) :: das Mädchen ist nett :: Danh từ đuôi -chen luôn là das.
+? ___ Freiheit :: die :: der :: das :: Danh từ đuôi -heit luôn là die.
+? Plural von „das Buch“: :: die Bücher :: die Buche :: die Buchs :: Danh từ das ngắn thường thêm -er và Umlaut.
+? ___ Haustür ist offen. :: Die :: Das :: Der :: Từ ghép lấy giống của từ cuối: die Tür.
+~ artikelwoerter, kasus, n-deklination, wortbildung
+
+@ kasus :: Die Kasus :: Nominativ, Akkusativ, Dativ :: 4
+> Cách cho biết vai trò của danh từ: ai làm (Nominativ), cái gì chịu tác động (Akkusativ), ai nhận (Dativ).
+## Hỏi để tìm cách [A1]
+| Cách | Câu hỏi | Vai trò | Ví dụ
+| {N:Nominativ} | Wer? Was? | chủ ngữ, và sau sein, werden, bleiben, heißen | **Der Hund** schläft.
+| {A:Akkusativ} | Wen? Was? | tân ngữ trực tiếp | Ich sehe **den Hund**.
+| {D:Dativ} | Wem? | người nhận, tân ngữ gián tiếp | Ich gebe **dem Hund** Wasser.
+| {G:Genitiv} | Wessen? | sở hữu | die Leine **des Hundes**
+## Quán từ theo cách [A1]
+| | {m:maskulin} | {f:feminin} | {n:neutral} | Plural
+| {N:Nom.} | der / ein | die / eine | das / ein | die / keine
+| {A:Akk.} | **den / einen** | die / eine | das / ein | die / keine
+| {D:Dat.} | dem / einem | der / einer | dem / einem | den / keinen + -n
+| {G:Gen.} | des / eines + -(e)s | der / einer | des / eines + -(e)s | der / keiner
+- Akkusativ chỉ khác Nominativ ở **giống đực**.
+- Dativ số nhiều: danh từ thêm **-n** (mit den Kinder**n**), trừ khi đã có -n hoặc -s.
+## Động từ chỉ đi với Dativ [A1]
+- helfen, danken, antworten, gefallen, gehören, schmecken, passen, gratulieren, folgen, glauben (tin ai), fehlen, zuhören.
+= Der Kellner bringt der Frau einen Kaffee. :: Người phục vụ mang cho người phụ nữ một ly cà phê.
+= Die Schuhe gefallen meinem Bruder. :: Em trai tôi thích đôi giày đó.
+! Ich habe ein Bruder. :: Ich habe einen Bruder. :: haben đi với Akkusativ, giống đực là einen.
+! Ich helfe dich. :: Ich helfe dir. :: helfen luôn đi với Dativ.
+? Ich suche ___ Schlüssel. (der) :: den :: der :: dem :: suchen đi với Akkusativ, giống đực là den.
+? Das Auto gehört ___ Nachbarin. (die) :: der :: die :: den :: gehören đi với Dativ, giống cái là der.
+? Er ist ___ guter Freund. :: ein :: einen :: einem :: Sau sein là Nominativ.
+? Wir spielen mit den ___. :: Kindern :: Kinder :: Kindes :: Dativ số nhiều thêm -n.
+~ artikelwoerter, personalpronomen, praepositionen, genitiv, zwei-objekte
+
+@ artikelwoerter :: Artikelwörter :: Các loại quán từ :: 2,11
+> Đã biết hoặc đã nhắc: der. Mới nhắc, một cái bất kỳ: ein. Phủ định: kein. Số nhiều không xác định, chất liệu: không quán từ.
+## Chọn loại quán từ [A1]
+| Loại | Khi nào | Ví dụ
+| xác định: der, die, das | người nghe biết là cái nào, vật duy nhất | **Die** Sonne scheint.
+| không xác định: ein, eine | nhắc lần đầu, một cái bất kỳ | Da steht **ein** Mann.
+| không quán từ | số nhiều không xác định, chất liệu, nghề nghiệp, quốc tịch, đa số tên nước | Ich trinke Tee. Sie ist Ärztin.
+| sở hữu: mein, dein … | thuộc về ai | **Mein** Zimmer ist klein.
+| phủ định: kein | phủ định danh từ không xác định | Ich habe **keine** Zeit.
+- Một số nước có quán từ: **die** Schweiz, **die** Türkei, **der** Irak, **die** USA (số nhiều).
+## Quán từ sở hữu [A1]
+| ich | du | er / es | sie | wir | ihr | sie | Sie
+| mein | dein | sein | ihr | unser | euer | ihr | Ihr
+- Chọn **từ** theo người sở hữu, chọn **đuôi** theo danh từ đứng sau: sein**e** Mutter, ihr Vater.
+- Đuôi giống hệt ein/kein. **euer** bỏ -e- khi có đuôi: eure Tochter.
+## Nhóm der và nhóm ein [A1]
+- Chia như der: dieser, jener, jeder, mancher, welcher, alle.
+- Chia như ein: kein, mein, dein, sein, ihr, unser, euer.
+= Das ist Tom und das ist seine Schwester. :: Đây là Tom và đây là em gái cậu ấy.
+= Welchen Kuchen möchtest du, diesen oder den mit Äpfeln? :: Bạn muốn bánh nào, cái này hay cái có táo?
+! Ich bin ein Student. :: Ich bin Student. :: Nghề nghiệp sau sein thường không có quán từ.
+! Anna und sein Bruder :: Anna und ihr Bruder :: Người sở hữu là nữ nên dùng ihr.
+? Lisa sucht ___ Schlüssel. (của cô ấy, der Schlüssel) :: ihren :: seinen :: ihr :: Người sở hữu nữ: ihr-; Akkusativ giống đực: -en.
+? Ich trinke gern ___ Kaffee. (nói chung) :: – (không quán từ) :: einen :: den :: Chất liệu, đồ uống nói chung không cần quán từ.
+? Wir fahren in ___ Schweiz. :: die :: – (không quán từ) :: das :: Schweiz luôn có quán từ die; hướng đi dùng Akkusativ.
+~ kasus, negation, possessivpronomen, adjektivdeklination
+
+@ personalpronomen :: Personalpronomen :: Đại từ nhân xưng :: 12
+> Đại từ thay cho danh từ và đổi theo cách: ich, mich, mir.
+## Bảng đại từ [A1]
+| {N:Nom.} | ich | du | er | sie | es | wir | ihr | sie | Sie
+| {A:Akk.} | mich | dich | ihn | sie | es | uns | euch | sie | Sie
+| {D:Dat.} | mir | dir | ihm | ihr | ihm | uns | euch | ihnen | Ihnen
+- Nhớ theo quán từ: de**r** → e**r**, de**n** → ih**n**, de**m** → ih**m**, Dativ giống cái de**r** → ih**r**.
+- Đồ vật cũng thay theo giống: der Tisch → er, die Lampe → sie.
+- Sie lịch sự luôn viết hoa, cả Ihnen và Ihr.
+## Hai đại từ trong một câu [A1]
+- Akkusativ đứng trước Dativ: Ich gebe **es dir**.
+= Wo ist mein Pass? Ich finde ihn nicht. :: Hộ chiếu của tôi đâu? Tôi không tìm thấy nó.
+= Kann ich Ihnen helfen? :: Tôi giúp gì được cho ông/bà?
+! Der Tisch ist neu. Es war teuer. :: Der Tisch ist neu. Er war teuer. :: der Tisch thay bằng er.
+? Das ist Peter. Kennst du ___? :: ihn :: ihm :: er :: kennen đi với Akkusativ: ihn.
+? Die Suppe schmeckt ___ gut. (ich) :: mir :: mich :: ich :: schmecken đi với Dativ.
+? Meine Eltern kommen. Ich hole ___ ab. :: sie :: ihnen :: ihr :: abholen đi với Akkusativ, số nhiều: sie.
+~ kasus, reflexiv, wortstellung, possessivpronomen
+
+@ possessivpronomen :: Possessivpronomen :: Đại từ sở hữu :: 23
+> Đứng một mình thay cả danh từ: Das ist meiner. Có đuôi đầy đủ như der, die, das.
+## Quán từ hay đại từ [A2]
+| Quán từ sở hữu (có danh từ) | Đại từ sở hữu (không có danh từ)
+| Das ist **mein** Koffer. | Das ist **meiner**.
+| Das ist **mein** Fahrrad. | Das ist **meins**.
+| Das ist **meine** Tasche. | Das ist **meine**.
+## Đuôi [A2]
+| | {m:maskulin} | {f:feminin} | {n:neutral} | Plural
+| {N:Nom.} | mein**er** | meine | mein**s** | meine
+| {A:Akk.} | meinen | meine | mein**s** | meine
+| {D:Dat.} | meinem | meiner | meinem | meinen
+- Chỉ khác quán từ sở hữu ở ba ô: Nominativ giống đực -er, Nominativ và Akkusativ giống trung -s.
+- einer, keiner và welcher khi đứng một mình cũng chia như vậy: Hast du einen Stift? Ja, ich habe **einen**. Hier ist **einer**.
+= Mein Handy ist kaputt. Kann ich deins benutzen? :: Điện thoại tôi hỏng rồi. Cho tôi dùng cái của bạn được không?
+= Ist das euer Hund? Nein, unserer ist braun. :: Đó là chó của các bạn à? Không, con của chúng tôi màu nâu.
+! Wessen Stift ist das? Das ist mein. :: Wessen Stift ist das? Das ist meiner. :: Khi không có danh từ đi kèm, dùng dạng có đuôi.
+? Wessen Schlüssel ist das? Das ist ___. (ich, der) :: meiner :: mein :: meinen :: Nominativ giống đực, đứng một mình: meiner.
+? Dein Zimmer ist größer als ___. (ich, das) :: meins :: mein :: meiner :: Giống trung đứng một mình: meins.
+? Ich habe meinen Pass, aber sie findet ___ nicht. (sie) :: ihren :: ihrer :: ihrs :: Akkusativ giống đực: ihren.
+~ artikelwoerter, personalpronomen, kasus
+
+@ genitiv :: Genitiv :: Cách sở hữu :: 25
+> Danh từ giống đực và giống trung số ít thêm -(e)s, quán từ là des hoặc eines. Giống cái và số nhiều: der, danh từ không đổi.
+## Dạng [A2]
+| {m:maskulin} | {f:feminin} | {n:neutral} | Plural
+| des Mann**es** | der Frau | des Kind**es** | der Eltern
+| eines Vater**s** | einer Mutter | eines Auto**s** | meiner Freunde
+- **-es** bắt buộc sau -s, -ß, -x, -z, -tz (des Hauses) và hay dùng với từ một âm tiết. **-s** cho từ nhiều âm tiết (des Lehrers).
+- Danh từ yếu thêm -(e)n thay vì -s: des Student**en**.
+- Tên riêng chỉ thêm -s, đứng trước, không có dấu phẩy trên: Annas Buch. Tên kết thúc bằng -s, -z: Hans’ Auto hoặc das Auto von Hans.
+## Dùng khi nào [A2]
+- Sở hữu giữa hai danh từ: die Farbe **des Himmels**. Danh từ sở hữu đứng **sau**.
+- Khi nói, hay thay bằng **von + Dativ**: die Farbe vom Himmel.
+- Sau một số giới từ: wegen, während, trotz, statt.
+= Am Ende des Monats bekomme ich mein Gehalt. :: Cuối tháng tôi nhận lương.
+= Die Meinung meiner Eltern ist mir wichtig. :: Ý kiến của bố mẹ quan trọng với tôi.
+! das Auto des Mann :: das Auto des Mannes :: Danh từ der và das phải thêm -(e)s ở Genitiv.
+! Anna’s Tasche :: Annas Tasche :: Tên riêng thường không dùng dấu phẩy trên.
+? Das Dach ___ ist rot. :: des Hauses :: des Haus :: dem Hauses :: das Haus kết thúc bằng -s nên thêm -es.
+? die Wohnung ___ Freundin :: meiner :: meine :: meines :: Giống cái ở Genitiv: meiner.
+? der Name des ___ (der Student) :: Studenten :: Students :: Student :: Student là danh từ yếu, thêm -en.
+~ praep-genitiv, n-deklination, kasus
+
+@ n-deklination :: N-Deklination :: Danh từ yếu :: 26,59
+> Một nhóm danh từ giống đực thêm -(e)n ở mọi cách, trừ Nominativ số ít.
+## Cách chia [B1]
+| | Singular | Plural
+| {N:Nom.} | der Student | die Studenten
+| {A:Akk.} | den Student**en** | die Studenten
+| {D:Dat.} | dem Student**en** | den Studenten
+| {G:Gen.} | des Student**en** | der Studenten
+## Nhận biết [B1]
+| Nhóm | Ví dụ
+| người, con vật giống đực có đuôi -e | der Junge, der Kollege, der Kunde, der Löwe
+| quốc tịch đuôi -e | der Vietnamese, der Franzose, der Pole
+| đuôi nước ngoài chỉ người: -ant, -ent, -ist, -at, -oge, -graf | der Praktikant, der Patient, der Polizist, der Soldat, der Psychologe, der Fotograf
+| một số từ ngắn | der Mensch, der Herr, der Bär, der Nachbar, der Bauer, der Held
+- **Herr**: số ít thêm -n (den Herrn), số nhiều thêm -en (die Herren).
+- Danh từ nghề đuôi -er, -or **không** thuộc nhóm này: den Lehrer, den Doktor.
+## Nhóm có -ns ở Genitiv [B2]
+- der Name, der Gedanke, der Glaube, der Buchstabe, der Wille: Akkusativ, Dativ thêm -n, Genitiv thêm **-ns**: des Name**ns**.
+- **das Herz** là danh từ giống trung duy nhất gần với nhóm này: das Herz, dem Herzen, des Herzens.
+## Đừng nhầm với tính từ danh từ hoá [B2]
+- der Deutsche, der Bekannte, der Angestellte chia đuôi **như tính từ**: ein Deutsch**er**, der Deutsch**e**.
+= Fragen Sie bitte den Herrn am Eingang. :: Xin hỏi ông ở lối vào.
+= Der Chef spricht mit einem neuen Kunden. :: Sếp đang nói chuyện với một khách hàng mới.
+! Ich kenne den Student. :: Ich kenne den Studenten. :: Danh từ yếu thêm -en ở Akkusativ.
+! mit meinem Nachbar :: mit meinem Nachbarn :: Nachbar thêm -n ở mọi cách khác Nominativ số ít.
+? Der Arzt hilft dem ___. :: Patienten :: Patient :: Patients :: Đuôi -ent chỉ người: danh từ yếu.
+? die Schreibweise des ___ (der Name) :: Namens :: Namen :: Names :: Nhóm Name có Genitiv -ns.
+? Ich frage den ___. (der Lehrer) :: Lehrer :: Lehrern :: Lehren :: Danh từ đuôi -er không phải danh từ yếu.
+~ genitiv, kasus, adjektivdeklination, genus-plural
+
+@ zwei-objekte :: Verben mit zwei Objekten :: Động từ có hai tân ngữ :: 42
+> Người nhận ở Dativ, vật được trao ở Akkusativ: jemandem etwas geben.
+## Nhóm động từ [B1]
+| Nhóm | Động từ
+| cho, đưa, gửi | geben, schenken, schicken, bringen, leihen, anbieten, empfehlen
+| nói, cho biết | sagen, erzählen, erklären, zeigen, mitteilen, versprechen
+| lấy đi, cấm, cho phép | wegnehmen, stehlen, verbieten, erlauben
+## Thứ tự [B1]
+| Tân ngữ | Thứ tự | Ví dụ
+| hai danh từ | {D:Dat.} trước {A:Akk.} | Ich zeige dem Gast das Zimmer.
+| một đại từ | đại từ trước | Ich zeige **ihm** das Zimmer. / Ich zeige **es** dem Gast.
+| hai đại từ | {A:Akk.} trước {D:Dat.} | Ich zeige **es ihm**.
+## Ngoại lệ [B1]
+- **fragen, kosten, lehren** có thể có **hai Akkusativ**: Ich frage **dich etwas**. Das kostet **mich einen Tag**.
+- Bị động chỉ đưa tân ngữ Akkusativ lên làm chủ ngữ: **Mir** wurde **ein Buch** geschenkt.
+= Kannst du mir deinen Stift leihen? :: Bạn cho tôi mượn bút được không?
+= Den Kuchen? Den hat uns Oma mitgebracht. :: Cái bánh à? Bà mang đến cho chúng tôi đấy.
+! Ich erkläre dich die Regel. :: Ich erkläre dir die Regel. :: Người nghe giải thích ở Dativ.
+! Ich gebe ihm es. :: Ich gebe es ihm. :: Hai đại từ: Akkusativ trước.
+? Er schenkt ___ einen Ring. :: seiner Frau :: seine Frau :: seines Frau :: Người nhận ở Dativ, giống cái: seiner.
+? Hast du Oma das Foto gezeigt? Ja, ich habe ___ gezeigt. :: es ihr :: ihr es :: sie es :: Hai đại từ: Akkusativ (es) trước Dativ (ihr).
+? Ich möchte ___ etwas fragen. (Sie) :: Sie :: Ihnen :: Ihr :: fragen đi với Akkusativ.
+~ kasus, wortstellung, personalpronomen, passiv
+
+%% adj :: Adjektive :: Tính từ và so sánh
+
+@ adjektivdeklination :: Adjektivdeklination :: Chia đuôi tính từ :: 14
+> Quán từ đã cho thấy giống và cách thì tính từ chỉ cần -e hoặc -en. Quán từ chưa cho thấy thì tính từ mang đuôi của der, die, das.
+## Sau der, die, das, dieser, jeder [A2]
+| | {m:maskulin} | {f:feminin} | {n:neutral} | Plural
+| {N:Nom.} | der neue | die neue | das neue | die neuen
+| {A:Akk.} | den neuen | die neue | das neue | die neuen
+| {D:Dat.} | dem neuen | der neuen | dem neuen | den neuen
+| {G:Gen.} | des neuen | der neuen | des neuen | der neuen
+- Chỉ **5 ô có -e**, tất cả còn lại là -en.
+## Sau ein, kein, mein [A2]
+| | {m:maskulin} | {f:feminin} | {n:neutral} | Plural (keine)
+| {N:Nom.} | ein neu**er** | eine neue | ein neu**es** | keine neuen
+| {A:Akk.} | einen neuen | eine neue | ein neu**es** | keine neuen
+| {D:Dat.} | einem neuen | einer neuen | einem neuen | keinen neuen
+| {G:Gen.} | eines neuen | einer neuen | eines neuen | keiner neuen
+- Khác bảng trên ở **ba ô**, là nơi ein không có đuôi.
+## Không có quán từ [A2]
+| | {m:maskulin} | {f:feminin} | {n:neutral} | Plural
+| {N:Nom.} | kalter Kaffee | kalte Milch | kaltes Wasser | kalte Getränke
+| {A:Akk.} | kalten Kaffee | kalte Milch | kaltes Wasser | kalte Getränke
+| {D:Dat.} | kaltem Kaffee | kalter Milch | kaltem Wasser | kalten Getränken
+| {G:Gen.} | kalten Kaffees | kalter Milch | kalten Wassers | kalter Getränke
+- Tính từ mang luôn đuôi của der/die/das. Ngoại lệ là Genitiv giống đực và giống trung: **-en**.
+- Sau số đếm, viele, einige, wenige, mehrere: dùng bảng này: zwei neu**e** Bücher.
+## Ba câu hỏi để chọn đuôi [A2]
+- 1. Danh từ giống gì, số ít hay số nhiều? 2. Ở cách nào? 3. Trước tính từ có quán từ mang đuôi rõ chưa?
+- Tính từ sau sein, werden, bleiben **không chia**: Das Haus ist alt.
+- hoch → ein **hoher** Berg; dunkel → dunkle; teuer → teure.
+= Sie trägt einen roten Mantel und schwarze Schuhe. :: Cô ấy mặc áo khoác đỏ và đi giày đen.
+= Mit gutem Wetter hatten wir nicht gerechnet. :: Chúng tôi không ngờ trời đẹp.
+! ein kleine Kind :: ein kleines Kind :: ein không cho thấy giống trung nên tính từ mang -es.
+! mit dem neue Auto :: mit dem neuen Auto :: Dativ luôn là -en sau quán từ.
+? Das ist ein ___ Film. (gut) :: guter :: gute :: guten :: Nominativ giống đực sau ein: -er.
+? Ich trinke gern ___ Tee. (heiß, der Tee) :: heißen :: heißer :: heiße :: Không quán từ, Akkusativ giống đực: -en như den.
+? die ___ Kinder (klein) :: kleinen :: kleine :: kleiner :: Số nhiều sau die: -en.
+? Wir wohnen in einer ___ Stadt. (schön) :: schönen :: schöne :: schöner :: Dativ sau einer: -en.
+~ kasus, artikelwoerter, komparativ, partizip
+
+@ komparativ :: Komparativ und Superlativ :: So sánh :: 15
+> So sánh hơn: tính từ + -er + als. So sánh nhất: am …-sten, hoặc der/die/das …-ste trước danh từ.
+## Ba mức [A2]
+| Mức | Cấu trúc | Ví dụ
+| bằng nhau | so + tính từ + **wie** | Er ist so groß wie ich.
+| hơn | tính từ + -er + **als** | Er ist größer als ich.
+| nhất, không có danh từ | **am** + -sten | Er läuft am schnellsten.
+| nhất, có danh từ | der/die/das + -ste | der schnellste Läufer
+- Tính từ ngắn có a, o, u thường thêm Umlaut: alt, älter, am ältesten; jung, jünger; groß, größer.
+- Gốc kết thúc bằng -d, -t, -s, -ß, -z: thêm -e- ở so sánh nhất: am heiß**e**sten. Nhưng groß: am größten.
+- Không dùng „mehr“ với tính từ như „more“ trong tiếng Anh.
+## Bất quy tắc [A2]
+| gut | viel | gern | hoch | nah
+| besser | mehr | lieber | höher | näher
+| am besten | am meisten | am liebsten | am höchsten | am nächsten
+## Lưu ý [A2]
+- Trước danh từ vẫn chia đuôi: ein **schnelleres** Auto. mehr và weniger không chia: mehr Zeit.
+- Sau als, wie giữ đúng cách của vế được so sánh: Er ist älter als **ich**. Ich kenne ihn besser als **dich**.
+- Càng … càng: **je** + so sánh hơn, **desto** + so sánh hơn. **immer** + so sánh hơn: ngày càng.
+= Im Winter ist es hier kälter als in Hanoi. :: Mùa đông ở đây lạnh hơn Hà Nội.
+= Am liebsten trinke ich grünen Tee. :: Tôi thích uống trà xanh nhất.
+= Die Mieten werden immer höher. :: Tiền thuê nhà ngày càng cao.
+! Er ist mehr intelligent als sie. :: Er ist intelligenter als sie. :: Tiếng Đức thêm -er vào mọi tính từ.
+! Sie ist größer wie ich. :: Sie ist größer als ich. :: So sánh hơn dùng als.
+? Berlin ist ___ Hamburg. (groß) :: größer als :: größer wie :: mehr groß als :: So sánh hơn: -er + als.
+? Von allen Fächern mag ich Musik ___. :: am liebsten :: am gern :: lieber :: gern, lieber, am liebsten.
+? Das ist der ___ Turm der Stadt. (hoch) :: höchste :: hochste :: am höchsten :: Trước danh từ: der höchste.
+~ adjektivdeklination, doppelkonnektoren, modalsaetze

@@ -1,0 +1,309 @@
+%% verb :: Verben und Zeiten :: Động từ và các thì
+
+@ praesens :: Präsens :: Thì hiện tại :: 1
+> Bỏ -en ở nguyên mẫu để lấy gốc, rồi thêm đuôi theo ngôi: -e, -st, -t, -en, -t, -en.
+## Đuôi chia động từ [A1]
+| Ngôi | Đuôi | lernen | arbeiten | fahren | sein | haben
+| ich | -e | lerne | arbeite | fahre | bin | habe
+| du | -st | lernst | arbeitest | fährst | bist | hast
+| er / sie / es | -t | lernt | arbeitet | fährt | ist | hat
+| wir | -en | lernen | arbeiten | fahren | sind | haben
+| ihr | -t | lernt | arbeitet | fahrt | seid | habt
+| sie / Sie | -en | lernen | arbeiten | fahren | sind | haben
+## Bốn nhóm cần để ý [A1]
+- **Gốc kết thúc bằng -t, -d** (và -m, -n sau phụ âm khó đọc): chèn thêm -e- ở du, er, ihr: du arbeit**e**st, er find**e**t, es regn**e**t.
+- **Gốc kết thúc bằng -s, -ß, -z, -x:** du chỉ thêm -t: du heiß**t**, du tanz**t**.
+- **Đổi nguyên âm, chỉ ở du và er/sie/es:** a → ä (fahren: fährt), e → i (helfen: hilft), e → ie (lesen: liest).
+- **Đuôi -eln, -ern:** ich bỏ -e- của gốc -eln: ich sammle; wir và sie chỉ thêm -n: wir sammeln.
+## Dùng khi nào [A1]
+- Việc đang xảy ra, thói quen, sự thật chung.
+- Việc bắt đầu trong quá khứ và còn kéo dài, thường đi với seit.
+- Tương lai, khi câu đã có từ chỉ thời gian.
+= Meine Schwester arbeitet seit März in Köln. :: Chị tôi làm việc ở Köln từ tháng ba.
+= Du liest aber schnell! :: Bạn đọc nhanh thật đấy!
+= Nächste Woche fliegen wir nach Hanoi. :: Tuần sau chúng tôi bay về Hà Nội.
+! Er fahrt nach Hause. :: Er fährt nach Hause. :: Động từ mạnh đổi a → ä ở du và er/sie/es.
+! Du arbeitst zu viel. :: Du arbeitest zu viel. :: Gốc arbeit- kết thúc bằng -t nên chèn -e-.
+? Du ___ sehr gut. (tanzen) :: tanzt :: tanzst :: tanzest :: Gốc kết thúc bằng -z nên du chỉ thêm -t.
+? Er ___ gern Krimis. (lesen) :: liest :: lest :: lesst :: lesen đổi e → ie ở du và er/sie/es.
+? Ihr ___ morgen nach Bonn. (fahren) :: fahrt :: fährt :: fahren :: ihr không đổi nguyên âm.
+~ modalverben, trennbar, perfekt, futur
+
+@ modalverben :: Modalverben :: Động từ khuyết thiếu :: 5
+> Modalverb đứng vị trí 2 và được chia, động từ chính ở nguyên mẫu đứng cuối câu, không có zu.
+## Bảng chia Präsens [A1]
+| Ngôi | können | müssen | dürfen | sollen | wollen | mögen | möchten
+| ich, er/sie/es | kann | muss | darf | soll | will | mag | möchte
+| du | kannst | musst | darfst | sollst | willst | magst | möchtest
+| wir, sie/Sie | können | müssen | dürfen | sollen | wollen | mögen | möchten
+| ihr | könnt | müsst | dürft | sollt | wollt | mögt | möchtet
+- Ngôi ich và er/sie/es luôn **giống nhau và không có đuôi**.
+## Nghĩa [A1]
+| Động từ | Nghĩa chính | Ví dụ
+| können | khả năng, có thể | Kannst du schwimmen?
+| müssen | bắt buộc, phải | Ich muss um sechs aufstehen.
+| dürfen | được phép | Hier darf man parken.
+| sollen | người khác bảo nên hoặc phải làm | Ich soll mehr Wasser trinken.
+| wollen | ý định, mong muốn mạnh | Sie will Ärztin werden.
+| möchten | mong muốn lịch sự | Ich möchte einen Tee.
+| mögen | thích (thường đi thẳng với danh từ) | Magst du Fisch?
+## Phủ định đổi nghĩa [A1]
+- **nicht müssen** = không cần phải. **nicht dürfen** = không được phép. Hai câu này khác hẳn nhau.
+= Du musst heute nicht kochen, wir haben noch Suppe. :: Hôm nay bạn không cần nấu, còn súp mà.
+= Hier dürfen Sie nicht rauchen. :: Ở đây không được hút thuốc.
+! Ich will zu schlafen. :: Ich will schlafen. :: Sau Modalverb không có zu.
+! Er kannt gut kochen. :: Er kann gut kochen. :: Ngôi er không thêm -t.
+? Morgen ist Sonntag. Du ___ nicht früh aufstehen. (không cần) :: musst :: darfst :: kannst :: nicht müssen = không cần phải.
+? Mein Arzt sagt, ich ___ mehr schlafen. :: soll :: darf :: will :: sollen thuật lại lời khuyên hoặc yêu cầu của người khác.
+? Ich möchte heute Pizza ___. :: essen :: zu essen :: esse :: Động từ chính ở nguyên mẫu, không có zu.
+~ praesens, praeteritum, passiv, konjunktiv2, lassen
+
+@ trennbar :: Trennbare und untrennbare Verben :: Động từ tách và không tách :: 6
+> Nhấn vào tiền tố thì tách (ánkommen), nhấn vào gốc động từ thì không tách (bekómmen).
+## Tách được [A1]
+- Tiền tố thường gặp: ab-, an-, auf-, aus-, bei-, ein-, her-, hin-, los-, mit-, nach-, vor-, weg-, zu-, zurück-.
+- Câu chính ở Präsens, Präteritum và câu mệnh lệnh: tiền tố đứng **cuối câu**.
+| Dạng câu | Ví dụ với einkaufen
+| Câu chính | Ich **kaufe** samstags **ein**.
+| Sau Modalverb | Ich muss noch **einkaufen**.
+| Perfekt | Ich habe schon **eingekauft**.
+| Nebensatz | …, weil ich heute **einkaufe**.
+| zu + Infinitiv | Ich habe keine Lust **einzukaufen**.
+## Không tách [A1]
+- Tám tiền tố: **be-, emp-, ent-, er-, ge-, miss-, ver-, zer-**. Partizip II không có ge-: besucht, verstanden, erzählt.
+## Vừa tách vừa không tách [A1]
+- **durch-, über-, um-, unter-, wieder-** có thể thuộc cả hai nhóm và khi đó nghĩa khác nhau.
+| Tách | Không tách
+| **um**fahren: tông ngã (Er fährt das Schild um.) | um**fahren**: đi vòng qua (Er umfährt den Stau.)
+| **über**setzen: chở qua sông | über**setzen**: dịch (Sie übersetzt den Brief.)
+| **wieder**holen: lấy lại | wieder**holen**: nhắc lại, ôn lại
+## Nghĩa thường gặp của tiền tố [A1]
+| Tiền tố | Gợi ý nghĩa | Ví dụ
+| ab- | rời đi, bớt | abfahren, abnehmen
+| an- | tới, bắt đầu, bật | ankommen, anfangen, anmachen
+| auf- | mở, lên | aufmachen, aufstehen
+| aus- | ra, tắt | ausgehen, ausmachen
+| ein- | vào | einsteigen, einladen
+| mit- | cùng | mitkommen, mitbringen
+| zurück- | trở lại | zurückgeben, zurückrufen
+= Der Zug kommt um halb neun in Mainz an. :: Tàu đến Mainz lúc tám rưỡi.
+= Die Lehrerin erklärt die Aufgabe noch einmal. :: Cô giáo giải thích lại bài tập một lần nữa.
+! Ich aufstehe um sieben. :: Ich stehe um sieben auf. :: Trong câu chính, tiền tố tách đứng cuối.
+! Er hat mich gebesucht. :: Er hat mich besucht. :: be- không tách nên không có ge-.
+? Wann ___? :: fängt der Film an :: anfängt der Film :: fängt an der Film :: Tiền tố an- đứng cuối câu.
+? Ich habe das Wort nicht ___. :: verstanden :: geverstanden :: vergestanden :: ver- không tách nên Partizip II không có ge-.
+? Welches Verb ist nicht trennbar? :: erzählen :: mitnehmen :: aufräumen :: er- thuộc tám tiền tố không tách.
+~ praesens, perfekt, wortbildung, infinitiv-zu
+
+@ imperativ :: Imperativ :: Câu mệnh lệnh :: 7
+> Động từ đứng đầu câu. Chỉ dạng Sie và dạng wir giữ lại chủ ngữ.
+## Cách tạo [A1]
+| Nói với | Cách làm | kommen | nehmen | anrufen | sein
+| du | bỏ -st, bỏ du | Komm! | Nimm! | Ruf an! | Sei!
+| ihr | giữ dạng ihr, bỏ ihr | Kommt! | Nehmt! | Ruft an! | Seid!
+| Sie | động từ + Sie | Kommen Sie! | Nehmen Sie! | Rufen Sie an! | Seien Sie!
+| wir (rủ) | động từ + wir | Gehen wir! | Nehmen wir … | Rufen wir an! | Seien wir …!
+## Lưu ý với du [A1]
+- e → i/ie **vẫn giữ**: Hilf! Lies! Nhưng a → ä **không giữ**: Fahr langsam! Schlaf gut!
+- Gốc -t, -d và nhóm khó đọc: giữ -e: Warte! Finde …! Öffne das Fenster!
+- haben: Hab keine Angst! werden: Werd(e) bald gesund!
+- **bitte, mal, doch** làm câu nhẹ và lịch sự hơn.
+= Mach bitte das Licht aus. :: Bạn tắt đèn giúp nhé.
+= Seien Sie bitte pünktlich. :: Xin ông/bà đến đúng giờ.
+= Fahrt doch mit dem Bus! :: Các bạn đi xe buýt đi!
+! Fähr nicht so schnell! :: Fahr nicht so schnell! :: Biến âm a → ä không dùng trong mệnh lệnh với du.
+! Sind Sie bitte ruhig! :: Seien Sie bitte ruhig! :: sein có dạng riêng: sei, seid, seien Sie.
+? (helfen, du) ___ mir bitte! :: Hilf :: Helf :: Hilfst :: Giữ e → i, bỏ đuôi -st.
+? (sein, ihr) ___ leise, Kinder! :: Seid :: Sind :: Seit :: seid là dạng của sein; seit nghĩa là „từ khi“.
+? (mitkommen, Sie) ___ :: Kommen Sie bitte mit! :: Mitkommen Sie bitte! :: Kommen bitte mit! :: Dạng Sie giữ chủ ngữ, tiền tố đứng cuối.
+~ praesens, trennbar, konjunktiv2
+
+@ perfekt :: Perfekt :: Quá khứ dùng trong nói :: 13,16
+> haben hoặc sein ở vị trí 2, Partizip II ở cuối câu. Đây là thì quá khứ chính trong giao tiếp.
+## Tạo Partizip II [A2]
+| Nhóm | Công thức | Ví dụ
+| Yếu (đều) | ge- + gốc + -(e)t | gemacht, gearbeitet
+| Mạnh | ge- + gốc (có thể đổi) + -en | gefahren, geschrieben
+| Hỗn hợp | ge- + gốc đổi + -t | gebracht, gedacht, gekannt
+| Tách được | tiền tố + ge + … | eingekauft, angerufen
+| Không tách | không có ge- | besucht, verloren
+| Đuôi -ieren | không có ge-, đuôi -t | studiert, telefoniert
+## haben hay sein [A2]
+- **sein**: động từ không có tân ngữ Akkusativ và chỉ **di chuyển từ nơi này sang nơi khác** (gehen, fahren, fliegen) hoặc **đổi trạng thái** (aufstehen, einschlafen, wachsen, sterben).
+- **sein** luôn đi với: sein (gewesen), bleiben (geblieben), werden (geworden), passieren (passiert).
+- **haben**: tất cả các động từ còn lại, gồm mọi động từ có tân ngữ Akkusativ và động từ phản thân.
+- Cùng một động từ có thể đổi: Ich **bin** nach Wien gefahren. / Ich **habe** das Auto in die Garage gefahren.
+## Vị trí trong câu [A2]
+- Câu chính: Wir **haben** gestern lange **geredet**. Nebensatz: …, weil wir lange **geredet haben**.
+- Modalverb ở Perfekt dùng hai nguyên mẫu: Ich **habe** arbeiten **müssen**. Khi nói, người ta thường dùng Präteritum: Ich musste arbeiten.
+= Am Wochenende sind wir im See geschwommen. :: Cuối tuần chúng tôi đã bơi ở hồ.
+= Hast du deine Oma schon angerufen? :: Bạn đã gọi cho bà chưa?
+= Was ist denn passiert? :: Có chuyện gì xảy ra vậy?
+! Ich habe nach Hause gegangen. :: Ich bin nach Hause gegangen. :: gehen chỉ di chuyển nên dùng sein.
+! Er hat Medizin gestudiert. :: Er hat Medizin studiert. :: Động từ đuôi -ieren không có ge-.
+? Wir ___ gestern zu Hause geblieben. :: sind :: haben :: wurden :: bleiben luôn dùng sein.
+? Hast du den Brief ___? :: geschrieben :: geschreibt :: geschreiben :: schreiben là động từ mạnh: ei → ie.
+? Sie hat sich lange mit ihm ___. :: unterhalten :: geunterhalten :: untergehalten :: unterhalten (trò chuyện) không tách nên không có ge-.
+? Er ___ das Auto in die Garage gefahren. :: hat :: ist :: wird :: Có tân ngữ Akkusativ (das Auto) nên dùng haben.
+~ praeteritum, plusquamperfekt, partizip, trennbar
+
+@ praeteritum :: Präteritum :: Quá khứ dùng trong văn viết :: 17
+> Dùng cho văn viết và kể chuyện. Khi nói vẫn dùng Präteritum với sein, haben, werden và Modalverben.
+## Cách chia [A2]
+| Ngôi | Yếu: machen | Mạnh: gehen | Hỗn hợp: bringen | sein | haben | werden
+| ich | machte | ging | brachte | war | hatte | wurde
+| du | machtest | gingst | brachtest | warst | hattest | wurdest
+| er/sie/es | machte | ging | brachte | war | hatte | wurde
+| wir, sie/Sie | machten | gingen | brachten | waren | hatten | wurden
+| ihr | machtet | gingt | brachtet | wart | hattet | wurdet
+- Ngôi ich và er/sie/es luôn giống nhau. Động từ mạnh không có đuôi ở hai ngôi này.
+- Gốc -t, -d chèn thêm -e-: arbeit**e**te, red**e**te.
+## Modalverben [A2]
+| Präsens | können | müssen | dürfen | sollen | wollen | mögen
+| Präteritum (ich) | konnte | musste | durfte | sollte | wollte | mochte
+- **Mất Umlaut** ở Präteritum. möchten không có Präteritum riêng, dùng **wollte**.
+## Perfekt hay Präteritum [A2]
+| Perfekt | Präteritum
+| nói chuyện, thư riêng, tin nhắn | báo, truyện, báo cáo
+| gegangen, gekauft, gelernt … | war, hatte, wurde, konnte … cả khi nói
+= Als Kind wohnte sie in einem kleinen Dorf. :: Hồi nhỏ bà ấy sống ở một ngôi làng nhỏ.
+= Gestern konnte ich nicht kommen, ich war krank. :: Hôm qua tôi không đến được, tôi bị ốm.
+! Er gingt nach Hause. :: Er ging nach Hause. :: Động từ mạnh không có đuôi ở er/sie/es.
+! Ich könnte gestern nicht schlafen. :: Ich konnte gestern nicht schlafen. :: könnte là Konjunktiv II, quá khứ là konnte.
+? Als ich ankam, ___ niemand da. :: war :: wart :: ware :: sein ở Präteritum, ngôi thứ ba số ít: war.
+? Wir ___ letzte Woche viel arbeiten. (müssen) :: mussten :: müssten :: müssen :: Präteritum của Modalverb mất Umlaut.
+? Sie ___ mir ein Glas Wasser. (bringen) :: brachte :: bringte :: brach :: bringen là động từ hỗn hợp: đổi gốc và có đuôi -te.
+~ perfekt, plusquamperfekt, modalverben, konjunktiv2
+
+@ plusquamperfekt :: Plusquamperfekt :: Quá khứ trước quá khứ :: 18
+> hatte hoặc war + Partizip II: việc đã xong trước một việc khác trong quá khứ.
+## Cấu trúc [A2]
+| Trợ động từ | Ví dụ
+| **hatte** + Partizip II | Ich hatte den Schlüssel vergessen.
+| **war** + Partizip II | Der Bus war schon abgefahren.
+- Chọn hatte hay war theo đúng quy tắc haben/sein của Perfekt.
+- Không dùng một mình: luôn có một mốc quá khứ khác, nói ra hoặc ngầm hiểu.
+## Đi với nachdem, bevor, als [A2]
+- **nachdem**: mệnh đề nachdem xảy ra trước nên lùi một thì.
+| Câu chính | Mệnh đề nachdem
+| Präteritum hoặc Perfekt | Plusquamperfekt
+| Präsens hoặc Futur | Perfekt
+= Nachdem wir gegessen hatten, spielten wir Karten. :: Sau khi ăn xong, chúng tôi chơi bài.
+= Als ich am Bahnhof ankam, war der Zug schon weggefahren. :: Khi tôi đến ga thì tàu đã chạy mất rồi.
+= Bevor er nach Deutschland kam, hatte er zwei Jahre Deutsch gelernt. :: Trước khi sang Đức, anh ấy đã học tiếng Đức hai năm.
+! Nachdem ich aß, ging ich ins Bett. :: Nachdem ich gegessen hatte, ging ich ins Bett. :: Việc xảy ra trước phải lùi về Plusquamperfekt.
+? Nachdem sie die Prüfung ___, feierte sie. :: bestanden hatte :: bestand :: bestanden hat :: Câu chính ở Präteritum nên mệnh đề nachdem ở Plusquamperfekt.
+? Er war müde, denn er ___ schlecht geschlafen. :: hatte :: war :: hat :: schlafen dùng haben, lùi về quá khứ là hatte.
+? Als wir kamen, ___ die Gäste schon gegangen. :: waren :: hatten :: sind :: gehen dùng sein nên Plusquamperfekt là waren.
+~ perfekt, praeteritum, temporal-kausal, nebensaetze
+
+@ futur :: Futur I und Futur II :: Thì tương lai và phỏng đoán :: 21,62
+> werden + Infinitiv. Khi câu có từ chỉ thời gian, người Đức thường dùng luôn Präsens.
+## Futur I [A2]
+- **werden** (werde, wirst, wird, werden, werdet, werden) ở vị trí 2, nguyên mẫu ở cuối.
+| Ý muốn nói | Ví dụ
+| dự định, lời hứa | Ich werde dich nicht vergessen.
+| dự báo | Am Abend wird es schneien.
+| phỏng đoán về hiện tại (thường có wohl, wahrscheinlich) | Er wird wohl noch schlafen.
+| yêu cầu gay gắt | Du wirst jetzt dein Zimmer aufräumen!
+- Có từ chỉ thời gian thì dùng Präsens là tự nhiên nhất: Morgen **besuche** ich meine Tante.
+## Kết hợp [A2]
+- Với Modalverb, có hai nguyên mẫu ở cuối: Ich werde länger arbeiten **müssen**.
+- Với bị động: Die Brücke wird nächstes Jahr **gebaut werden**.
+## Futur II [B2]
+- **werden + Partizip II + haben/sein**.
+- Dùng cho việc sẽ hoàn tất trước một mốc tương lai, và rất hay dùng để **phỏng đoán về quá khứ**.
+= Bis Freitag werde ich das Buch gelesen haben. :: Đến thứ sáu tôi sẽ đọc xong cuốn sách.
+= Sie wird den Bus verpasst haben. :: Chắc là cô ấy lỡ xe buýt rồi.
+= Er wird schon angekommen sein. :: Chắc anh ấy đã đến nơi rồi.
+! Ich will morgen kommen, versprochen! (muốn nói „tôi sẽ đến“) :: Ich werde morgen kommen, versprochen! :: wollen là „muốn“, khác với will trong tiếng Anh.
+! Ich werde nach Hause zu gehen. :: Ich werde nach Hause gehen. :: Sau werden không có zu.
+? Das Licht ist aus. Sie ___ wohl schon schlafen. :: werden :: wurden :: würden :: Futur I với wohl diễn đạt phỏng đoán về hiện tại.
+? In zwei Jahren werde ich mein Studium ___. :: abgeschlossen haben :: abgeschlossen sein :: abschließen haben :: Futur II: Partizip II + haben ở cuối.
+? Er antwortet nicht. Er wird das Handy vergessen ___. :: haben :: sein :: werden :: vergessen dùng haben. Câu này phỏng đoán về quá khứ.
+~ praesens, lassen, passiv, modalverben
+
+@ reflexiv :: Reflexive Verben :: Động từ phản thân :: 24
+> sich chỉ lại chính chủ ngữ. Câu đã có tân ngữ Akkusativ khác thì sich chuyển sang Dativ.
+## Đại từ phản thân [A2]
+| Kasus | ich | du | er/sie/es | wir | ihr | sie/Sie
+| {A:Akkusativ} | mich | dich | sich | uns | euch | sich
+| {D:Dativ} | mir | dir | sich | uns | euch | sich
+- Chỉ ich và du nhìn thấy khác nhau. Muốn kiểm tra cách của sich, hãy đổi câu sang ich.
+## Chọn Akkusativ hay Dativ [A2]
+| Trường hợp | Ví dụ
+| không có tân ngữ khác: {A:Akk.} | Ich ziehe **mich** an.
+| có tân ngữ Akkusativ: {D:Dat.} | Ich ziehe **mir** die Jacke an.
+- Có ngoại lệ phải học riêng, ví dụ sich schaden và sich widersprechen luôn đi với Dativ.
+## Hai loại động từ [A2]
+- **Bắt buộc có sich:** sich beeilen, sich bedanken, sich erholen, sich verlieben, sich irren.
+- **Có thể thay sich bằng người hoặc vật khác:** Ich wasche mich. / Ich wasche das Auto.
+- **vorstellen đổi nghĩa theo cách:** Ich stelle **mich** vor (tự giới thiệu). Ich stelle **mir** ein Haus am Meer vor (hình dung).
+## Vị trí [A2]
+- Ngay sau động từ chia, hoặc sau chủ ngữ khi đảo ngữ: Heute fühle ich **mich** besser.
+= Beeil dich, der Film fängt gleich an! :: Nhanh lên, phim sắp bắt đầu rồi!
+= Hast du dir die Zähne geputzt? :: Con đánh răng chưa?
+! Ich wasche mich die Hände. :: Ich wasche mir die Hände. :: Đã có tân ngữ Akkusativ „die Hände“ nên dùng mir.
+! Wir treffen sich um acht. :: Wir treffen uns um acht. :: sich phải đổi theo chủ ngữ.
+? Ich kaufe ___ ein neues Fahrrad. :: mir :: mich :: sich :: Đã có tân ngữ Akkusativ „ein neues Fahrrad“.
+? Freust du ___ auf die Ferien? :: dich :: dir :: sich :: Không có tân ngữ Akkusativ khác nên dùng Akkusativ.
+? Stellt ihr ___ bitte kurz vor? :: euch :: sich :: uns :: Chủ ngữ ihr đi với euch.
+~ personalpronomen, verben-praepositionen, perfekt, wortstellung
+
+@ lassen :: lassen, brauchen, werden :: Ba động từ nhiều vai trò :: 31
+> Hãy xem động từ nào đi cùng: nguyên mẫu, Partizip II hay danh từ. Từ đó suy ra nghĩa.
+## lassen [B1]
+| Nghĩa | Ví dụ
+| nhờ hoặc thuê người khác làm | Ich lasse mein Fahrrad reparieren.
+| cho phép | Sie lässt die Kinder länger spielen.
+| để lại, để yên | Lass den Schirm hier!
+| có thể được làm (sich lassen) | Das Fenster lässt sich nicht öffnen.
+- Đi với nguyên mẫu **không có zu**. Perfekt dùng hai nguyên mẫu: Ich habe mein Fahrrad reparieren **lassen**.
+- Khi lassen đứng một mình: Ich habe den Schirm zu Hause **gelassen**.
+## brauchen [B1]
+- Với danh từ: cần. Wir brauchen mehr Zeit.
+- Với nguyên mẫu: chỉ dùng cùng **nicht, kein hoặc nur** + zu: Du brauchst **nicht zu** warten (= musst nicht warten). Du brauchst **nur** anzurufen.
+## werden [B1]
+| Vai trò | Dấu hiệu | Ví dụ | Partizip II
+| động từ chính: trở nên | + danh từ, tính từ | Es wird kalt. | geworden
+| Futur | + nguyên mẫu | Es wird regnen. | không có
+| Passiv | + Partizip II | Das Brot wird gebacken. | worden
+= Ich habe mir die Haare schneiden lassen. :: Tôi đã đi cắt tóc (nhờ người cắt).
+= Meine Tochter ist Pilotin geworden. :: Con gái tôi đã trở thành phi công.
+= Der Brief ist gestern geschrieben worden. :: Bức thư đã được viết hôm qua.
+! Ich habe mein Auto repariert lassen. :: Ich habe mein Auto reparieren lassen. :: Perfekt của lassen + động từ dùng hai nguyên mẫu.
+! Du brauchst zu kommen. :: Du musst kommen. :: brauchen + zu chỉ dùng với nicht, kein, nur.
+? Er hat seinen Computer reparieren ___. :: lassen :: gelassen :: lässt :: Có một nguyên mẫu đi cùng nên dùng lassen.
+? Das Haus ist 1990 gebaut ___. :: worden :: geworden :: werden :: Passiv Perfekt dùng worden.
+? Du brauchst dir keine Sorgen ___. :: zu machen :: machen :: gemacht :: brauchen + kein cần zu + Infinitiv.
+~ passiv, passiv-ersatz, futur, modalverben
+
+@ partizip :: Partizip I und Partizip II als Adjektiv :: Phân từ dùng như tính từ :: 37,49
+> Partizip I = đang làm (chủ động). Partizip II = đã xong hoặc bị làm (thường là bị động). Đứng trước danh từ thì chia đuôi như tính từ.
+## Cách tạo và nghĩa [B1]
+| | Partizip I | Partizip II
+| Công thức | Infinitiv + d | như trong Perfekt
+| Nghĩa | đang diễn ra, chủ động | đã hoàn tất, thường bị động
+| Ví dụ | das **schlafende** Kind | das **gekochte** Ei
+| Đổi ra câu | das Kind, das schläft | das Ei, das gekocht wurde
+- Động từ dùng sein và chỉ đổi trạng thái có Partizip II mang nghĩa chủ động, hoàn tất: der **angekommene** Zug (tàu đã đến).
+## Ba cách dùng [B1]
+- **Trước danh từ, có đuôi:** eine **spannende** Geschichte.
+- **Như trạng từ, không đuôi:** Sie kam **lachend** herein.
+- **Danh từ hoá, viết hoa, vẫn chia đuôi:** der **Reisende**, ein **Angestellter**, die **Verletzten**.
+## Cụm phân từ mở rộng [B2]
+- Toàn bộ thông tin chèn vào giữa quán từ và phân từ. Đọc bằng cách tìm danh từ trước, rồi tìm phân từ ngay trước nó.
+| Mệnh đề quan hệ | Cụm phân từ
+| die Straße, die gestern gesperrt wurde | die **gestern gesperrte** Straße
+| der Mann, der am Fenster sitzt | der **am Fenster sitzende** Mann
+- **zu + Partizip I** = phải hoặc có thể được làm: die **zu lösenden** Aufgaben (các bài cần giải).
+## Rút gọn mệnh đề [B2]
+- Von der Reise **zurückgekehrt**, schlief er sofort ein. Chủ ngữ của phần rút gọn phải trùng với chủ ngữ câu chính.
+= Die im Garten spielenden Kinder sind meine Neffen. :: Những đứa trẻ đang chơi trong vườn là cháu tôi.
+= Bitte senden Sie das ausgefüllte Formular zurück. :: Xin gửi lại mẫu đơn đã điền.
+! das schlafene Kind :: das schlafende Kind :: Partizip I = schlafen + d, rồi mới thêm đuôi.
+! das kochende Ei (muốn nói trứng đã luộc) :: das gekochte Ei :: Việc đã xong thì dùng Partizip II.
+? die ___ Preise (giá đang tăng) :: steigenden :: gestiegenen :: steigende :: Đang diễn ra nên dùng Partizip I, sau die số nhiều đuôi -en.
+? das ___ Auto (đã được sửa) :: reparierte :: reparierende :: repariertes :: Bị động và đã xong: Partizip II, sau das đuôi -e.
+? „der gestern operierte Patient“ bedeutet: :: der Patient, der gestern operiert wurde :: der Patient, der gestern operierte :: der Patient, der operiert :: operieren có tân ngữ nên Partizip II mang nghĩa bị động.
+~ adjektivdeklination, relativsaetze, perfekt, passiv
