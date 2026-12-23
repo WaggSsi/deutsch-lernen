@@ -50,17 +50,28 @@ window.Grammatik = function (ui) {
   // shown after an answer: the whole German sentence and its Vietnamese translation
   const Trans = ({ de, vi, label = "Dịch câu" }) => de && vi ? h("div", { className: "trans" }, h("small", null, label), h("p", { lang: "de" }, de), h("p", { className: "tv" }, vi)) : null;
 
+  const Review = ({ rows }) => h("section", { className: "review" }, h("h2", null, "Xem lại đáp án"), h("ol", null, rows.map((r, i) => {
+    const ok = r.pick === r.a;
+    return h("li", { key: i, className: ok ? "ok" : "no" },
+      h("p", { className: "muted" }, "Câu ", i + 1, r.note && " · " + r.note),
+      h("p", { className: "gq", lang: r.ql || "de" }, r.q),
+      h("p", { className: "mine" }, h("span", null, "Bạn chọn: "), h("b", { lang: r.al }, r.pick), h("span", { className: "tag" }, ok ? "✓ Đúng" : "✗ Chưa đúng")),
+      !ok && h("p", { className: "right" }, h("span", null, "Đáp án đúng: "), h("b", { lang: r.al }, r.a)),
+      r.y && h("p", { className: "muted" }, r.y), h(Trans, r.tr));
+  })));
+
   function Quiz({ items, done, again, onEnd, end }) {
     const Q = useMemo(() => items.map((x) => ({ ...x, o: shuffle([x.q.a, ...x.q.w]) })), [items]);
-    const [i, setI] = useState(0), [pick, setPick] = useState(null), [ok, setOk] = useState(0);
+    const [i, setI] = useState(0), [pick, setPick] = useState(null), [ok, setOk] = useState(0), [log, setLog] = useState([]);
     useEffect(() => { if (onEnd && Q.length && i === Q.length) onEnd(ok / Q.length); }, [i]);
-    if (i >= Q.length && end) return end(ok, Q.length);
-    if (i >= Q.length) return h("div", { className: "end gend" },
+    const review = i >= Q.length && log.length > 0 && h(Review, { rows: log.map(({ t, q, p }) => { return { q: gap(q.q), pick: p, a: q.a, al: "de", y: q.y, note: (done || end) && t.de, tr: { de: q.d, vi: q.v } }; }) });
+    if (i >= Q.length && end) return h(React.Fragment, null, end(ok, Q.length), review);
+    if (i >= Q.length) return h(React.Fragment, null, h("div", { className: "end gend" },
       h("p", { className: "big" }, ok, "/", Q.length, h("small", null, "câu đúng")),
       h("p", null, ok === Q.length ? "Bạn trả lời đúng tất cả." : "Các câu sai được lưu ở nút „Ôn câu sai“ của trang Grammatik."),
-      h("div", { className: "row" }, h("button", { type: "button", className: "btn", onClick: again }, "Làm lại"), done && h("button", { type: "button", className: "btn ghost", onClick: done }, "Xong")));
+      h("div", { className: "row" }, h("button", { type: "button", className: "btn", onClick: again }, "Làm lại"), done && h("button", { type: "button", className: "btn ghost", onClick: done }, "Xong"))), review);
     const { t, q, o } = Q[i];
-    const choose = (x) => { if (pick !== null) return; setPick(x); if (x === q.a) setOk(ok + 1); mark(qk(t, q), x === q.a); };
+    const choose = (x) => { if (pick !== null) return; setPick(x); setLog([...log, { t, q, p: x }]); if (x === q.a) setOk(ok + 1); mark(qk(t, q), x === q.a); };
     return h("div", { className: "gquiz" },
       h("p", { className: "muted" }, "Câu ", i + 1, "/", Q.length, done && " · " + t.de),
       h("p", { className: "gq" }, gap(q.q)),
@@ -137,6 +148,7 @@ window.Grammatik = function (ui) {
   const Page = ({ go, focus }) => { const t = focus && byId(focus); return t ? h(Topic, { key: t.id, t, go }) : h(Home, { go }); };
   Page.Quiz = Quiz;
   Page.Trans = Trans;
+  Page.Review = Review;
   Page.progress = () => [D().topics.filter(learned).length, D().topics.length];
   return Page;
 };
