@@ -58,6 +58,25 @@ window.LernplanCore = (function () {
   const cups = (fav, plan, part) => { for (let n = 3; n; n--) if (fav[`lp:${plan.id}:${part}:${n}`] > 0) return n; return 0; };
   const worth = (r) => r >= .9 ? 3 : r >= .6 ? 2 : r > 0 ? 1 : 0;
   const state = (fav, plan, it) => { const c = parts(it).map((p) => cups(fav, plan, p)); return { got: c.reduce((a, b) => a + b, 0), max: c.length * 3, done: c.every((x) => x >= 2), begun: c.some(Boolean) }; };
+  // the day a session was finished: when its last part reached 2 cups
+  const doneOn = (fav, plan, it) => { const t = Math.max(0, ...parts(it).map((p) => fav[`lp:${plan.id}:${p}:2`] || 0)); return t > 0 ? str(new Date(t)) : it.d; };
+  /* the plan with the days that count now. Nothing of this is saved, so two devices always agree.
+     Finished sessions get the day they were finished. Open ones move up to the next free study days when the user is ahead,
+     but never past their planned day, so a missed session still shows as late. */
+  function dated(fav, plan, today) {
+    const S = plan.items.map((it) => state(fav, plan, it).done ? { ...it, d: doneOn(fav, plan, it), ok: 1 } : it);
+    let d = plan.start > today ? plan.start : today;
+    if (S.some((x) => x.ok && x.d === d)) d = add(d, 1);
+    const items = S.map((x) => {
+      if (x.ok) { const { ok, ...it } = x; return it; }
+      if (plan.wd.length) while (!plan.wd.includes(at(d).getDay())) d = add(d, 1);
+      const it = d < x.d ? { ...x, d } : x;
+      d = add(d, 1);
+      return it;
+    });
+    const last = (L) => L.reduce((a, x) => x.d > a ? x.d : a, "");
+    return { ...plan, items, end: last(items) < last(plan.items) ? last(items) : plan.end };
+  }
   /* sessions with cups stay as they are; everything untouched is split again over the new days */
   function again(fav, plan, today, end, wd) {
     const S = plan.items.map((it) => ({ it, s: state(fav, plan, it) }));
@@ -70,7 +89,7 @@ window.LernplanCore = (function () {
     const free = days.slice(kept.length), more = t.length || u.length ? split(t, u, free, plan.next, before) : { items: [], next: plan.next };
     return { ok: days.length > 0 && (free.length > 0 || !(t.length || u.length)), from, begun: kept.length, T: t.length, U: u.length, items: [...done, ...kept, ...more.items], next: more.next, fresh: more.items };
   }
-  return { LEVELS, at, str, add, gap, dates, study, comfy, nth, content, split, load, parts, cups, worth, state, again };
+  return { LEVELS, at, str, add, gap, dates, study, comfy, nth, content, split, load, parts, cups, worth, state, doneOn, dated, again };
 })();
 
 window.Lernplan = function (ui) {
@@ -85,6 +104,7 @@ window.Lernplan = function (ui) {
   const month = (s) => { const [y, m] = s.split("-"); return `Tháng ${+m} năm ${y}`; };
   const topic = (id) => APP.L.topics.find((t) => t.id === id);
   const st = (it) => C.state(store.fav, store.plan, it), cup = (p) => C.cups(store.fav, store.plan, p);
+  const real = () => C.dated(store.fav, store.plan, today());
   const view = { mode: "grid", y: 0 };
   const save = (p) => { store.plan = p; store.planT = Date.now(); store.touch("plan"); };
   const Cup = () => h("svg", { className: "cup", viewBox: "0 0 24 24", width: 18, height: 18, "aria-hidden": "true" }, h("path", { d: "M6 3h12v2h3v3a4 4 0 0 1-4 4h-.4A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.100A5 5 0 0 1 7.400 12H7a4 4 0 0 1-4-4V5h3zM5 7v1a2 2 0 0 0 1.500 1.900L6 7zm14 0h-1l-.5 2.900A2 2 0 0 0 19 8z", fill: "currentColor" }));
@@ -144,7 +164,7 @@ window.Lernplan = function (ui) {
   }
 
   function Again({ close }) {
-    const p = store.plan, [wd, setWd] = useState(p.wd), [len, setLen] = useState(p.end > today() ? C.gap(today(), p.end) + 1 : null);
+    const [p] = useState(real), [wd, setWd] = useState(p.wd), [len, setLen] = useState(p.end > today() ? C.gap(today(), p.end) + 1 : null);
     const probe = C.again(store.fav, p, today(), C.add(today(), 3), [0, 1, 2, 3, 4, 5, 6]);
     const best = wd.length ? C.gap(today(), C.nth(probe.from, wd, Math.max(1, probe.begun + (probe.T + probe.U ? C.comfy(probe.T, probe.U) : 0)))) + 1 : 30, n = len || best, to = C.add(today(), n - 1);
     const r = C.again(store.fav, p, today(), to, wd), last = r.items.length ? r.items.reduce((a, x) => x.d > a ? x.d : a, "") : to, short = r.ok && C.dates(C.add(last, 1), to, wd).length > 0;
@@ -188,7 +208,7 @@ window.Lernplan = function (ui) {
 
   function Day({ it, go, start }) {
     useStore();
-    const p = store.plan, no = p.items.indexOf(it) + 1, s = st(it), [run, setRun] = useState(null);
+    const p = real(), no = p.items.findIndex((x) => x.i === it.i) + 1, s = st(it), [run, setRun] = useState(null);
     const E = APP.E, due = dueCount();
     useEffect(() => { window.scrollTo(0, 0); }, [run && run.p]);
     if (run) {
@@ -203,7 +223,7 @@ window.Lernplan = function (ui) {
     };
     const next = p.items[no];
     return h("section", { className: "page gtopic" }, h("div", { className: "gbar" }, h("button", { type: "button", className: "link", onClick: () => go("lernplan") }, "← Lernplan"), h(Cups, { n: s.got, max: s.max })),
-      h("p", { className: "muted" }, day(it.d, { weekday: "long", day: "numeric", month: "numeric", year: "numeric" })), h("h1", null, "Buổi ", no, it.x ? ": Kiểm tra" : ""),
+      h("p", { className: "muted" }, day(it.d, { weekday: "long", day: "numeric", month: "numeric", year: "numeric" }), s.done && " · Đã hoàn thành"), h("h1", null, "Buổi ", no, it.x ? ": Kiểm tra" : ""),
       h("p", { className: "lead" }, s.done ? "Buổi này đã xong. Bạn vẫn làm lại được để lấy đủ cúp." : "Mỗi phần cần ít nhất 2 cúp (đúng từ 60%) để xong buổi học."),
       h("ul", { className: "lpparts" }, C.parts(it).map((x) => h("li", { key: x, className: cup(x) >= 2 ? "ok" : "" }, h("div", null, h("b", { lang: x[0] === "g" ? "de" : "vi" }, title(x)), h("small", null, note(x, it))), h(Cups, { n: cup(x), max: 3 }),
         h("div", { className: "row" }, x[0] === "g" && h("button", { type: "button", className: "btn ghost", onClick: () => { location.hash = "grammatik/" + x.slice(2); } }, "Đọc bài"), x[0] === "w" && h("button", { type: "button", className: "btn ghost", onClick: learn }, "Học thẻ"),
@@ -223,23 +243,25 @@ window.Lernplan = function (ui) {
       it.x ? h("span", null, "Kiểm tra tổng hợp") : it.t.map((t) => h("span", { key: t, lang: "de" }, topic(t).de)), !it.x && it.u.length > 0 && h("span", null, it.u.length, " từ và cấu trúc"),
       h("small", null, day(it.d), s.done ? " · Đã hoàn thành" : late ? " · Trễ" : it.d === today() ? " · Hôm nay" : s.begun ? " · Đang học" : "")));
   }
-  function Month({ m, L }) {
+  function Month({ m, L, open }) {
     const by = {}; L.forEach((x) => { (by[x.it.d] = by[x.it.d] || []).push(x); });
     const a = m + "-01", pad = (C.at(a).getDay() + 6) % 7, n = new Date(+m.slice(0, 4), +m.slice(5), 0).getDate();
     return h("div", { className: "lpcal" }, WD.map(([, l]) => h("span", { key: l, className: "wd" }, l)), Array.from({ length: pad }, (_, i) => h("span", { key: "p" + i })),
-      Array.from({ length: n }, (_, i) => { const d = `${m}-${String(i + 1).padStart(2, "0")}`, X = by[d] || [], x = X.find((y) => !st(y.it).done) || X[0], s = x && st(x.it); return x ? h("button", { key: d, type: "button", className: (s.done ? "done" : d < today() ? "late" : "") + (d === today() ? " now" : ""), "aria-label": `${day(d)}, buổi ${x.no}`, onClick: () => { view.y = window.scrollY; location.hash = "lernplan/" + x.it.i; } }, i + 1, h("small", null, X.length > 1 ? X.length + " buổi" : "B" + x.no)) : h("span", { key: d, className: d === today() ? "now" : "" }, i + 1); }));
+      Array.from({ length: n }, (_, i) => { const d = `${m}-${String(i + 1).padStart(2, "0")}`, X = by[d] || [], x = X.find((y) => !st(y.it).done) || X[0], s = x && st(x.it); return x ? h("button", { key: d, type: "button", className: (s.done ? "done" : d < today() ? "late" : "") + (d === today() ? " now" : ""), "aria-label": `${day(d)}, buổi ${X.map((y) => y.no).join(", ")}`, onClick: () => { if (X.length > 1) return open(X[0].it.i); view.y = window.scrollY; location.hash = "lernplan/" + x.it.i; } }, i + 1, h("small", null, X.length > 1 ? X.length + " buổi" : "B" + x.no)) : h("span", { key: d, className: d === today() ? "now" : "" }, i + 1); }));
   }
 
   function Overview({ go }) {
     useStore();
-    const p = store.plan, [mode, setMode] = useState(view.mode), [dlg, setDlg] = useState(null);
+    const p = real(), base = store.plan.items, [mode, setMode] = useState(view.mode), [dlg, setDlg] = useState(null);
     view.mode = mode;
     useEffect(() => { window.scrollTo(0, view.y); view.y = 0; }, []);
     if (dlg === "new") return h(Create, { cancel: () => setDlg(null) });
     const L = p.items.map((it, i) => ({ it, no: i + 1 })), S = L.map((x) => st(x.it)), cur = current(p), T = today();
-    const done = S.filter((s) => s.done).length, plan = p.items.filter((it) => it.d < T).length + (p.items.some((it) => it.d === T && st(it).done) ? 1 : 0), n = p.items.length;
+    const done = S.filter((s) => s.done).length, plan = base.filter((it) => it.d < T).length + base.filter((it) => it.d === T && st(it).done).length, n = p.items.length;
     const got = S.reduce((a, s) => a + s.got, 0), max = S.reduce((a, s) => a + s.max, 0), left = Math.max(0, C.gap(T, p.end) + 1), all = C.gap(p.start, p.end) + 1;
     const months = [...new Set(L.map((x) => x.it.d.slice(0, 7)))].sort(), diff = done - plan, no = cur && p.items.indexOf(cur) + 1;
+    // a day with several sessions opens as tiles, so each of them can be reached
+    const open = (i) => { setMode("grid"); setTimeout(() => { const e = document.getElementById("lp-" + i); if (e) { e.scrollIntoView({ block: "center" }); e.focus({ preventScroll: true }); } }, 0); };
     const jump = () => { if (mode === "cal") return; const e = document.getElementById("lp-" + cur.i); if (e) e.scrollIntoView({ block: "center" }); };
     return h("section", { className: "page lp" }, h("div", { className: "lptop" }, h("h1", null, "Lernplan"), h("p", { className: "lead" }, p.lv.join(", "), ", ", p.wd.length, " buổi mỗi tuần, đến ", day(p.end, { day: "numeric", month: "numeric", year: "numeric" }))),
       h("aside", null,
@@ -248,19 +270,19 @@ window.Lernplan = function (ui) {
           h("p", null, "Số ngày còn lại", h("span", null, left, "/", all, " ngày")), h("p", null, "Số cúp đã đạt", h(Cups, { n: got, max })),
           h("span", { className: "bar", role: "img", "aria-label": `Đã xong ${done} trên ${n} buổi` }, h("b", { style: { width: pct(done, n) + "%" } })),
           h("p", null, "Đã xong", h("span", null, done, "/", n, " buổi")), h("p", null, "Theo kế hoạch", h("span", null, plan, "/", n, " buổi")),
-          h("p", { className: "muted" }, diff < 0 ? `Bạn đang trễ ${-diff} buổi. Hãy học bù hoặc bấm „Đổi lịch học“.` : diff > 0 ? `Bạn đang nhanh hơn kế hoạch ${diff} buổi.` : "Bạn đang học đúng kế hoạch."))),
+          h("p", { className: "muted" }, diff < 0 ? `Bạn đang trễ ${-diff} buổi. Hãy học bù hoặc bấm „Đổi lịch học“.` : diff > 0 ? `Bạn đang nhanh hơn kế hoạch ${diff} buổi. Các buổi sau được dời sớm lên theo ngày bạn học.` : "Bạn đang học đúng kế hoạch."))),
       h("div", { className: "lpmain" }, h("div", { className: "row" }, h(Chips, { multi: false, opts: [["grid", "Ô"], ["cal", "Lịch"], ["list", "Danh sách"]], val: mode, set: setMode }), cur && mode !== "cal" && h("button", { type: "button", className: "link", onClick: jump }, cur.d === T ? "Tới hôm nay" : "Tới buổi hiện tại")),
-        months.map((m) => { const X = L.filter((x) => x.it.d.startsWith(m)); return h("section", { key: m }, h("h2", { className: "lpm" }, month(m)), mode === "cal" ? h(Month, { m, L: X }) : h("ul", { className: mode === "grid" ? "lpgrid" : "lplist" }, X.map((x) => h(Tile, { key: x.it.i, ...x, now: x.it === cur })))); }),
+        months.map((m) => { const X = L.filter((x) => x.it.d.startsWith(m)); return h("section", { key: m }, h("h2", { className: "lpm" }, month(m)), mode === "cal" ? h(Month, { m, L: X, open }) : h("ul", { className: mode === "grid" ? "lpgrid" : "lplist" }, X.map((x) => h(Tile, { key: x.it.i, ...x, now: x.it === cur })))); }),
         h("div", { className: "row" }, h("button", { type: "button", className: "btn ghost", onClick: () => setDlg("ask") }, "Tạo plan khác"))),
       dlg === "again" && h(Again, { close: () => setDlg(null) }),
       dlg === "ask" && h(Modal, { title: "Tạo plan khác?", close: () => setDlg(null) }, h("p", null, "Plan mới sẽ thay plan hiện tại và số cúp bắt đầu lại từ 0. Tiến độ thẻ và ngữ pháp vẫn giữ nguyên. Plan cũ chỉ mất khi bạn bấm „Tạo plan“ ở bước sau."), h("div", { className: "row" }, h("button", { type: "button", className: "btn", onClick: () => { setDlg("new"); window.scrollTo(0, 0); } }, "Tiếp tục"), h("button", { type: "button", className: "btn ghost", onClick: () => setDlg(null) }, "Huỷ"))));
   }
 
-  const Page = (props) => { useStore(); const p = store.plan; if (!p) return h(Create, {}); const it = props.focus && p.items.find((x) => String(x.i) === props.focus); return it ? h(Day, { key: p.id + it.i, it, ...props }) : h(Overview, { key: p.id, ...props }); };
+  const Page = (props) => { useStore(); if (!store.plan) return h(Create, {}); const p = real(), it = props.focus && p.items.find((x) => String(x.i) === props.focus); return it ? h(Day, { key: p.id + it.i, it, ...props }) : h(Overview, { key: p.id, ...props }); };
   Page.award = award;
   Page.today = () => {
-    const p = store.plan; if (!p) return null;
-    const it = current(p), T = today(), done = p.items.filter((x) => st(x).done).length;
+    if (!store.plan) return null;
+    const p = real(), it = current(p), T = today(), done = p.items.filter((x) => st(x).done).length;
     return !it ? { n: p.items.length, done } : { it, no: p.items.indexOf(it) + 1, n: p.items.length, done, future: it.d > T, when: it.d > T ? "Buổi tới: " + day(it.d) : it.d < T ? "Buổi chưa xong từ " + day(it.d) : "Buổi học hôm nay", text: it.x ? "Kiểm tra tổng hợp" : [...it.t.map((t) => topic(t).de), it.u.length ? it.u.length + " từ" : null].filter(Boolean).join(", ") };
   };
   Page.now = () => { const c = store.plan && current(store.plan); return c ? String(c.i) : null; };
