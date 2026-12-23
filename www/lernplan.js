@@ -21,10 +21,16 @@ window.LernplanCore = (function () {
   const thin = (L, n) => L.length <= n ? L : Array.from({ length: n }, (_, i) => L[Math.floor(i * L.length / n)]);
 
   /* what a level choice contains, in learning order */
-  function content(lessons, units, lv, none) {
+  function content(lessons, units, lv, none, src) {
+    // src: "v" verbs and structures, "w" word lists, otherwise both
+    units = src === "v" ? units.filter((u) => !u.nw) : src === "w" ? units.filter((u) => u.wl) : units;
     const first = (t) => Math.min(...t.src.filter((n) => lv.includes(lessons.lessons[n - 1].lv)));
     const t = lessons.topics.filter((x) => x.lv.some((l) => lv.includes(l))).sort((a, b) => first(a) - first(b)).map((x) => x.id);
-    const A = units.filter((u) => u.lvl && lv.includes(u.lvl)).map((u, i) => [u, i]).sort((a, b) => LEVELS.indexOf(a[0].lvl) - LEVELS.indexOf(b[0].lvl) || a[1] - b[1]).map((x) => x[0]);
+    // level by level; inside a level the word list runs alongside the verbs and structures
+    const A = LEVELS.filter((l) => lv.includes(l)).flatMap((l) => {
+      const U = units.filter((u) => u.lvl === l), O = U.filter((u) => !u.nw), N = U.filter((u) => u.nw);
+      return [...O.map((u, i) => [u, (i + .5) / O.length]), ...N.map((u, i) => [u, (i + .5) / N.length])].sort((a, b) => a[1] - b[1]).map((x) => x[0]);
+    });
     const B = none ? units.filter((u) => !u.lvl) : [];
     // spread every kind of card over the whole plan; some kinds have no quiz question and must not end up in one session
     const size = {}, pos = B.map((x) => (size[x.kind] = (size[x.kind] || 0) + 1) - 1), rank = (x, i) => pos[i];
@@ -118,8 +124,8 @@ window.Lernplan = function (ui) {
   }
 
   function Create({ cancel }) {
-    const [lv, setLv] = useState(["A1", "A2", "B1"]), [none, setNone] = useState("1"), [wd, setWd] = useState(WEEK[4]), [start, setStart] = useState(today()), [len, setLen] = useState(null);
-    const c = useMemo(() => C.content(APP.L, APP.E.units, lv, none === "1"), [lv, none]);
+    const [lv, setLv] = useState(["A1", "A2", "B1"]), [none, setNone] = useState("1"), [src, setSrc] = useState("a"), [wd, setWd] = useState(WEEK[4]), [start, setStart] = useState(today()), [len, setLen] = useState(null);
+    const c = useMemo(() => C.content(APP.L, APP.E.units, lv, none === "1" && src !== "w", src), [lv, none, src]);
     const any = c.t.length + c.u.length > 0, from = start || today();
     const best = wd.length && any ? C.gap(from, C.nth(from, wd, C.comfy(c.t.length, c.u.length))) + 1 : 30, n = len || best, to = C.add(from, n - 1);
     const days = C.dates(from, to, wd), plan = any && days.length ? C.split(c.t, c.u, days, 1) : null, short = plan && plan.items.length < days.length;
@@ -127,7 +133,8 @@ window.Lernplan = function (ui) {
     return h("section", { className: "page lpnew" }, h("h1", null, "Tạo Lernplan"),
       h("p", { className: "lead" }, "Chọn trình độ, số buổi mỗi tuần và số ngày muốn học. App chia ngữ pháp và từ vựng thành từng buổi, cứ sáu buổi học có một buổi kiểm tra."),
       h("div", { className: "fg" }, h("label", null, "Trình độ"), h(Chips, { opts: C.LEVELS.map((l) => [l, l]), val: lv, set: (x) => setLv(C.LEVELS.filter((l) => x.includes(l))) })),
-      h("div", { className: "fg" }, h("label", null, "Thẻ không ghi cấp độ (danh từ, tính từ, chia đuôi, nhóm dễ nhầm)"), h(Chips, { multi: false, opts: [["1", "Học cùng"], ["0", "Bỏ qua"]], val: none, set: setNone })),
+      h("div", { className: "fg" }, h("label", null, "Phần từ vựng"), h(Chips, { multi: false, opts: [["a", "Tất cả"], ["w", "Từ vựng theo trình độ"], ["v", "Động từ và cấu trúc"]], val: src, set: setSrc })),
+      src !== "w" && h("div", { className: "fg" }, h("label", null, "Thẻ không ghi cấp độ (chia đuôi, nhóm dễ nhầm, từ loại khác)"), h(Chips, { multi: false, opts: [["1", "Học cùng"], ["0", "Bỏ qua"]], val: none, set: setNone })),
       h(Days, { wd, set: setWd }),
       h(Span, { n, set: setLen, best }),
       h("div", { className: "lpdates" }, h("label", null, "Bắt đầu từ ngày", h("input", { type: "date", value: from, min: today(), onChange: (e) => setStart(e.target.value) }))),

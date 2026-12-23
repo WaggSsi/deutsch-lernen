@@ -1,0 +1,324 @@
+#A 9
+N die Anwesende, Anwesenden=người có mặt|die Hierarchie, Hierarchien=thứ bậc, hệ thống cấp bậc|die Konvention, Konventionen=quy ước, tập quán|der Vorgesetzte, Vorgesetzten=cấp trên
+V betreten=bước vào, đặt chân lên
+A förmlich=trang trọng, theo nghi thức|salopp=xuề xoà, suồng sã|schlaff=mềm oặt, uể oải
+P den Kontakt aufrechterhalten=duy trì liên lạc|die Hand reichen=chìa tay ra bắt|einen Eindruck hinterlassen=để lại ấn tượng|einen Gruß erwidern=đáp lại lời chào|einen Vorschlag bejahen=tán thành một đề xuất
+#A 11
+N die Beraterin, Beraterinnen=nữ tư vấn viên|der Gastgeber, Gastgeber=chủ nhà, người chủ tiệc|der Geburtsname, Geburtsnamen=họ khai sinh|die Initialen PL=chữ cái đầu của họ tên|der Kosename, Kosenamen=tên gọi âu yếm|das Ritual, Rituale=nghi thức|der Small Talk, Small Talks=chuyện phiếm xã giao|der Spitzname, Spitznamen=biệt danh|der Zuname, Zunamen=họ (tên họ)
+V entgegennehmen=tiếp nhận, nhận lấy|überreichen=trao tặng
+A angemessen=thích đáng, phù hợp|etabliert=có chỗ đứng vững chắc|sorgfältig=cẩn thận, tỉ mỉ
+P es gilt zu beachten=cần phải lưu ý|Wert auf etw. (Akk.) legen=coi trọng điều gì
+#A 13
+N die Anmeldebestätigung, Anmeldebestätigungen=giấy xác nhận đăng ký|das Anschreiben, Anschreiben=thư ngỏ (xin việc)|das Deckblatt, Deckblätter=trang bìa hồ sơ|der Druckbuchstabe, Druckbuchstaben=chữ in|das Finanzamt, Finanzämter=sở thuế|die Immatrikulation, Immatrikulationen=việc ghi danh đại học|die Witwe, Witwen=goá phụ
+V anfertigen=làm ra, soạn thảo|ausweisen=chứng minh nhân thân (sich); trục xuất|einreichen=nộp (hồ sơ)|gewähren=chấp thuận cho, ban cho|immatrikulieren=ghi danh đại học|unterzeichnen=ký kết|widerrufen=huỷ bỏ, rút lại (lời nói)
+A amtlich=thuộc công vụ, chính thức|gebürtig=quê gốc ở, sinh ra ở|kinderlos=không có con|minderjährig=vị thành niên|verlobt=đã đính hôn|volljährig=đủ tuổi thành niên|vorherig=trước đó (đứng trước danh từ)
+P eine Bearbeitungsgebühr entrichten=nộp phí xử lý hồ sơ|eine Frist gewähren=cho một thời hạn|einen Namen führen=mang một cái tên|Gebühren erstatten=hoàn lại lệ phí
+#A 14
+N der Dreitagebart, Dreitagebärte=râu lún phún ba ngày|das Kompliment, Komplimente=lời khen|die Perücke, Perücken=tóc giả|der Pferdeschwanz, Pferdeschwänze=tóc đuôi ngựa|die Statur, Staturen=tầm vóc|das Übergewicht=sự thừa cân|der Vollbart, Vollbärte=râu quai nón|der Zopf, Zöpfe=bím tóc
+A dürr=gầy nhom; khô cằn|füllig=đầy đặn|hager=gầy guộc|korpulent=béo tốt, to béo|modisch=hợp mốt|schmuddelig (ugs.)=nhếch nhác, bẩn thỉu|unmodern=lỗi mốt|übergewichtig=thừa cân|vollschlank=hơi đẫy đà|zerknittert=nhàu nát|logischerweise=theo lẽ tất nhiên
+#A 15
+N das Gespenst, Gespenster=con ma|die Glatze, Glatzen=đầu hói|der Greis, Greise=cụ già|das Merkmal, Merkmale=đặc điểm|die Narbe, Narben=vết sẹo|der Teenager, Teenager=thiếu niên tuổi teen
+A betagt=cao tuổi|breitschultrig=vai rộng|faltig=nhăn nheo|gekämmt=được chải gọn|gelockt=(tóc) xoăn|geschätzt=ước chừng; được quý trọng|gewellt=(tóc) gợn sóng|krumm=cong, khom|leger=thoải mái, không trang trọng|mollig=mũm mĩm|muskulös=vạm vỡ|schütter=(tóc) thưa|winzig=bé tí|zerzaust=(tóc) rối bù|zierlich=mảnh mai, nhỏ nhắn
+P eine Person mittleren Alters=một người trung niên
+#A 16
+N der Bewerber, Bewerber=ứng viên, người xin việc|der Charakter, Charaktere=tính cách|die Eigenschaft, Eigenschaften=phẩm chất, đặc tính
+A anpassungsfähig=có khả năng thích nghi|attraktiv=hấp dẫn, cuốn hút|belastbar=chịu được áp lực|unbeliebt=không được ưa thích|distanziert=xa cách, giữ khoảng cách|egoistisch=ích kỷ|eingebildet=kiêu căng, tự phụ|geduldig=kiên nhẫn|hingegen=trái lại
+P gut gelaunt sein=đang vui vẻ|schlecht gelaunt sein=đang khó ở
+#A 17
+A aufgeregt=hồi hộp, bị kích động|brav=ngoan|feige=hèn nhát|kontaktfreudig=thích giao tiếp|progressiv=cấp tiến|rücksichtslos=không nể nang ai, vô ý tứ|rücksichtsvoll=biết nghĩ cho người khác|intolerant=không khoan dung|zurückhaltend=dè dặt, kín đáo
+P dumm wie Bohnenstroh=ngu như bò|frech wie Oskar=láo hết chỗ nói|mutig wie ein Löwe=dũng cảm như sư tử|sanft wie ein Lamm=hiền như cừu|schlau wie ein Fuchs=ranh như cáo|stur wie ein Bock=bướng như la
+#B 18
+N die Bekanntschaft, Bekanntschaften=sự quen biết, người quen|der Kamerad, Kameraden=bạn đồng đội, bạn chơi|die Nachbarschaft=khu hàng xóm, tình láng giềng|der Umzugskarton, Umzugskartons=thùng các-tông chuyển nhà
+V sich einleben=quen với chỗ ở mới
+A einigermaßen=tạm được, tương đối
+P einen netten Eindruck machen=gây ấn tượng dễ mến|Freundschaft schließen (mit jdm)=kết bạn (với ai)|seinen Einstand geben=mở tiệc ra mắt khi mới đến
+#B 19
+V anvertrauen=giao phó, tâm sự|lästern=nói xấu sau lưng|miteinander auskommen=hoà hợp với nhau|sich nahestehen=thân thiết với nhau
+P Diskretion wahren=giữ kín đáo|einen Freundschaftsdienst erweisen=giúp nhau vì tình bạn|ein vertrautes Verhältnis haben=có mối quan hệ gần gũi, tin cậy|Netzwerke knüpfen=xây dựng mạng lưới quan hệ|sich gut stellen mit jdm=giữ quan hệ tốt với ai
+#B 20
+N der Flirt, Flirts=sự tán tỉnh
+V flirten=tán tỉnh|zusammenleben=chung sống
+P befreundet sein=là bạn của nhau|jdn abblitzen lassen (ugs.)=từ chối phũ phàng ai|jdm den Kopf verdrehen=làm ai mê mẩn|jdm schöne Augen machen=liếc mắt đưa tình với ai|(nicht) mein Typ sein=(không) phải mẫu người của tôi|noch zu haben sein=vẫn còn độc thân|verknallt sein in jdn (ugs.)=phải lòng, say nắng ai|zusammen sein=đang là một đôi
+#B 21
+N der Brauch, Bräuche=phong tục|die Brauteltern PL=bố mẹ cô dâu|die Flitterwochen PL=tuần trăng mật|der Junggeselle, Junggesellen=người đàn ông độc thân|der Polterabend, Polterabende=tiệc đập bát đĩa trước ngày cưới|die Spesen PL=công tác phí, phí tổn|der Trauzeuge, Trauzeugen=người làm chứng hôn lễ|die Verlobung, Verlobungen=lễ đính hôn
+P eine Verlobung aufheben=huỷ hôn ước|ein Versprechen geben=đưa ra lời hứa|die eingetragene Partnerschaft=quan hệ sống chung có đăng ký|Kosten tragen=chịu chi phí
+#B 22
+N der Feigling, Feiglinge=kẻ hèn nhát|der Psychologe, Psychologen=nhà tâm lý học|das Selbstbewusstsein=sự tự tin
+V sich einsetzen (für + Akk.)=đấu tranh, hết lòng vì|sich trauen=dám|zögern=do dự
+A aggressiv=hung hăng|schüchtern=rụt rè|unerträglich=không thể chịu nổi|unsicher=không chắc chắn, thiếu tự tin
+P Aufgaben bewältigen=hoàn thành được nhiệm vụ|Kontakte knüpfen=tạo quan hệ, kết giao
+#B 23
+N das Ersatzteil, Ersatzteile=phụ tùng thay thế|die Wendung, Wendungen=cụm từ cố định; bước ngoặt
+A optimal=tối ưu|überflüssig=thừa thãi|unnötig=không cần thiết|vermeidbar=có thể tránh được
+P Kosten berechnen=tính chi phí|im Aktiv/Passiv stehen=ở thể chủ động / bị động|in Rechnung stellen=tính vào hoá đơn
+#B 24
+V flüstern=nói thầm|jammern=than vãn|lispeln=nói ngọng (âm s)|murmeln=lẩm bẩm|nuscheln=nói lúng búng|petzen=mách lẻo|plaudern=tán gẫu|prahlen=khoác lác|quasseln (ugs.)=nói liên mồm|seufzen=thở dài|stammeln=nói ấp úng|stottern=nói lắp|tuscheln=thì thầm to nhỏ|vorsagen=nhắc bài|vortragen=trình bày, đọc trước đám đông
+#B 25
+V befehlen=ra lệnh|brüllen=gầm, quát|grölen (ugs.)=gào hát ầm ĩ|johlen=hò hét|jubeln=reo mừng|kreischen=rít lên, la thất thanh|nörgeln=cằn nhằn|quengeln (ugs.)=mè nheo|stöhnen=rên rỉ|zetern=la lối om sòm
+#C 27
+N der Heimatort, Heimatorte=quê quán|die Mehrgenerationen-WG, Mehrgenerationen-WGs=nhà ở chung nhiều thế hệ|das Studentenwohnheim, Studentenwohnheime=ký túc xá sinh viên|die Untermiete=việc thuê lại nhà|der Untermieter, Untermieter=người thuê lại
+V pendeln=đi lại hằng ngày (nhà và nơi làm)|verfügen (über + Akk.)=có, có quyền sử dụng
+A begehrt=được săn đón|bezahlbar=giá vừa túi tiền|frühzeitig=sớm, từ sớm|komfortabel=tiện nghi
+P auf der Hand liegen=hiển nhiên, rõ như ban ngày|im Trend liegen=đang là xu hướng|Jung und Alt=già trẻ, mọi lứa tuổi
+#C 28
+N die Doppelhaushälfte, Doppelhaushälften=một nửa nhà song lập|die Eigentumswohnung, Eigentumswohnungen=căn hộ sở hữu riêng|das Einfamilienhaus, Einfamilienhäuser=nhà riêng một gia đình|das Reihenhaus, Reihenhäuser=nhà liền kề|das Seniorenheim, Seniorenheime=nhà dành cho người cao tuổi
+#C 29
+N der Bestandteil, Bestandteile=thành phần|die Hausordnung, Hausordnungen=nội quy toà nhà|die Lärmbelästigung, Lärmbelästigungen=sự quấy rầy do tiếng ồn|das Mietshaus, Mietshäuser=nhà cho thuê nhiều căn|der Mietvertrag, Mietverträge=hợp đồng thuê nhà|die Nachtruhe=giờ yên tĩnh ban đêm|die Ruhezeit, Ruhezeiten=giờ giữ yên lặng|der Verstoß, Verstöße=sự vi phạm
+V beeinträchtigen=gây ảnh hưởng xấu|einhalten=tuân thủ (quy định)|einschränken=hạn chế, bớt lại|hinnehmen=cam chịu|respektieren=tôn trọng|untersagen=cấm (chính thức)|verschweigen=giấu không nói
+A generell=nói chung|grundsätzlich=về nguyên tắc|nächtlich=về đêm|rechtmäßig=hợp pháp|wirksam=có hiệu quả|zumutbar=có thể chấp nhận được, vừa sức
+#C 31
+N die Konsumgesellschaft, Konsumgesellschaften=xã hội tiêu dùng|die Leidenschaft, Leidenschaften=niềm đam mê|das Objekt, Objekte=vật thể, đối tượng|das Phänomen, Phänomene=hiện tượng|der Sammler, Sammler=người sưu tầm|die Sammlung, Sammlungen=bộ sưu tập|die Todesanzeige, Todesanzeigen=cáo phó|der Zwang, Zwänge=sự ép buộc, sự thôi thúc
+V austauschen=trao đổi; thay thế|investieren=đầu tư|opfern=hy sinh|verbreiten=lan truyền
+A gewissenhaft=tận tâm, chu đáo|krankhaft=mang tính bệnh lý|nutzlos=vô dụng
+P im Weg stehen=cản đường|in Kontakt treten mit jdm=bắt liên lạc với ai
+#C 32
+N die Bezeichnung, Bezeichnungen=tên gọi|die Hauptsache, Hauptsachen=điều chính yếu|die Klamotten (ugs.) PL=quần áo (khẩu ngữ)|die Notwendigkeit, Notwendigkeiten=sự cần thiết|das Schnäppchen (ugs.), Schnäppchen=món hời
+V shoppen=đi mua sắm (cho vui)
+A entscheidend=mang tính quyết định
+P sich einen Überblick verschaffen über etw. (Akk.)=nắm được cái nhìn tổng quan về điều gì
+#C 33
+N der Dachboden, Dachböden=gác mái|der Kram (ugs.)=đồ lặt vặt|der Schrott=sắt vụn, đồ bỏ đi|der Sperrmüll=rác cồng kềnh|der Trödelmarkt, Trödelmärkte=chợ đồ cũ, chợ trời|der Wertstoffhof, Wertstoffhöfe=bãi thu gom rác tái chế
+V aufbewahren=cất giữ, bảo quản|ausmisten (ugs.)=dọn bỏ đồ thừa|beseitigen=loại bỏ, khắc phục|lagern=lưu kho, cất trữ
+P es nicht übers Herz bringen (etw. zu tun)=không nỡ lòng (làm gì)|Verwendung finden für etw. (Akk.)=tìm được cách dùng cho thứ gì
+#C 34
+N die Börse, Börsen=sàn chứng khoán; sàn giao dịch|der Buchhandel=ngành kinh doanh sách|die Marktlücke, Marktlücken=khoảng trống thị trường|der Umsatz, Umsätze=doanh thu|das Unternehmen, Unternehmen=doanh nghiệp
+A innovativ=đổi mới, sáng tạo|landesspezifisch=đặc thù của từng nước|weltbekannt=nổi danh thế giới|dennoch=dù vậy, vẫn|letztlich=suy cho cùng
+P die Erwartungen übertreffen=vượt quá mong đợi
+#D 36
+N die Arbeitsunfähigkeitsbescheinigung, Arbeitsunfähigkeitsbescheinigungen=giấy chứng nhận không thể làm việc|das Attest, Atteste=giấy chứng nhận của bác sĩ|die Beschwerden PL=các triệu chứng đau, khó chịu|die Genesung=sự khỏi bệnh|der grippale Infekt, grippalen Infekte=chứng cảm cúm|die Krankmeldung, Krankmeldungen=việc báo ốm|die Krankschreibung, Krankschreibungen=giấy nghỉ ốm của bác sĩ
+V ankommen auf (+ Akk.)=tuỳ thuộc vào|anstecken=lây bệnh|sich krankmelden=báo ốm|krankschreiben=(bác sĩ) cho nghỉ ốm|niesen=hắt hơi|sich überanstrengen=làm quá sức|verschlimmern=làm trầm trọng thêm|sich versorgen (mit + Dat.)=tự cung cấp, tự lo liệu
+A heilungsfördernd=giúp mau lành|verantwortungsvoll=có trách nhiệm|zulässig=được phép
+P Beschwerden lindern=làm dịu cơn đau, triệu chứng|Bettruhe verordnen=chỉ định nằm nghỉ|die Fürsorgepflicht haben=có nghĩa vụ chăm lo|einen Rückfall erleiden=bị tái phát|unter Umständen (u. U.)=tuỳ hoàn cảnh, có thể|zur Arbeit erscheinen=có mặt ở chỗ làm
+#D 37
+N der Bruch, Brüche=chỗ gãy, sự đổ vỡ|die Chirurgin, Chirurginnen=nữ bác sĩ phẫu thuật|der Facharzt, Fachärzte=bác sĩ chuyên khoa|die Frauenärztin, Frauenärztinnen=nữ bác sĩ phụ khoa|die Gynäkologin, Gynäkologinnen=nữ bác sĩ phụ khoa (thuật ngữ)|der Hautarzt, Hautärzte=bác sĩ da liễu|der Dermatologe, Dermatologen=bác sĩ da liễu (thuật ngữ)|der Herzinfarkt, Herzinfarkte=nhồi máu cơ tim|der HNO-Arzt, HNO-Ärzte=bác sĩ tai mũi họng|der Kardiologe, Kardiologen=bác sĩ tim mạch|der Kinderarzt, Kinderärzte=bác sĩ nhi khoa|der Orthopäde, Orthopäden=bác sĩ chỉnh hình|der Radiologe, Radiologen=bác sĩ X-quang
+P einen juckenden Ausschlag haben=bị nổi mẩn ngứa|es liegt (k)eine Erkrankung vor=(không) có bệnh
+#D 38
+N die Allergie, Allergien=dị ứng|das Antibiotikum, Antibiotika=thuốc kháng sinh|der Ausschlag, Ausschläge=phát ban|die Entzündung, Entzündungen=chứng viêm|der Insektenstich, Insektenstiche=vết côn trùng đốt|das Symptom, Symptome=triệu chứng|die Virusinfektion, Virusinfektionen=nhiễm vi rút
+V andauern=kéo dài liên tục|einreiben=xoa, thoa|führen zu (+ Dat.)=dẫn đến|röntgen=chụp X-quang
+A bakteriell=do vi khuẩn|entzündet=bị viêm
+P ein ziehender Schmerz=cơn đau nhức kéo dài|ein pochender Schmerz=cơn đau giật theo nhịp|ein stechender Schmerz=cơn đau nhói
+#D 39
+N die Abwehrkräfte PL=sức đề kháng|das Empfinden=cảm giác, sự cảm nhận|das Fertiggericht, Fertiggerichte=món ăn chế biến sẵn|die Herz-Kreislauf-Erkrankung, Herz-Kreislauf-Erkrankungen=bệnh tim mạch|die Hülsenfrucht, Hülsenfrüchte=cây họ đậu|die Kohlenhydrate PL=chất bột đường (carbohydrate)|die Konzentrationsfähigkeit=khả năng tập trung|die Mikrowelle, Mikrowellen=lò vi sóng
+V sich umhören=hỏi thăm khắp nơi
+A überwiegend=phần lớn, chủ yếu
+P zum Wohlbefinden beitragen=góp phần làm cơ thể dễ chịu
+#D 40
+N die Diagnose, Diagnosen=chẩn đoán|der Eingriff, Eingriffe=ca can thiệp, tiểu phẫu|die Narkose, Narkosen=gây mê|der Stich, Stiche=vết chích, mũi khâu|der Tumor, Tumoren=khối u|der Verband, Verbände=băng gạc; hiệp hội
+V stationär aufnehmen=cho nhập viện nội trú|(künstlich) beatmen=hô hấp nhân tạo
+A bleich=tái nhợt|inoperabel=không thể mổ được|nüchtern=bụng đói; tỉnh táo, không say
+P eine Infusion legen=truyền dịch|in Ohnmacht fallen=ngất xỉu|unter Schock stehen=bị sốc
+#D 41
+V unterschätzen=đánh giá thấp
+P bei einer Prüfung durchfallen=thi trượt|den Kopf hängen lassen=ủ rũ, nản lòng|jdm fällt ein Stein vom Herzen=ai đó nhẹ cả người|erleichtert sein=thấy nhẹ nhõm|etw. auf die leichte Schulter nehmen=coi nhẹ việc gì|jdn übers Ohr hauen (ugs.)=lừa gạt ai|mit dem linken Fuß aufstehen=sáng ra đã khó ở|zwei linke Hände haben=vụng về, hậu đậu
+#D 42
+N die Akupunktur, Akupunkturen=châm cứu|die Einschränkung, Einschränkungen=sự hạn chế|die Erkrankung, Erkrankungen=sự mắc bệnh, bệnh|die Heilmethode, Heilmethoden=phương pháp chữa bệnh|der Heilpraktiker, Heilpraktiker=thầy chữa bệnh theo phương pháp tự nhiên|die Homöopathie=liệu pháp vi lượng đồng căn|die Osteopathie=liệu pháp nắn xương khớp|die Verspannung, Verspannungen=sự căng cứng cơ|die Wirksamkeit=tính hiệu quả|der Wirkstoff, Wirkstoffe=hoạt chất
+V jdm etw. vorwerfen=trách ai điều gì
+#D 43
+N der Allergiker, Allergiker=người bị dị ứng|der Farbstoff, Farbstoffe=chất tạo màu|das Filet, Filets=thịt phi lê|die Forelle, Forellen=cá hồi nước ngọt|das Geflügel=gia cầm|der Gouda, Goudas=pho mát Gouda|der Hartkäse=pho mát cứng|die Kohlensäure=ga (trong nước uống)|das Kotelett, Koteletts=sườn cốt lết|der Lachs, Lachse=cá hồi|der Pfannkuchen, Pfannkuchen=bánh kếp|der Quark=pho mát tươi (quark)|die Salami, Salamis=xúc xích salami|das Sortiment, Sortimente=chủng loại hàng|der Speck=thịt mỡ xông khói|die Verpflegung=việc ăn uống, cấp dưỡng
+A glutenfrei=không chứa gluten|laktosefrei=không chứa lactose
+P etw. enthält Spuren von …=có chứa một lượng rất nhỏ …
+#D 44
+N das Gulasch=món bò hầm gulasch|der Krümel, Krümel=vụn bánh
+V auftauen=rã đông|frittieren=chiên ngập dầu|(durch-)garen=nấu chín (kỹ)|garnieren=bày biện trang trí món ăn|hineinschlingen=ăn ngấu nghiến|knabbern=nhấm nháp, gặm|kneten=nhào bột|naschen=ăn vụng, ăn vặt đồ ngọt|panieren=tẩm bột|raspeln=bào sợi|rühren=khuấy|(steif) schlagen=đánh bông|schmatzen=ăn nhóp nhép|verputzen (ugs.)=chén sạch|würzen=nêm gia vị
+#D 46
+N die Babynahrung=thức ăn cho trẻ sơ sinh|der Duft, Düfte=hương thơm|die Hefe, Hefen=men nở|der Konservierungsstoff, Konservierungsstoffe=chất bảo quản|der Organismus, Organismen=cơ thể sống, sinh vật|die Unkrautbekämpfung=việc diệt cỏ dại|die Vorgabe, Vorgaben=quy định đặt ra, chỉ tiêu|der Zusatzstoff, Zusatzstoffe=chất phụ gia
+V nachweisen=chứng minh, phát hiện thấy|zulassen=cho phép, cấp phép
+A krebserregend=gây ung thư|lagerfähig=có thể bảo quản lâu|vorgefertigt=được làm sẵn
+P als unbedenklich gelten=được coi là vô hại|eine allergische Reaktion auslösen=gây phản ứng dị ứng|im Verdacht stehen=bị nghi ngờ|die konventionelle Landwirtschaft=nông nghiệp truyền thống (không hữu cơ)|rund um die Uhr=suốt ngày đêm|Unverträglichkeiten auslösen=gây chứng không dung nạp|zum Einsatz kommen=được đem ra sử dụng
+#D 47
+N der Beweggrund, Beweggründe=động cơ, lý do thúc đẩy|die Lebensweise, Lebensweisen=lối sống|das Lebewesen, Lebewesen=sinh vật|die Massentierhaltung=chăn nuôi công nghiệp|die Meeresfrüchte PL=hải sản|der Veganer, Veganer=người ăn thuần chay|der Vegetarier, Vegetarier=người ăn chay
+V verzehren=ăn, tiêu thụ (thực phẩm)
+A kontinuierlich=liên tục, đều đều|lebend=còn sống|moralisch=về đạo đức|laut (+ Dat.)=theo (nguồn tin, thống kê)
+P nach Einschätzung (von)=theo đánh giá (của)
+#E 48
+N das Gedächtnis, Gedächtnisse=trí nhớ|die Illustration, Illustrationen=tranh minh hoạ|das Lernmittel, Lernmittel=đồ dùng học tập|der Lernstoff=nội dung bài học|der Lerntyp, Lerntypen=kiểu người học|der Meinungsaustausch=sự trao đổi ý kiến
+V berühren=chạm vào; làm xúc động|sich einprägen=ghi nhớ kỹ
+A auditiv=thuộc thính giác|hilfreich=hữu ích, có ích|kommunikativ=cởi mở, hay giao tiếp|motorisch=thuộc vận động|visuell=thuộc thị giác
+P im Gedächtnis behalten=giữ trong trí nhớ|vor Augen haben=hình dung rõ trước mắt
+#E 49
+N die Kompetenz, Kompetenzen=năng lực|das Selbstvertrauen=lòng tự tin vào bản thân|die Zusatzqualifikation, Zusatzqualifikationen=bằng cấp bổ sung
+V auswandern=di cư ra nước ngoài|ermöglichen=tạo điều kiện cho|steigern=gia tăng, nâng lên
+A gebildet=có học thức|gesellschaftlich=về mặt xã hội
+P seinen Horizont erweitern=mở rộng tầm hiểu biết
+#E 50
+N der Einzelhandel=ngành bán lẻ|der Nebenjob, Nebenjobs=việc làm thêm|die Stoßzeit, Stoßzeiten=giờ cao điểm|der Taxifahrer, Taxifahrer=tài xế taxi|der Verkauf, Verkäufe=việc bán hàng|der Zeitungsausträger, Zeitungsausträger=người giao báo
+V aushelfen=giúp đỡ tạm thời|sich auskennen=am hiểu, rành
+P gutes Geld verdienen=kiếm được khá tiền
+#E 51
+N die Abwechslung, Abwechslungen=sự thay đổi cho đỡ nhàm|der Aufbau=cấu trúc; sự gây dựng|der Ruf=danh tiếng; tiếng gọi
+P tätig sein=đang làm việc (trong ngành)|vertraut sein (mit + Dat.)=quen thuộc (với)|Erfahrungen sammeln=tích luỹ kinh nghiệm
+#E 52
+N der Auslandsaufenthalt, Auslandsaufenthalte=thời gian ở nước ngoài|der Bachelor, Bachelors=bằng cử nhân|die Betriebswirtschaftslehre (BWL)=ngành quản trị kinh doanh|das duale Studium=chương trình đại học kết hợp làm việc|das Hochschulstudium=việc học ở trường đại học
+V bereuen=hối hận|beurteilen=đánh giá, nhận xét
+A abschließend=để kết thúc|praxisfern=xa rời thực tế|vielversprechend=đầy hứa hẹn|jedenfalls=dù sao đi nữa
+P (sich) ein Netzwerk aufbauen=gây dựng mạng lưới quan hệ|in Kontakt kommen mit jdm/etw.=có dịp tiếp xúc với ai, cái gì
+#E 54
+N die Anwesenheit=sự có mặt|das Bedürfnis, Bedürfnisse=nhu cầu (bản thân)|die Orientierung, Orientierungen=sự định hướng|das Privatleben=đời tư|der Tarifvertrag, Tarifverträge=thoả ước lao động tập thể|das Umfeld, Umfelder=môi trường xung quanh (xã hội)
+V sich abwechseln=thay phiên nhau|anpassen (an + Akk.)=điều chỉnh, thích nghi (với)|entsprechen=tương ứng với|wahrnehmen=nhận biết; tận dụng (cơ hội)
+A vorteilhaft=có lợi
+P in der Regel=theo lệ thường|im Prinzip=về cơ bản|unter einen Hut bringen=dung hoà được nhiều việc
+#E 55
+N die Angelegenheit, Angelegenheiten=vụ việc, chuyện (của ai)|der Arbeitgeber, Arbeitgeber=người sử dụng lao động|der Arbeitnehmer, Arbeitnehmer=người lao động|die Einstellung, Einstellungen=thái độ, quan điểm; việc tuyển dụng|die Erwerbstätigkeit, Erwerbstätigkeiten=việc làm có thu nhập|die Geschäftsführung, Geschäftsführungen=ban giám đốc|die Vereinbarkeit=khả năng dung hoà (việc nhà và nghề)
+V kommunizieren=giao tiếp|überwachen=giám sát
+A betrieblich=thuộc doanh nghiệp
+P auf Lebenszeit=trọn đời|Einfluss haben auf jdn/etw.=có ảnh hưởng đến ai, cái gì|einen Vertrag schließen mit jdm=ký hợp đồng với ai
+#E 56
+N die Anforderung, Anforderungen=yêu cầu đặt ra|das Selbstwertgefühl=lòng tự trọng, ý thức giá trị bản thân|die Überforderung, Überforderungen=sự quá tải
+V entspannen=thư giãn, thả lỏng
+A bewusst=có ý thức, cố ý|effektiv=hiệu quả
+P in Anspruch nehmen=sử dụng (dịch vụ), chiếm (thời gian)|in Zeitnot geraten=bị thiếu thời gian|Prioritäten setzen=đặt ra thứ tự ưu tiên|Vorrang haben=được ưu tiên hơn|zum Erfolg führen=dẫn đến thành công
+#F 57
+N der Aspekt, Aspekte=khía cạnh|der Austausch=sự trao đổi, giao lưu|das Computerspiel, Computerspiele=trò chơi điện tử|der Zeitaufwand=lượng thời gian phải bỏ ra
+V sich durchsetzen=khẳng định được mình, thắng thế|vernachlässigen=bỏ bê, sao nhãng
+A gewalttätig=bạo lực, hung bạo|logisch=hợp lô-gích|real=có thật|vollständig=trọn vẹn, đầy đủ
+P es handelt sich um etw./jdn=đây là, vấn đề là về|online gehen=lên mạng|von Nutzen sein=có ích
+#F 59
+N der Blogeintrag, Blogeinträge=bài viết trên blog|die Identität, Identitäten=danh tính, bản sắc|das Internetportal, Internetportale=cổng thông tin mạng|der Meinungsbeitrag, Meinungsbeiträge=bài nêu ý kiến
+V bewirken=gây ra, đem lại (tác động)|verheimlichen=che giấu|sich wenden (an + Akk.)=tìm đến, liên hệ với
+A außergewöhnlich=phi thường|banal=tầm thường|bedeutungslos=không có ý nghĩa gì
+P aus aller Welt=từ khắp thế giới|seine Meinung äußern=bày tỏ ý kiến
+#F 61
+N der Einzelfall, Einzelfälle=trường hợp cá biệt|der Lebensgefährte, Lebensgefährten=bạn đời (không nhất thiết kết hôn)|die Kontaktbörse, Kontaktbörsen=trang tìm bạn|die Partnerbörse, Partnerbörsen=trang tìm bạn đời|die Singlebörse, Singlebörsen=trang hẹn hò cho người độc thân|der Traummann, Traummänner=người đàn ông lý tưởng
+V ausnutzen=lợi dụng|schwindeln (ugs.)=nói dối vặt|zugeben=thừa nhận
+A erfolgsversprechend=hứa hẹn thành công
+P Bedenken haben=có điều băn khoăn|sich im Klaren darüber sein, (dass)=hiểu rõ (rằng)
+#F 62
+N die Lesung, Lesungen=buổi đọc sách của tác giả|die Premiere, Premieren=buổi công diễn đầu tiên|die Vernissage, Vernissagen=lễ khai mạc triển lãm tranh|die Vortragsreihe, Vortragsreihen=chuỗi bài diễn thuyết
+P ausverkauft sein=bán hết vé, hết hàng|live übertragen=truyền hình trực tiếp
+#F 63
+N der Abstand, Abstände=khoảng cách (giữa hai vật)|die Institution, Institutionen=cơ quan, thiết chế|die Nazizeit (NS-Zeit)=thời Đức Quốc xã
+V anlocken=thu hút, dụ đến|bezeichnen=gọi là, mệnh danh|einstufen=xếp loại|prägen=định hình, để lại dấu ấn
+A gewaltig=to lớn, dữ dội|künstlerisch=mang tính nghệ thuật|zeitgenössisch=đương đại
+P alle Erwartungen übertreffen=vượt mọi mong đợi|in dieser Hinsicht=về phương diện này|mein Anliegen ist es, (zu + Inf.)=mong muốn của tôi là
+#F 64
+N die Anerkennung, Anerkennungen=sự công nhận|die Entspannung=sự thư giãn|die Geselligkeit, Geselligkeiten=sự quây quần giao lưu|die Leistungsgrenze, Leistungsgrenzen=giới hạn sức lực|der Wettkampf, Wettkämpfe=cuộc thi đấu
+A unabhängig=độc lập
+P als gefährlich gelten=bị coi là nguy hiểm|Wettkämpfe bestreiten=tham gia thi đấu
+#F 65
+N der Daumen, Daumen=ngón tay cái|die Kugel, Kugeln=quả cầu, viên bi; viên đạn|die Spielregel, Spielregeln=luật chơi|der Treffer, Treffer=cú trúng đích, bàn thắng|die Variante, Varianten=biến thể|der Wurf, Würfe=cú ném|der Zeigefinger, Zeigefinger=ngón tay trỏ
+A abwechselnd=lần lượt, luân phiên
+P es geht darum, (zu + Inf.)=mục đích là, vấn đề là (làm gì)|unter Beweis stellen=chứng tỏ
+#G 66
+N die Abrechnung, Abrechnungen=bản quyết toán|die App, Apps=ứng dụng|die Benutzung=việc sử dụng|die Pauschale, Pauschalen=khoản phí trọn gói
+V registrieren=đăng ký; ghi nhận
+A betreffend=có liên quan|kommerziell=mang tính thương mại
+P verbreitet sein=phổ biến rộng rãi|der Unterschied besteht in etw. (Dat.)=sự khác biệt nằm ở|es liegt nahe, (dass)=dễ hiểu là, có thể suy ra (rằng)|in Betracht ziehen=xem xét, cân nhắc đến
+#G 67
+N die Ablenkung, Ablenkungen=sự sao nhãng, trò tiêu khiển|die Freisprechanlage, Freisprechanlagen=thiết bị đàm thoại rảnh tay|das Halstuch, Halstücher=khăn quàng cổ mỏng|der Kopfhörer, Kopfhörer=tai nghe|der Nahverkehr=giao thông nội vùng|der Schal, Schals=khăn choàng len|die Zugluft=gió lùa
+V erscheinen=xuất hiện; được xuất bản|(sich) etw. gönnen=tự thưởng cho mình cái gì|vorbeugen=phòng ngừa
+A bewährt=đã được kiểm chứng|munter=tỉnh táo, lanh lợi
+P sich bewusst sein=ý thức được|am falschen Platz sparen=tiết kiệm không đúng chỗ|Gold wert sein=quý như vàng|jdm einen Dienst erweisen=giúp ai một việc
+#G 68
+N der Auslandseinsatz, Auslandseinsätze=đợt công tác ở nước ngoài|die Dienstreise, Dienstreisen=chuyến công tác|die Fahrzeit, Fahrzeiten=thời gian đi đường|die Veränderung, Veränderungen=sự biến đổi
+V sich einstellen (auf + Akk.)=chuẩn bị tinh thần, thích ứng (với)|meiden=tránh xa
+A beweglich=linh hoạt, di chuyển được|eingeschränkt=bị hạn chế|rege=sôi nổi, nhộn nhịp
+P angewiesen sein (auf + Akk.)=phải phụ thuộc vào|auf sich nehmen=tự gánh lấy|eine Fernbeziehung führen=yêu xa
+#G 69
+N das Auslandssemester, Auslandssemester=học kỳ ở nước ngoài|die Formalität, Formalitäten=thủ tục|der Sprachnachweis, Sprachnachweise=chứng minh trình độ ngôn ngữ
+V absolvieren=hoàn thành (khoá học)|empfinden=cảm thấy, cảm nhận là
+A anspruchsvoll=đòi hỏi cao, khó tính|informativ=nhiều thông tin|passend=thích hợp, vừa khớp|problemlos=không gặp trở ngại
+P Anschluss finden=hoà nhập, tìm được bạn bè|vor Ort=tại chỗ|zu kurz kommen=bị thiệt thòi, không được chú ý đủ
+#G 70
+N die Auszeit, Auszeiten=quãng nghỉ tạm dừng|das Fitnessgerät, Fitnessgeräte=máy tập thể hình|die Sichtweise, Sichtweisen=cách nhìn nhận|die Vielfalt=sự đa dạng
+V abschalten=tắt máy; thư giãn đầu óc|locken=quyến rũ, lôi cuốn|vermitteln=truyền đạt; môi giới|verwöhnen=nuông chiều|werben (für + Akk.)=quảng cáo (cho)
+A atemberaubend=đẹp đến nghẹt thở|authentisch=chân thực, đúng gốc|erlebnisreich=nhiều trải nghiệm|unvergesslich=không thể quên
+P einen Zugang vermitteln zu jdm/etw.=giúp tiếp cận với ai, cái gì|Kraft schöpfen=lấy lại sức|richtig sein bei jdm=tìm đúng chỗ, đúng người
+#G 71
+N die Abkürzung, Abkürzungen=chữ viết tắt; đường tắt|die Ferienwohnung, Ferienwohnungen=căn hộ nghỉ dưỡng|das Gästehaus, Gästehäuser=nhà khách|das Motel, Motels=nhà nghỉ ven đường|das Preis-Leistungs-Verhältnis=tương quan giá cả và chất lượng|das Vier-Sterne-Hotel, Vier-Sterne-Hotels=khách sạn bốn sao|der Wohnwagen, Wohnwagen=xe nhà lưu động
+A familiär=thuộc gia đình, thân mật|jugendlich=trẻ trung|preisgünstig=giá phải chăng, có lợi
+P vorhanden sein=có sẵn|aufs Geld schauen=tính toán tiền nong kỹ
+#G 72
+N das Empfangspersonal=nhân viên lễ tân|der Frühstücksraum, Frühstücksräume=phòng ăn sáng|der Internetzugang, Internetzugänge=kết nối internet|die Minibar, Minibars=tủ lạnh nhỏ trong phòng|das Parkhaus, Parkhäuser=nhà đỗ xe nhiều tầng|der Speisesaal, Speisesäle=phòng ăn lớn|der Zimmerservice=dịch vụ phòng
+V auschecken=trả phòng|einchecken=nhận phòng, làm thủ tục
+A durchgehend=liên tục không nghỉ|hoteleigen=của riêng khách sạn
+P ausgestattet sein (mit + Dat.)=được trang bị|in einem Hotel absteigen=nghỉ lại ở một khách sạn
+#G 73
+N der Pluspunkt, Pluspunkte=điểm cộng|der Schuppen, Schuppen=nhà kho, lán|die Sechziger PL=những năm sáu mươi
+V anmerken=ghi chú, nhận xét thêm|beanstanden=phàn nàn, chê (hàng lỗi)
+A einwandfrei=không chê vào đâu được|hilfsbereit=sẵn lòng giúp đỡ|kinderfreundlich=thân thiện với trẻ em|umfangreich=đồ sộ, phong phú
+P in die Jahre kommen=trở nên cũ kỹ, có tuổi|Platz bieten=có đủ chỗ cho
+#G 74
+N die Alpen PL=dãy núi Alps|die Bahnlinie, Bahnlinien=tuyến đường sắt|der Fahrgast, Fahrgäste=hành khách (xe, tàu)|die Palme, Palmen=cây cọ|die Touristenattraktion, Touristenattraktionen=điểm thu hút khách du lịch|das UNESCO-Welterbe=di sản thế giới UNESCO|der Waggon, Waggons=toa tàu
+V ausstatten (mit + Dat.)=trang bị|begeistern=làm say mê|betragen=lên tới (số tiền, số lượng)|bewältigen=vượt qua, giải quyết được
+A einzigartig=độc nhất vô nhị|phänomenal=phi thường, kỳ diệu|ungehindert=không bị cản trở|weltberühmt=nổi tiếng thế giới
+#H 75
+N die Auswirkung, Auswirkungen=tác động, hệ quả|die Hektik=sự hối hả|die Idylle, Idyllen=cảnh thanh bình thơ mộng|die Lebenskosten PL=chi phí sinh hoạt|der Lebensunterhalt=kế sinh nhai
+V abwarten=chờ xem|abwägen=cân nhắc lợi hại|verpesten=làm ô uế (không khí)
+A erkennbar=có thể nhận ra|erreichbar=có thể liên lạc, đến được|langfristig=dài hạn
+P den Vorzug geben=ưu ái, ưu tiên chọn|in Kauf nehmen=chấp nhận (điều bất lợi)|unter anderem (u. a.)=trong đó có, chẳng hạn
+#H 76
+N der Freizeitwert=giá trị giải trí|das Kulturgut, Kulturgüter=tài sản văn hoá|die Malerei, Malereien=hội hoạ|der Mythos, Mythen=huyền thoại|die Sehnsucht, Sehnsüchte=nỗi khát khao, nhớ mong
+A geheimnisvoll=bí ẩn|ökologisch=thuộc sinh thái
+P besorgt sein (über + Akk.)=lo lắng (về)|geschockt sein (über + Akk.)=bị sốc (vì)|die heile Welt=thế giới yên lành lý tưởng|Maßnahmen ergreifen=thực hiện các biện pháp|sich gezwungen sehen, (etw. zu tun)=thấy buộc phải (làm gì)
+#H 77
+N die Buche, Buchen=cây dẻ gai (cây cử)|die Fichte, Fichten=cây vân sam|der Laubbaum, Laubbäume=cây lá rộng|der Nadelbaum, Nadelbäume=cây lá kim
+V fällen=đốn (cây)|jagen=săn bắn
+A tropisch=nhiệt đới|unberührt=hoang sơ
+#H 78
+N die Existenz, Existenzen=sự tồn tại|das Gleichgewicht, Gleichgewichte=sự cân bằng|der Klimawandel=biến đổi khí hậu|der Lebensraum, Lebensräume=môi trường sống (của loài)|das Naturschutzgebiet, Naturschutzgebiete=khu bảo tồn thiên nhiên|die Ressourcen PL=các nguồn tài nguyên|der Schadstoff, Schadstoffe=chất độc hại|das Überleben=sự sống sót
+V bedrohen=đe doạ|beitragen (zu + Dat.)=góp phần (vào)|verringern=giảm bớt đi
+A gesetzlich=theo luật định|mäßig=vừa phải, điều độ
+P betroffen sein=bị ảnh hưởng|gefährdet sein=đang gặp nguy hiểm
+#H 79
+N der Naturpark, Naturparks=công viên thiên nhiên|der Nationalpark, Nationalparks=vườn quốc gia|die Pflanzenart, Pflanzenarten=loài thực vật|die Wandertour, Wandertouren=chuyến đi bộ khám phá|das Wildtier, Wildtiere=động vật hoang dã
+V umfassen=bao gồm, gồm có
+A ländlich=thuộc nông thôn|naturwissenschaftlich=thuộc khoa học tự nhiên|reizvoll=quyến rũ, hấp dẫn
+P geprägt sein (von + Dat.)=mang dấu ấn (của)
+#H 80
+N der Energieträger, Energieträger=nguồn năng lượng|die Erdwärme=địa nhiệt|das Getreide=ngũ cốc|der Mais=ngô|die Solarenergie=năng lượng mặt trời|die Stromgewinnung=việc sản xuất điện|die Strömung, Strömungen=dòng chảy|der Treibstoff, Treibstoffe=nhiên liệu|das Windrad, Windräder=tua-bin gió
+V aufstellen=dựng lên, thiết lập|erzeugen=tạo ra, sản sinh|mahlen=xay, nghiền
+A äußer-=bên ngoài (đứng trước danh từ)|erneuerbar=có thể tái tạo|flüssig=lỏng; lưu loát|gasförmig=ở thể khí|unerschöpflich=vô tận|verfügbar=có sẵn để dùng
+P eine Rolle spielen=đóng một vai trò
+#H 81
+N das Erdbeben, Erdbeben=động đất|das Hochwasser, Hochwasser=lũ, nước dâng cao|die Klimaerwärmung=sự nóng lên của khí hậu|die Lawine, Lawinen=tuyết lở|die Naturkatastrophe, Naturkatastrophen=thảm hoạ thiên nhiên|der Niederschlag, Niederschläge=lượng mưa, giáng thuỷ|die Überschwemmung, Überschwemmungen=ngập lụt
+V schmelzen=tan chảy|spucken=nhổ, phun ra|töten=giết
+A lebensbedrohlich=nguy hiểm đến tính mạng
+P vergleichbar sein (mit + Dat.)=có thể so sánh (với)|Schaden anrichten=gây thiệt hại
+#H 82
+N die Eiszeit, Eiszeiten=kỷ băng hà|der Gletscher, Gletscher=sông băng|das Hauptproblem, Hauptprobleme=vấn đề chính|der Klimaschutz=bảo vệ khí hậu|der Meeresspiegel=mực nước biển|der Treibhauseffekt, Treibhauseffekte=hiệu ứng nhà kính
+V sich engagieren (für + Akk.)=dấn thân, tích cực hoạt động (vì)
+A problematisch=có vấn đề, nan giải|unzureichend=không đủ
+P etw. lässt zu wünschen übrig=còn nhiều điều chưa đạt|jdn/etw. betrachten als=coi ai, cái gì là|zu Recht=một cách chính đáng, có lý
+#H 83
+N der Begriff, Begriffe=khái niệm|der Lebensstandard, Lebensstandards=mức sống|die Nachhaltigkeit=tính bền vững|der Umgang (mit + Dat.)=cách đối xử, việc sử dụng|die Umweltzerstörung=sự huỷ hoại môi trường
+A nachhaltig=bền vững|respektvoll=tôn trọng, lễ độ
+P sich einig sein=nhất trí với nhau|gefragt sein=được ưa chuộng, có nhu cầu cao|meiner Ansicht nach=theo quan điểm của tôi|seinen Beitrag leisten=góp phần mình|Verantwortung übernehmen=nhận trách nhiệm
+#I 85
+N die Akzeptanz=sự chấp nhận|der Anreiz, Anreize=sự khuyến khích, động lực|der Anteil, Anteile=phần, tỉ lệ|die Bereitschaft=sự sẵn lòng|die Einkommensteuer, Einkommensteuern=thuế thu nhập|der Kassenzettel, Kassenzettel=hoá đơn tính tiền|die Moral=đạo đức; tinh thần|der Ruhestand=thời gian nghỉ hưu|der Steuerbescheid, Steuerbescheide=thông báo thuế|die Steuerhinterziehung, Steuerhinterziehungen=sự trốn thuế
+V beharren auf (+ Dat.)=khăng khăng giữ|vorlegen=xuất trình, đệ trình|zugutekommen=đem lại lợi ích cho
+A enorm=to lớn, khổng lồ|herkömmlich=thông thường, kiểu cũ|zügig=nhanh gọn, liền mạch
+P eine Schuld begleichen=thanh toán món nợ|für einen wohltätigen Zweck spenden=quyên góp từ thiện|Mehreinnahmen verzeichnen=ghi nhận khoản tăng thu
+#I 86
+V beglaubigen=công chứng, chứng thực|vorzeigen=đưa ra cho xem, xuất trình
+P einen Antrag bewilligen=chấp thuận đơn|einen Antrag einreichen=nộp đơn|einen Antrag stellen=làm đơn xin|eine Bestätigung vorlegen=xuất trình giấy xác nhận|eine Frist einhalten=đúng thời hạn|eine Frist verlängern=gia hạn|einen Nachweis erbringen=đưa ra bằng chứng|einen Nachweis vorlegen=xuất trình giấy chứng minh|eine Vorschrift einhalten=tuân thủ quy định|eine Vorschrift ignorieren=phớt lờ quy định
+#I 87
+N der Dauerauftrag, Daueraufträge=lệnh chuyển tiền định kỳ|die Einlage, Einlagen=tiền gửi|die IBAN-Nummer, IBAN-Nummern=số IBAN|das Guthaben, Guthaben=số dư có|der Kontoauszug, Kontoauszüge=sao kê tài khoản|die Kontoführungsgebühr, Kontoführungsgebühren=phí duy trì tài khoản|die Nachzahlung, Nachzahlungen=khoản trả thêm|die Rate, Raten=tiền trả góp từng kỳ|der Tresor, Tresore=két sắt
+V abbuchen=trừ tiền từ tài khoản|eingehen=(tiền, thư) đến nơi; dấn vào
+P das Konto überziehen=rút quá số dư tài khoản|einen Kredit aufnehmen=vay tín dụng|einen Kredit abbezahlen=trả dần khoản vay|eine Rechnung anweisen=ra lệnh thanh toán hoá đơn|im Minus/Soll sein=tài khoản bị âm
+#I 88
+N der Aktienkurs, Aktienkurse=giá cổ phiếu|die Bilanz, Bilanzen=bảng cân đối, tổng kết|die Finanzen PL=tình hình tài chính|der Immobilienfonds, Immobilienfonds=quỹ bất động sản
+A finanzkräftig=có tiềm lực tài chính|finanzschwach=yếu về tài chính
+P die Aktienkurse steigen=giá cổ phiếu tăng|die Aktienkurse fallen=giá cổ phiếu giảm|einen Kredit gewähren=cấp khoản vay|einen Kredit ablehnen=từ chối cho vay|Geld anlegen=đầu tư tiền|in Konkurs gehen=phá sản|Insolvenz anmelden=nộp đơn xin phá sản|mit Aktien spekulieren=đầu cơ cổ phiếu
+#I 89
+N der Banker, Banker=nhân viên cấp cao ngân hàng|das Erbstück, Erbstücke=vật gia truyền|der Full-Time-Job, Full-Time-Jobs=công việc toàn thời gian|die Maklerin, Maklerinnen=nữ môi giới|das No-Name-Produkt, No-Name-Produkte=hàng không thương hiệu|der Sneaker, Sneaker=giày thể thao
+V erneuern=đổi mới, thay mới|erwerben=mua được, tiếp thu được|hängen an etw. (Dat.)=gắn bó, lưu luyến với
+A andauernd=liên miên, không dứt|überteuert=bị đội giá|wesentlich=cốt yếu; đáng kể
+P das Geld liegt auf der Straße=tiền ở ngay trước mắt, dễ kiếm|den Lebensunterhalt verdienen=kiếm sống|etw. zu Geld machen=bán thứ gì lấy tiền|Geld wie Heu haben=giàu nứt đố đổ vách|Geld zum Fenster hinauswerfen (ugs.)=ném tiền qua cửa sổ|ins Geld gehen (ugs.)=tốn kém|nicht für Geld und gute Worte=dù thế nào cũng không
+#I 90
+N das Ableben=sự qua đời|der Copyshop, Copyshops=tiệm photocopy|die Geschäftsidee, Geschäftsideen=ý tưởng kinh doanh|die Ladenkette, Ladenketten=chuỗi cửa hàng|das Meerschweinchen, Meerschweinchen=chuột lang
+A originell=độc đáo|endlos=vô tận, không dứt|umgerechnet=quy đổi ra|zwangsläufig=tất yếu
+P ein Tier halten=nuôi một con vật|ein Gesetz verabschieden=thông qua một đạo luật
+#J 93
+N der Föderalismus=chế độ liên bang|die Gesetzgebung, Gesetzgebungen=việc lập pháp|die Instandhaltung, Instandhaltungen=sự bảo trì|der Landkreis, Landkreise=huyện|die Macht, Mächte=quyền lực, thế lực|die Währungspolitik=chính sách tiền tệ|die Sozialleistung, Sozialleistungen=trợ cấp xã hội
+V bestimmen=quyết định, xác định|gefährden=gây nguy hiểm cho|lenken=lái, điều khiển
+A menschenwürdig=xứng với phẩm giá con người|spezifisch=đặc thù|willkürlich=tuỳ tiện
+P im Wesentlichen=về cơ bản, chủ yếu|in den Mittelpunkt stellen=đặt vào trọng tâm
+#J 94
+N der Proband, Probanden=người tham gia thử nghiệm|der Sozialleistungsempfänger, Sozialleistungsempfänger=người nhận trợ cấp xã hội|der Zeitraum, Zeiträume=khoảng thời gian, giai đoạn
+V dazuverdienen=kiếm thêm|motivieren=tạo động lực|versteuern=đóng thuế cho (khoản gì)
+P Bedingungen knüpfen (an etw.)=đặt kèm điều kiện (cho việc gì)|den Anreiz schaffen=tạo động lực khuyến khích|die Hoffnung hegen=ấp ủ hy vọng|steuerliche Abzüge=các khoản khấu trừ thuế
+#J 96
+N der Angeklagte, Angeklagten=bị cáo|der Freispruch, Freisprüche=phán quyết trắng án|das Indiz, Indizien=tang chứng, dấu hiệu|die Justiz=ngành tư pháp|die Ordnungswidrigkeit, Ordnungswidrigkeiten=vi phạm hành chính|der Paragraph, Paragraphen=điều khoản (luật)|der Rechtsanwalt, Rechtsanwälte=luật sư (chức danh)|die Staatsanwältin, Staatsanwältinnen=nữ công tố viên|das Strafverfahren, Strafverfahren=thủ tục tố tụng hình sự|die Verteidigung, Verteidigungen=sự bào chữa, phòng thủ
+V graben=đào bới|(zu-)schütten=đổ, lấp đi|verhandeln=đàm phán; xét xử|verhören=thẩm vấn
+A skurril=kỳ quặc, lố bịch
+P Ausnahmen gelten=có áp dụng ngoại lệ|die Prozesskosten tragen=chịu án phí|ein Auge zudrücken=nhắm mắt làm ngơ|ein Bußgeld verhängen=ra quyết định phạt tiền|einen Verstoß ahnden=xử phạt vi phạm|ein Urteil anfechten=kháng án|jdm den Prozess machen=đưa ai ra toà|unter Ausschluss der Öffentlichkeit=xử kín, không công khai|zu Haft verurteilen=kết án tù giam

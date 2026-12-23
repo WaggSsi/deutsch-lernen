@@ -29,6 +29,7 @@ const F = {
   ko: { de: 'Komparativ', vi: 'So sánh hơn', err: 'form' },
   su: { de: 'Superlativ', vi: 'So sánh nhất', err: 'form' },
   wc: { de: 'Wortart', vi: 'Từ loại', err: 'mean' },
+  pf: { de: 'Perfekt', vi: 'Dạng Perfekt', err: 'form' },
   fx: { de: 'Fehler finden', vi: 'Tìm và sửa lỗi', err: 'ending' },
 };
 const ERR = { prep: 'Sai giới từ', kasus: 'Sai Akkusativ/Dativ', refl: 'Sai đại từ phản thân', genus: 'Sai giống danh từ', plural: 'Sai số nhiều', ending: 'Sai đuôi tính từ', spell: 'Sai chính tả', mean: 'Chưa nhớ nghĩa hoặc cấu trúc', form: 'Sai dạng từ, vị trí tiền tố' };
@@ -69,6 +70,16 @@ function speakText(s) {
     .replace(/jmdn\.\s*\/\s*etw\./g, 'jemanden oder etwas').replace(/jmdn\./g, 'jemanden').replace(/jmdm\./g, 'jemandem').replace(/etw\./g, 'etwas').replace(/[_/]+/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
+/* word lists (wortschatz.json): turns the short records into units; words that units.json already has get a level instead of a second card */
+const WL = { A1: ['09', 'Goethe A1'], A2: ['10', 'Goethe A2'], B1: ['11', 'Goethe B1'], B2: ['12', 'deutsch üben B2'] };
+const THEMES = { A: ['Soziale Kontakte', 'giao tiếp, thông tin cá nhân'], B: ['Persönliche Beziehungen', 'quan hệ cá nhân, trò chuyện'], C: ['Wohnen und Alltag', 'nhà ở, đời sống'], D: ['Gesundheit und Ernährung', 'sức khoẻ, ăn uống'], E: ['Lernen und Arbeiten', 'học tập, công việc'], F: ['Medien und Freizeit', 'truyền thông, giải trí'], G: ['Mobilität und Reisen', 'đi lại, du lịch'], H: ['Natur und Umwelt', 'thiên nhiên, môi trường'], I: ['Behörden und Bank', 'cơ quan, ngân hàng, dịch vụ'], J: ['Politik und Gesellschaft', 'chính trị, xã hội'] };
+function withWords(units, w) {
+  const old = units.map(u => { const k = w.known[u.id]; return k ? { ...u, wl: k[0], th: k[1], lvl: u.lvl || k[0] } : u; });
+  return [...old, ...w.units.map(u => ({ ...u, nw: 1, deck: WL[u.wl][0], lvl: u.wl, src: WL[u.wl][1] }))];
+}
+/* a word without the parts that are optional when typing */
+const bareWord = s => s.replace(/\([^)]*\)/g, ' ').replace(/[-…]+(?=\s|$)/g, ' ').replace(/\s+/g, ' ').trim();
+
 function Engine(units) {
   const by = {}; units.forEach(u => { by[u.id] = u; });
   const V = units.filter(u => u.kind === 'verb'), R = units.filter(u => u.kind === 'refl');
@@ -82,11 +93,19 @@ function Engine(units) {
   const gl = {}; units.forEach(u => { if (u.vi) gl[u.id] = gloss(u.vi); });
   const share = (a, b) => a.id !== b.id && gl[a.id] && gl[b.id] && (gl[a.id].some(x => gl[b.id].some(y => x === y || (x.length > 6 && y.includes(x)) || (y.length > 6 && x.includes(y)))));
   const same = {}; const mean = units.filter(u => u.vi && u.kind !== 'wclass');
-  mean.forEach(a => { same[a.id] = mean.filter(b => share(a, b) && (a.kind === b.kind || (verbs.includes(a) && verbs.includes(b)))); });
+  const vset = new Set(verbs), long = mean.filter(u => !u.nw);
+  long.forEach(a => { same[a.id] = long.filter(b => share(a, b) && (a.kind === b.kind || (vset.has(a) && vset.has(b)))); });
+  /* the word lists are too long to compare every pair: look the glosses up instead (equal, or one contained in the other as whole words) */
+  const gi = {}, put = (k, u) => { (gi[k] = gi[k] || new Set()).add(u); }, parts = g => { const t = g.split(' '), L = []; for (let i = 0; i < t.length; i++) for (let j = i + 1; j <= t.length; j++) { const x = t.slice(i, j).join(' '); if (x.length > 6 && x !== g) L.push(x); } return L; };
+  mean.forEach(u => gl[u.id].forEach(g => put(g, u)));
+  const link = (a, b) => { if (a !== b && (a.nw || b.nw) && a.kind === b.kind) { const x = same[a.id] = same[a.id] || [], y = same[b.id] = same[b.id] || []; if (!x.includes(b)) x.push(b); if (!y.includes(a)) y.push(a); } };
+  mean.forEach(a => { same[a.id] = same[a.id] || []; gl[a.id].forEach(g => { gi[g].forEach(b => link(a, b)); parts(g).forEach(x => gi[x] && gi[x].forEach(b => link(a, b))); }); });
+  /* other words with exactly the same meaning also count as right when typing */
+  const twins = u => u.nw ? same[u.id].filter(b => gl[u.id].some(g => gl[b.id].includes(g))) : [];
   const PAIRS = [['V211', 'V213'], ['V151', 'V153'], ['V179', 'V181'], ['V168', 'V172'], ['V252', 'V253'], ['V49', 'V56'], ['V161', 'V167'], ['V78', 'V105'], ['V124', 'V135'], ['V61', 'V244'], ['V292', 'V293'], ['R18', 'R19']];
   const equal = {}; units.forEach(u => { equal[u.id] = []; }); PAIRS.forEach(([a, b]) => { equal[a].push(by[b]); equal[b].push(by[a]); if (same[a] && !same[a].includes(by[b])) { same[a].push(by[b]); same[b].push(by[a]); } });
   const viFront = s => s.replace(/ \((thường dùng|ít dùng)[^)]*\)/, '');
-  const head = u => u.kind === 'noun' || u.kind === 'adj' ? u.de : u.inf.replace('|', '');
+  const head = u => u.kind === 'word' ? bareWord(u.de).replace(/^sich /, '') || u.de : u.kind === 'noun' || u.kind === 'adj' ? u.de : u.inf.replace('|', '');
   const hintOf = u => { const h = head(u), o = same[u.id].map(head).filter(x => x !== h); let n = 1; while (n < h.length && o.some(x => x.slice(0, n) === h.slice(0, n))) n++; return h.slice(0, Math.min(n, 4)) + '…'; };
 
   /* ---- mỗi đơn vị có những dạng thẻ nào ---- */
@@ -102,6 +121,7 @@ function Engine(units) {
       case 'adj': return ['m', 'r', ...(u.comp ? ['ko'] : []), ...(u.sup ? ['su'] : [])];
       case 'wclass': return ['wc'];
       case 'noun': return ['m', 'r', 'a', ...(u.plural && u.plural[0] !== '(' && !u.plonly ? ['pl'] : [])];
+      case 'word': return ['m', 'r', ...(u.pf ? ['pf'] : [])];
       case 'decl': return phr[u.ex].size === 1 ? ['e', 'kd'] : ['e'];
       case 'time': case 'sent': return ['e'];
       case 'fix': return ['fx'];
@@ -133,6 +153,10 @@ function Engine(units) {
     { id: '07', de: 'Nomen', vi: 'Danh từ', src: 'Phần 6, trang 50–52', t: u => u.deck === '07', subs: [['Maskulin – der', '', u => u.kind === 'noun' && u.art === 'der'], ['Feminin – die', '', u => u.kind === 'noun' && u.art === 'die' && !u.plonly], ['Neutrum – das', '', u => u.kind === 'noun' && u.art === 'das'], ['Nur Plural', 'chỉ dùng số nhiều', u => u.kind === 'noun' && !!u.plonly]] },
     { id: '08', de: 'Adjektivdeklination', vi: 'Chia đuôi tính từ', src: 'Phần 7, trang 53–55', t: u => u.deck === '08', subs: [['Schwache Deklination', 'sau der, die, das', u => u.dt === 'schwach'], ['Gemischte Deklination', 'sau ein-, kein-, mein-', u => u.dt === 'gemischt'], ['Starke Deklination', 'không có mạo từ', u => u.dt === 'stark'],
       ...['N', 'A', 'D', 'G'].map(k => [KN[k], '', u => u.deck === '08' && u.ck === k]), ['Zeitangaben', 'letzt-, nächst-, dies-, jed-, ganz-', u => u.kind === 'time'], ['Typische Fehler', 'lỗi hay gặp', u => u.kind === 'fix']] },
+    ...['A1', 'A2', 'B1'].map(l => ({ id: WL[l][0], de: 'Wortschatz ' + l, vi: 'Từ vựng ' + l, src: 'Goethe-Zertifikat ' + l + ', Wortliste', t: u => u.wl === l, subs: [
+      ['Nomen – der', 'danh từ giống đực', u => u.kind === 'noun' && u.art === 'der'], ['Nomen – die', 'danh từ giống cái', u => u.kind === 'noun' && u.art === 'die' && !u.plonly], ['Nomen – das', 'danh từ giống trung', u => u.kind === 'noun' && u.art === 'das'], ['Nomen – nur Plural', 'chỉ dùng số nhiều', u => u.kind === 'noun' && !!u.plonly],
+      ['Verben', 'động từ', u => u.c === 'V'], ['Adjektive, Adverbien und andere Wörter', 'tính từ, trạng từ và từ khác', u => u.c === 'A' || u.kind === 'adj']] })),
+    { id: '12', de: 'Wortschatz B2', vi: 'Từ vựng B2', src: 'deutsch üben: Wortschatz & Grammatik B2', t: u => u.wl === 'B2', subs: Object.keys(THEMES).map(k => [...THEMES[k], u => u.th === k]) },
   ];
   DECKS.forEach(d => { d.subs = d.subs.map(([de, vi, t], i) => ({ id: d.id + '.' + (i + 1), de, vi, t })); d.units = units.filter(d.t); d.subs.forEach(s => { s.units = d.units.filter(s.t); }); d.ids = new Set(d.units.map(u => u.id)); });
 
@@ -146,7 +170,8 @@ function Engine(units) {
         if (u.kind === 'noun') return { main: u.de, ask: ['Artikel?', 'Plural?', 'Bedeutung?'] };
         if (u.kind === 'adj') return { main: u.de, ask: ['Bedeutung?', ...(u.comp ? ['Komparativ?', 'Superlativ?'] : [])] };
         return { main: full(u), ask: ['Bedeutung?'] };
-      case 'r': return { main: viFront(u.vi), lang: 'vi', ask: [u.kind === 'noun' ? 'Nomen mit Artikel?' : u.kind === 'adj' ? 'Adjektiv?' : u.kind === 'verb' ? 'Verb + Präposition + Kasus?' : 'Verb?'], hint: 'Bắt đầu bằng „' + hintOf(u) + '“' };
+      case 'pf': return { main: u.de, sub: viFront(u.vi), ask: ['Perfekt (er, sie, es)?'] };
+      case 'r': return { main: viFront(u.vi), lang: 'vi', ask: [u.kind === 'noun' ? 'Nomen mit Artikel?' : u.kind === 'adj' ? 'Adjektiv?' : u.kind === 'verb' ? 'Verb + Präposition + Kasus?' : u.kind === 'word' ? { V: 'Verb?', P: 'Wendung?', A: 'Wort?' }[u.c] : 'Verb?'], hint: 'Bắt đầu bằng „' + hintOf(u) + '“' };
       case 'd': return u.kind === 'multi' ? { main: u.de, ask: [`Đi với những giới từ nào, nghĩa khác nhau ra sao? (${u.refs.length} cấu trúc)`] } : { main: u.de, ask: ['Khác nhau như thế nào?'] };
       case 'p': return { main: u.de + ' ___', sub: viFront(u.vi), ctx: multiPrep(u) ? gapFirst(u.ex, u.hl) : null, ask: [u.prep === 'als' ? 'Từ nối nào?' : 'Welche Präposition?'] };
       case 'c2': { let s = u.ex; tokens2(u).forEach(t => { s = gapFirst(s, t); }); return { main: s, sub: u.exvi, ask: [u.de + ': hai giới từ nào?'] }; }
@@ -192,6 +217,7 @@ function Engine(units) {
       case 'pl': return u.plural;
       case 'ko': return u.comp;
       case 'su': return u.sup;
+      case 'pf': return u.pf[2];
       case 'wc': return u.vi;
       case 'c2': return tokens2(u).join(' … ');
       case 'fx': return u.right;
@@ -208,7 +234,7 @@ function Engine(units) {
     let pool = [];
     const take = (list, n) => { for (const x of list) { if (pool.length >= n) break; if (x && x !== A && !pool.includes(x)) pool.push(x); } };
     const near = list => { const s = shuffle(list, rnd); return s.sort((a, b) => score(b) - score(a)); };
-    const score = x => (x.sub === u.sub ? 1 : 0) + (x.lvl && x.lvl === u.lvl ? 1 : 0) + (x.sep === u.sep ? 0.5 : 0);
+    const score = x => (x.sub === u.sub ? 1 : 0) + (u.nw && x.c === u.c && x.nw ? 2 : 0) + (u.th && x.th === u.th ? 1 : 0) + (x.lvl && x.lvl === u.lvl ? 1 : 0) + (x.sep === u.sep ? 0.5 : 0);
     const other = list => list.filter(x => x.id !== u.id && !same[u.id].includes(x));
     if (f === 'm' || f === 'r') {
       const val = x => f === 'm' ? x.vi : full(x);
@@ -244,15 +270,28 @@ function Engine(units) {
     } else if (f === 'e') take(shuffle(['e', 'en', 'er', 'es', 'em'], rnd), 3);
     else if (f === 'a') return ['der', 'die', 'das', 'die (nur Plural)'];
     else if (f === 'pl') {
-      const w = u.de, um = w.replace(/(a|o|u)(?!.*[aou])/, x => ({ a: 'ä', o: 'ö', u: 'ü' }[x])); const al = { Wochenende: [], Party: ['Partys'], Deutschbuch: [] }[w] || [];
+      const w = u.de, um = w.replace(/(a|o|u)(?!.*[aou])/, x => ({ a: 'ä', o: 'ö', u: 'ü' }[x])); const al = { Wochenende: [], Party: ['Partys'], Deutschbuch: [], Couch: ['Couchen'], Fleck: ['Flecke'], Balkon: ['Balkons'], Park: ['Parke'], Test: ['Teste'], Euro: ['Euro'], Cent: ['Cent'], LKW: ['LKW'], Pkw: ['Pkw'], Grad: ['Grad'], Prozent: ['Prozent'], Ketchup: ['Ketchup'], Monitor: ['Monitoren'], Motor: ['Motore'], Tumor: ['Tumore'], Denkmal: ['Denkmale'], Magen: ['Magen'], Bogen: ['Bogen'], Wort: ['Worte'], Bank: ['Bänke'], Bau: ['Baue'], Schild: ['Schilde'], Ding: ['Dinger'], Tuch: ['Tuche'], Land: ['Lande'], Kapitel: ['Kapiteln'], Praktikum: [], Streik: ['Streike'], Teenager: [], Dreitagebart: [], Naturpark: ['Naturparke'], Nationalpark: ['Nationalparke'], Tierpark: ['Tierparke'], Mann: ['Mannen'], Waggon: ['Waggone'], Fan: [], Pizza: ['Pizzen'], Mensa: ['Mensen'], Schal: ['Schale'], Pfannkuchen: [], Block: [] }[w] || [];
       take(shuffle([w + (/e$/.test(w) ? 'n' : 'e'), w + 'er', w + (/e$/.test(w) ? 'r' : 'en'), w + 's', w, um + 'e', um + 'er'], rnd).filter(x => !al.includes(x) && !/ee|see$/.test(x.slice(-3))), 3);
     } else if (f === 'ko') { const w = u.de, b = w.replace(/e$/, ''); const um = b.replace(/[aou]/, x => ({ a: 'ä', o: 'ö', u: 'ü' }[x])); take(shuffle(['mehr ' + w, b + 'er', um + 'er', b + 'ester', 'am ' + b + 'sten', um + 'erer'], rnd), 3); }
     else if (f === 'su') { const w = u.de, b = w, um = b.replace(/[aou]/, x => ({ a: 'ä', o: 'ö', u: 'ü' }[x])), ok = supForms(A); take(shuffle(['am meisten ' + w, 'am ' + b + 'sten', 'am ' + um + 'sten', 'am ' + b + 'esten', 'am ' + b + 'eren', u.comp + 'sten'], rnd).filter(x => !ok.includes(x)), 3); }
+    else if (f === 'pf') take(shuffle(pfWrong(u), rnd), 3);
     else if (f === 'wc') take(shuffle(uniq(units.filter(x => x.kind === 'wclass').map(x => x.vi)), rnd), 3);
     else if (f === 'c2') take(shuffle(uniq(units.filter(x => x.kind === 'combo' && !(x.prep === u.prep && x.prep2.split('/').some(p => u.prep2.includes(p)))).map(x => answer(cby[x.id + ':c2']))).filter(x => { const a = A.split(' … ').map(z => (CON[z] || z).split(' ')[0]), b = x.split(' … ').map(z => (CON[z] || z).split(' ')[0]); return !(a[0] === b[0] && a[1] === b[1]); }), rnd), 3);
     if (pool.length < 3) return null;
     return shuffle([A, ...pool.slice(0, 3)], rnd);
   }
+
+  /* wrong Perfekt forms: other ending, missing or extra „ge“, and the other auxiliary where only one is possible */
+  const BOTH = /(stehen|liegen|sitzen|fahren|fliegen|ziehen|brechen|treten|schwimmen|reiten|starten|trocknen|tauchen|surfen|joggen|landen|stoßen|stürzen|frieren|folgen|begegnen|klettern|springen|laufen|gehen|heilen|eilen)$/;
+  function pfWrong(u) {
+    const t = u.pf[2].split(' '), aux = t.shift(), P = t.pop(), mid = t.length ? t.join(' ') + ' ' : '', inf = head(u).split(' ').pop();
+    const sep = u.pf[0].split(' ').pop(), pre = sep && sep !== 'sich' && inf.startsWith(sep) && P.startsWith(sep) ? sep : '', body = P.slice(pre.length), own = inf.slice(pre.length).startsWith('ge');
+    const end = x => /en$/.test(x) ? x.slice(0, -2) + 't' : /t$/.test(x) ? x.replace(/e?t$/, 'en') : x + 't', ge = body.startsWith('ge') && !own ? pre + body.slice(2) : pre + 'ge' + body;
+    const L = [end(P), ge, end(ge)].map(x => `${aux} ${mid}${x}`), h = aux === 'hat' ? 'ist' : aux === 'ist' ? 'hat' : null;
+    if (h && !BOTH.test(inf)) L.push(`${h} ${mid}${P}`, `${h} ${mid}${end(P)}`);
+    return uniq(L).filter(x => x !== u.pf[2]);
+  }
+  const pfForms = s => { const m = s.match(/^(hat|ist)\/(hat|ist) (.+)$/); const L = m ? [`${m[1]} ${m[3]}`, `${m[2]} ${m[3]}`, s] : [s]; return L.flatMap(x => { const q = x.match(/^(.*?)(\S+)\/(\S+)$/); return q && !/^(hat|ist)$/.test(q[2]) ? [q[1] + q[2], q[1] + q[3], x] : [x]; }); };
 
   /* ---- chấm đáp án gõ ---- */
   const CASEW = { akk: 'A', akkusativ: 'A', a: 'A', dat: 'D', dativ: 'D', d: 'D', gen: 'G', genitiv: 'G', g: 'G', nom: 'N', nominativ: 'N' };
@@ -275,6 +314,14 @@ function Engine(units) {
     if (f === 'a') { const t = lc(x).split(' ')[0]; return t === u.art ? ok() : no('genus'); }
     if (f === 'pl') { const t = x.replace(/^die /i, ''); if (t === A) return ok(); if (lc(t) === lc(A)) return no('spell', spellNote(t, A)); const de = s => lc(s).replace(/ae/g, 'ä').replace(/oe/g, 'ö').replace(/ue/g, 'ü'); if (de(t) === lc(A)) return no('spell', spellNote(t, A)); return no('plural'); }
     if (f === 'ko' || f === 'su') { const t = lc(x), L = supForms(A).map(lc); if (L.includes(t)) return ok(); if (f === 'su' && L.includes('am ' + t)) return no('form', 'Thiếu „am“.'); return near(t, L[0]) && t.length === L[0].length ? no('spell', spellNote(t, L[0])) : no('form'); }
+    if (f === 'pf') {
+      const t = lc(x).replace(/^(er|sie|es|er sie es) /, ''), L = pfForms(A).map(lc); if (L.includes(t)) return ok();
+      const p = y => y.replace(/^(hat|ist) /, '');
+      if (!/^(hat|ist) /.test(t) && L.some(y => p(y) === t)) return no('form', 'Thiếu trợ động từ: ' + A);
+      if (L.some(y => p(y) === p(t))) return no('form', 'Đúng Partizip II, sai trợ động từ: ' + A);
+      if (/^sich /.test(u.de) && L.some(y => y.replace(' sich', '') === t)) return no('refl', 'Thiếu sich: ' + A);
+      return near(t, L[0]) && t.slice(-2) === L[0].slice(-2) ? no('spell', spellNote(x, A)) : no('form');
+    }
     if (f === 'c2') { const t = lc(x).split(' '), w = tokens2(u), B = w.map(z => lc(z)); const exp = B.flatMap(b => (b)); const join = t.join(' '); const forms = (b) => [b, ...(CON[b] ? [CON[b]] : [])]; for (const p of forms(B[0])) for (const q of forms(B[1])) if (join === p + ' ' + q) return ok(); if (t.length === 2 && t.every((z, i) => z === (CON[B[i]] || B[i]).split(' ')[0])) return no('kasus', 'Đúng giới từ, nhưng trong câu cần dạng ' + exp.join(', ')); return no('prep'); }
     if (f === 'gv') {
       const t = lc(x), w = u.vg.map(lc), imp = u.vt === 'Imperativ'; const vs = [w[0], ...(imp ? [w[0] + 'e', w[0].replace(/e$/, '')] : [])].concat(w[0] === 'ekle' ? ['ekele'] : []);
@@ -286,10 +333,18 @@ function Engine(units) {
       return no('form');
     }
     if (f === 'r') {
+      if (u.kind === 'word') {
+        const n = y => tidy(bareWord(y)), a = n(x) || x, opt = z => /^\(sich\)/.test(z.de);
+        const hit = z => [n(z.de), tidy(z.de), tidy(z.de.replace(/[()]/g, ''))].concat(opt(z) ? ['sich ' + n(z.de)] : [], /-$/.test(z.de) ? ['e', 'er', 'es', 'en', 'em'].map(y => n(z.de) + y) : []);
+        for (const z of [u, ...twins(u)]) if (hit(z).some(y => y === a || y === x)) return ok(z === u ? null : `Cũng đúng nghĩa này. Từ của thẻ là „${u.de}“.`);
+        for (const z of [u, ...twins(u)]) if (hit(z).some(y => lc(y) === lc(a))) return z.c === 'A' && /^[A-ZÄÖÜ]/.test(z.de) !== /^[A-ZÄÖÜ]/.test(a) || z.c !== 'A' ? no('spell', spellNote(a, z.de)) : ok();
+        if (n(u.de) === 'sich ' + a) return no('refl', 'Thiếu sich: ' + u.de);
+        return near(a, n(u.de)) ? no('spell', spellNote(a, n(u.de))) : no('mean');
+      }
       if (u.kind === 'adj') { const L = [u.de, u.de.replace(/-$/, ''), ...equal[u.id].map(z => z.de)]; if (L.map(lc).includes(lc(x))) return ok(lc(x) === lc(u.de) || lc(x) === lc(u.de.replace(/-$/, '')) ? null : `Cũng đúng. Từ của thẻ là „${u.de}“.`); return near(x, u.de) ? no('spell', spellNote(x, u.de)) : no('mean'); }
       if (u.kind === 'noun') {
         const m = x.match(/^(der|die|das)\s+(.+)$/i), art = m && lc(m[1]), w = m ? m[2] : x; const free = u.plonly || ['Berlin', 'Frankreich', 'Deutsch'].includes(u.de);
-        for (const z of [u, ...equal[u.id]]) { if (w === z.de) { if (art === z.art || (!art && (free || z.plonly))) return ok(z === u ? null : `Cũng đúng. Từ của thẻ là „${full(u)}“.`); return no('genus', art ? `Sai giống: ${full(z)}` : `Thiếu mạo từ: ${full(z)}`); } }
+        for (const z of [u, ...equal[u.id], ...twins(u)]) { if (w === z.de || w === tidy(z.de) || w === z.de.replace(/ \([^)]*\)/, '')) { if (art === z.art || (!art && (free || z.plonly))) return ok(z === u ? null : `Cũng đúng. Từ của thẻ là „${full(u)}“.`); return no('genus', art ? `Sai giống: ${full(z)}` : `Thiếu mạo từ: ${full(z)}`); } }
         if (w === u.plural) return no('plural', `Đây là số nhiều. Số ít: ${full(u)}`);
         return near(w, u.de) ? no('spell', spellNote(w, u.de)) : no('mean');
       }
@@ -322,11 +377,11 @@ function Engine(units) {
   }
 
   /* ---- chữ để phát âm ---- */
-  function say(c, back) { const u = c.u; if (u.kind === 'noun') return back ? u.art + ' ' + u.de : u.de; if (u.kind === 'verb') return speakText(u.de + (back || c.f === 'm' || c.f === 'k' ? ' ' + u.prep : '')); if (u.kind === 'fix') return back ? u.right.replace(/…/g, '') : ''; if (['decl', 'time', 'sent'].includes(u.kind)) return back || c.f === 'kd' ? u.ex : ''; if (u.kind === 'pron') return back ? u.ans : u.de; return speakText(u.kind === 'contrast' ? u.de : u.de); }
-  const canSayFront = c => ['m', 'a', 'pl', 'ko', 'su', 'k', 'p', 's', 'kd', 'd'].includes(c.f) && c.u.kind !== 'fix';
+  function say(c, back) { const u = c.u; if (u.kind === 'word') return back && c.f === 'pf' ? u.pf[2].replace('/', ' ') : u.de.replace(/\(ugs\.\)|\((für|mit|an|auf|über|in|zu|von|bei) .*?\)|\(\+.*?\)|[()]/g, '').replace(/-(?=\s|$)/g, '').replace(/\bjdm\b/g, 'jemandem').replace(/\bjdn\b/g, 'jemanden').replace(/etw\./g, 'etwas').replace(/\bAkk\.|\bDat\./g, '').replace(/[…/]/g, ' ').replace(/\s+/g, ' ').trim(); if (u.kind === 'noun') return back ? u.art + ' ' + u.de : u.de; if (u.kind === 'verb') return speakText(u.de + (back || c.f === 'm' || c.f === 'k' ? ' ' + u.prep : '')); if (u.kind === 'fix') return back ? u.right.replace(/…/g, '') : ''; if (['decl', 'time', 'sent'].includes(u.kind)) return back || c.f === 'kd' ? u.ex : ''; if (u.kind === 'pron') return back ? u.ans : u.de; return speakText(u.kind === 'contrast' ? u.de : u.de); }
+  const canSayFront = c => ['m', 'a', 'pl', 'ko', 'su', 'pf', 'k', 'p', 's', 'kd', 'd'].includes(c.f) && c.u.kind !== 'fix';
 
   /* ---- tìm kiếm ---- */
-  const idx = {}; units.forEach(u => { idx[u.id] = fold([u.de, (u.de || '').replace(/\|/g, ''), u.verb, u.prep && full(u), u.vi, u.ex, u.exvi, u.art && u.art + ' ' + u.de, u.plural, u.comp, u.sup, u.tip, u.right, u.note, u.ans].filter(Boolean).join(' ')); });
+  const idx = {}; units.forEach(u => { idx[u.id] = fold([u.de, (u.de || '').replace(/\|/g, ''), u.verb, u.prep && full(u), u.vi, u.ex, u.exvi, u.art && u.art + ' ' + u.de, u.plural, u.fem, ...(u.pf || []), u.comp, u.sup, u.tip, u.right, u.note, u.ans].filter(Boolean).join(' ')); });
   const find = q => { const t = fold(q).replace(/\|/g, '').split(/\s+/).filter(Boolean); return u => t.every(x => idx[u.id].includes(x)); };
 
   return { units, by, cards, cby, DECKS, facets, full, cue, answer, choices, check, say, canSayFront, same, equal, usesOf, inGroup, bare, find, artAfter, tokens2, gapWord, hintOf, supForms };
@@ -361,5 +416,5 @@ const ivlText = (r, now) => { const m = (r.d - now) / MIN; if (m < 60) return Ma
 const known = r => r && r.s === 'r' && r.i >= 21;
 const weak = r => r && (r.s === 'x' || (r.w >= 2 && r.w / (r.w + r.c) > 0.3));
 
-root.Eng = { Engine, F, ERR, MODES, KN, KS, GN, LV, DTN, NOCHOICE, NOTYPE, ALT, CON, speakText, fold, shuffle, uniq, SRS: { fresh, grade, ivlText, known, weak, MIN, DAY } };
+root.Eng = { Engine, withWords, F, ERR, MODES, KN, KS, GN, LV, DTN, NOCHOICE, NOTYPE, ALT, CON, speakText, fold, shuffle, uniq, SRS: { fresh, grade, ivlText, known, weak, MIN, DAY } };
 })(typeof window !== 'undefined' ? window : globalThis);
