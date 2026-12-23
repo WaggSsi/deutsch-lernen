@@ -69,7 +69,56 @@
       this.ep = j.ep || 1;
       this.uid = j.uid || null;
     },
+    /* đồng bộ qua Firebase: gọi lại mỗi khi đăng nhập hoặc đăng xuất */
+    follow(S) {
+      S.onUser((user) => {
+        if (this.stop) this.stop();
+        this.stop = null;
+        this.ready = false;
+        this.db = null;
+        this.mail = user ? user.email : null;
+        this.cloud = user ? "wait" : "none";
+        this.err = null;
+        if (user) {
+          if (this.uid && this.uid !== user.uid) {
+            try {
+              localStorage.setItem(KEY + ".bk-auto", JSON.stringify({ ts: Date.now(), s: JSON.stringify(this.dump()) }));
+            } catch (e) {
+            }
+          }
+          this.owner(user.uid);
+          this.db = S.db;
+          this.base = S.path(user.uid);
+          this.stop = this.db.collection(this.base).onSnapshot((s) => {
+            this.merge(s);
+            if (this.ready) {
+              this.cloud = "ok";
+              this.err = null;
+              if (!this.dirty.size) this.saved = Date.now();
+            }
+            this.emit();
+          }, (e) => {
+            this.err = e && e.code;
+            this.cloud = this.err === "unavailable" ? "retry" : "none";
+            this.emit();
+          });
+        }
+        this.emit();
+      });
+    },
+    owner(id) {
+      if (this.uid && this.uid !== id) {
+        this.P = {};
+        this.fav = {};
+        this.logs = { [this.dev]: {} };
+        this.set = { ...DEF };
+        this.setT = 0;
+        this.ep = 1;
+      }
+      this.uid = id;
+    },
     async connect() {
+      if (window.SYNC) return this.follow(window.SYNC);
       const C = window.claude;
       if (!C || !C.use) {
         this.cloud = "none";
@@ -90,15 +139,7 @@
           this.emit();
           return;
         }
-        if (this.uid && this.uid !== id) {
-          this.P = {};
-          this.fav = {};
-          this.logs = { [this.dev]: {} };
-          this.set = { ...DEF };
-          this.setT = 0;
-          this.ep = 1;
-        }
-        this.uid = id;
+        this.owner(id);
         this.db = db;
         this.base = "data/users/" + id;
         db.collection(this.base).onSnapshot((s) => {
@@ -314,7 +355,7 @@
     /* điểm sao lưu trong vùng riêng của người dùng */
     async backup(slot) {
       const s = JSON.stringify(this.dump()), ts = Date.now();
-      if (this.ready) {
+      if (this.ready && !window.SYNC) {
         const N = 1e5, parts = [];
         for (let i = 0; i < s.length; i += N) parts.push(s.slice(i, i + N));
         for (let i = 0; i < parts.length; i++) await this.db.doc(`${this.base}/bk-${slot}-${i}`).set({ i, n: parts.length, ts, s: parts[i] });
@@ -1023,6 +1064,44 @@
       return [c.id, fr, bk, `Deck${E.DECKS.find((d) => d.ids.has(u.id)).id} ${c.f} ${u.lvl || ""}`.trim()].join("	");
     })].join("\n");
   };
+  const SYT = { ok: "Đã đồng bộ. Tiến độ có trên mọi máy đăng nhập tài khoản này.", wait: "Đang kết nối…", retry: "Đang không có mạng. Tiến độ vẫn được lưu trên máy này và sẽ tự đồng bộ khi có mạng lại." };
+  function Account() {
+    useStore();
+    const S = window.SYNC;
+    const [mail, setMail] = useState(""), [pw, setPw] = useState(""), [busy, setBusy] = useState(false), [note, setNote] = useState(null);
+    const h = React.createElement;
+    const run = async (f, ok) => {
+      setBusy(true);
+      setNote(null);
+      try {
+        await f();
+        setPw("");
+        if (ok) setNote([true, ok]);
+      } catch (e) {
+        setNote([false, e.message]);
+      }
+      setBusy(false);
+    };
+    const out = async () => {
+      if (store.dirty.size && store.ready) await store.flush();
+      await S.signOut();
+    };
+    const tell = note && h("p", { className: note[0] ? "toast" : "warn", role: "status" }, note[1]);
+    if (store.mail) return h("div", { className: "acc" }, h("p", null, "Đang đăng nhập: ", h("b", null, store.mail)),
+      h("p", { className: store.cloud === "none" ? "warn" : "muted" }, store.cloud === "none" ? store.err === "permission-denied" ? "Firebase từ chối truy cập. Hãy kiểm tra tab Rules trong Firestore." : "Chưa đồng bộ được (" + (store.err || "lỗi không rõ") + "). Tiến độ vẫn lưu trên máy này." : SYT[store.cloud], store.cloud === "ok" && store.saved ? ` Lần gần nhất: ${new Date(store.saved).toLocaleTimeString("vi-VN")}.` : ""),
+      tell, h("div", { className: "row" }, h("button", { type: "button", className: "btn ghost", disabled: busy || store.cloud === "wait", onClick: () => run(async () => {
+        await S.db.pull();
+        await store.flush();
+      }) }, "Đồng bộ ngay"), h("button", { type: "button", className: "btn ghost", disabled: busy, onClick: () => run(out) }, "Đăng xuất")));
+    return h("form", { className: "acc", onSubmit: (e) => {
+      e.preventDefault();
+      run(() => S.signIn(mail, pw));
+    } }, h("p", { className: "muted" }, "Đăng nhập cùng một tài khoản trên các máy để dùng chung tiến độ. Tiến độ đang có trên máy này được giữ và gộp vào."),
+      h("div", { className: "fg" }, h("label", { htmlFor: "acc-m" }, "Email"), h("input", { id: "acc-m", type: "email", autoComplete: "username", autoCapitalize: "none", value: mail, onChange: (e) => setMail(e.target.value) })),
+      h("div", { className: "fg" }, h("label", { htmlFor: "acc-p" }, "Mật khẩu (ít nhất 6 ký tự)"), h("input", { id: "acc-p", type: "password", autoComplete: "current-password", value: pw, onChange: (e) => setPw(e.target.value) })),
+      tell, h("div", { className: "row" }, h("button", { type: "submit", className: "btn", disabled: busy || !mail || !pw }, "Đăng nhập"), h("button", { type: "button", className: "btn ghost", disabled: busy || !mail || !pw, onClick: () => run(() => S.signUp(mail, pw)) }, "Tạo tài khoản mới"),
+        h("button", { type: "button", className: "link", disabled: busy || !mail, onClick: () => run(() => S.reset(mail), "Đã gửi email đặt lại mật khẩu nếu tài khoản tồn tại. Hãy xem cả mục thư rác.") }, "Quên mật khẩu")));
+  }
   function Settings({ theme }) {
     useStore();
     const S = store.set, v = useVoice();
@@ -1078,8 +1157,8 @@
       }
     };
     const when = (t) => new Date(t).toLocaleString("vi-VN");
-    const cloud = { ok: "Đang lưu vào tài khoản Claude của bạn. Tiến độ theo bạn sang thiết bị khác.", wait: "Đang kết nối nơi lưu trữ…", slow: "Nơi lưu trữ phản hồi chậm. Tiến độ tạm giữ ở trình duyệt này và sẽ đồng bộ khi có kết nối.", retry: "Mất kết nối, đang thử lưu lại.", none: store.local && window.NATIVE ? "Tiến độ được lưu ngay trên điện thoại này, kể cả khi tắt ứng dụng hoặc mất mạng. Nên xuất JSON định kỳ để sao lưu hoặc chuyển sang máy khác." : store.local ? "Không dùng được lưu trữ theo tài khoản ở đây. Tiến độ chỉ lưu trong trình duyệt này; nên xuất JSON định kỳ." : "Không có nơi lưu bền vững ở đây. Tiến độ sẽ mất khi đóng trang; hãy xuất JSON trước khi rời đi." }[store.cloud];
-    return /* @__PURE__ */ React.createElement("section", { className: "page set" }, /* @__PURE__ */ React.createElement("h1", null, "Einstellungen"), msg && /* @__PURE__ */ React.createElement("p", { className: "toast", role: "status" }, msg, " ", /* @__PURE__ */ React.createElement("button", { type: "button", className: "link", onClick: () => setMsg(null) }, "Đóng")), /* @__PURE__ */ React.createElement("h2", null, "Học tập"), /* @__PURE__ */ React.createElement("div", { className: "fg" }, /* @__PURE__ */ React.createElement("label", null, "Từ mới mỗi ngày"), /* @__PURE__ */ React.createElement(Chips, { multi: false, opts: [10, 20, 30, 50].map((x) => [x, x]), val: S.newPerDay, set: (x) => store.setting({ newPerDay: x }) }), /* @__PURE__ */ React.createElement("label", { className: "inl", htmlFor: "neu" }, "Tuỳ chỉnh ", /* @__PURE__ */ React.createElement("input", { id: "neu", type: "number", min: "0", max: "500", value: S.newPerDay, onChange: (e) => store.setting({ newPerDay: Math.max(0, Math.min(500, +e.target.value || 0)) }) }))), /* @__PURE__ */ React.createElement("div", { className: "fg" }, /* @__PURE__ */ React.createElement("label", null, "Trình độ ưu tiên khi mở Lernen và Prüfung"), /* @__PURE__ */ React.createElement(Chips, { opts: [...LV.map((l) => [l, l]), ["–", "Không ghi cấp độ"]], val: S.levels, set: (x) => store.setting({ levels: x }) })), /* @__PURE__ */ React.createElement("div", { className: "fg" }, /* @__PURE__ */ React.createElement("label", null, "Thứ tự từ mới trong cùng cấp độ"), /* @__PURE__ */ React.createElement(Chips, { multi: false, opts: [["mix", "Trộn"], ["doc", "Theo tài liệu"]], val: S.order, set: (x) => store.setting({ order: x }) })), /* @__PURE__ */ React.createElement("h2", null, "Phát âm"), /* @__PURE__ */ React.createElement("p", { className: v ? "muted" : "warn" }, v === "web" ? "Dùng giọng đọc tiếng Đức của thiết bị (Web Speech API, de-DE)." : v === "claude" ? (window.NATIVE ? "Dùng giọng đọc tiếng Đức của điện thoại (Text-to-Speech, de-DE)." : "Thiết bị không có giọng tiếng Đức, nên dùng giọng đọc của Claude.") : voice.checked ? "Môi trường này không hỗ trợ phát âm tiếng Đức. Các nút phát âm đã bị vô hiệu hoá." : "Đang tìm giọng đọc…"), /* @__PURE__ */ React.createElement("div", { className: "fg" }, /* @__PURE__ */ React.createElement("label", null, "Tốc độ"), /* @__PURE__ */ React.createElement(Chips, { multi: false, opts: [[0.75, "0.75x"], [1, "1x"], [1.25, "1.25x"]], val: S.rate, set: (x) => store.setting({ rate: x }) })), /* @__PURE__ */ React.createElement("div", { className: "fg" }, /* @__PURE__ */ React.createElement("label", null, "Giọng đọc"), /* @__PURE__ */ React.createElement(Chips, { multi: false, opts: [["auto", "Tự chọn"], ["web", "Thiết bị"], ["claude", window.NATIVE ? "Hệ thống" : "Claude"]], val: S.voice, set: (x) => store.setting({ voice: x }) })), /* @__PURE__ */ React.createElement("div", { className: "fg" }, /* @__PURE__ */ React.createElement("label", null, "Tự đọc khi lật thẻ"), /* @__PURE__ */ React.createElement(Chips, { multi: false, opts: [["1", "Bật"], ["0", "Tắt"]], val: S.autoSpeak ? "1" : "0", set: (x) => store.setting({ autoSpeak: x === "1" }) })), /* @__PURE__ */ React.createElement("button", { type: "button", className: "btn ghost", disabled: !v, onClick: () => voice.say("Ich freue mich auf die Ferien.") }, "Nghe thử"), /* @__PURE__ */ React.createElement("h2", null, "Giao diện"), /* @__PURE__ */ React.createElement("div", { className: "fg" }, /* @__PURE__ */ React.createElement(Chips, { multi: false, opts: [["auto", "Theo hệ thống"], ["light", "Sáng"], ["dark", "Tối"]], val: S.theme, set: (x) => store.setting({ theme: x }) })), /* @__PURE__ */ React.createElement("h2", null, "Dữ liệu và tiến độ"), /* @__PURE__ */ React.createElement("p", { className: store.cloud === "ok" || store.cloud === "wait" ? "muted" : "warn" }, cloud, store.saved ? ` Lần lưu gần nhất: ${new Date(store.saved).toLocaleTimeString("vi-VN")}.` : ""), /* @__PURE__ */ React.createElement("div", { className: "row" }, /* @__PURE__ */ React.createElement("button", { type: "button", className: "btn ghost", onClick: () => save(`deutsch-fortschritt-${TODAY()}.json`, JSON.stringify(store.dump(), null, 1)) }, "Export Progress JSON"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "btn ghost", onClick: () => file.current.click() }, "Import Progress JSON"), /* @__PURE__ */ React.createElement("input", { ref: file, type: "file", accept: ".json,application/json", hidden: true, onChange: pickFile }), /* @__PURE__ */ React.createElement("button", { type: "button", className: "btn ghost", onClick: () => save("deutsch-wortschatz.csv", csv()) }, "Export Vocabulary CSV"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "btn ghost", onClick: () => save("deutsch-anki.txt", anki()) }, "Export Anki TSV")), /* @__PURE__ */ React.createElement("p", { className: "muted" }, "Tệp Anki dùng đuôi .txt với các cột cách nhau bằng tab (nền tảng không cho lưu đuôi .tsv). Trong Anki chọn File → Import."), /* @__PURE__ */ React.createElement("div", { className: "row" }, /* @__PURE__ */ React.createElement("button", { type: "button", className: "btn ghost", onClick: async () => {
+    const cloud = { ok: "Đang lưu vào tài khoản Claude của bạn. Tiến độ theo bạn sang thiết bị khác.", wait: "Đang kết nối nơi lưu trữ…", slow: "Nơi lưu trữ phản hồi chậm. Tiến độ tạm giữ ở trình duyệt này và sẽ đồng bộ khi có kết nối.", retry: "Mất kết nối, đang thử lưu lại.", none: store.local && (window.NATIVE || window.SYNC) ? "Tiến độ được lưu ngay trên điện thoại này, kể cả khi tắt ứng dụng hoặc mất mạng. Nên xuất JSON định kỳ để sao lưu hoặc chuyển sang máy khác." : store.local ? "Không dùng được lưu trữ theo tài khoản ở đây. Tiến độ chỉ lưu trong trình duyệt này; nên xuất JSON định kỳ." : "Không có nơi lưu bền vững ở đây. Tiến độ sẽ mất khi đóng trang; hãy xuất JSON trước khi rời đi." }[window.SYNC ? "none" : store.cloud];
+    return /* @__PURE__ */ React.createElement("section", { className: "page set" }, /* @__PURE__ */ React.createElement("h1", null, "Einstellungen"), msg && /* @__PURE__ */ React.createElement("p", { className: "toast", role: "status" }, msg, " ", /* @__PURE__ */ React.createElement("button", { type: "button", className: "link", onClick: () => setMsg(null) }, "Đóng")), window.SYNC && React.createElement("h2", null, "Tài khoản và đồng bộ"), window.SYNC && React.createElement(Account, null), /* @__PURE__ */ React.createElement("h2", null, "Học tập"), /* @__PURE__ */ React.createElement("div", { className: "fg" }, /* @__PURE__ */ React.createElement("label", null, "Từ mới mỗi ngày"), /* @__PURE__ */ React.createElement(Chips, { multi: false, opts: [10, 20, 30, 50].map((x) => [x, x]), val: S.newPerDay, set: (x) => store.setting({ newPerDay: x }) }), /* @__PURE__ */ React.createElement("label", { className: "inl", htmlFor: "neu" }, "Tuỳ chỉnh ", /* @__PURE__ */ React.createElement("input", { id: "neu", type: "number", min: "0", max: "500", value: S.newPerDay, onChange: (e) => store.setting({ newPerDay: Math.max(0, Math.min(500, +e.target.value || 0)) }) }))), /* @__PURE__ */ React.createElement("div", { className: "fg" }, /* @__PURE__ */ React.createElement("label", null, "Trình độ ưu tiên khi mở Lernen và Prüfung"), /* @__PURE__ */ React.createElement(Chips, { opts: [...LV.map((l) => [l, l]), ["–", "Không ghi cấp độ"]], val: S.levels, set: (x) => store.setting({ levels: x }) })), /* @__PURE__ */ React.createElement("div", { className: "fg" }, /* @__PURE__ */ React.createElement("label", null, "Thứ tự từ mới trong cùng cấp độ"), /* @__PURE__ */ React.createElement(Chips, { multi: false, opts: [["mix", "Trộn"], ["doc", "Theo tài liệu"]], val: S.order, set: (x) => store.setting({ order: x }) })), /* @__PURE__ */ React.createElement("h2", null, "Phát âm"), /* @__PURE__ */ React.createElement("p", { className: v ? "muted" : "warn" }, v === "web" ? "Dùng giọng đọc tiếng Đức của thiết bị (Web Speech API, de-DE)." : v === "claude" ? (window.NATIVE ? "Dùng giọng đọc tiếng Đức của điện thoại (Text-to-Speech, de-DE)." : "Thiết bị không có giọng tiếng Đức, nên dùng giọng đọc của Claude.") : voice.checked ? "Môi trường này không hỗ trợ phát âm tiếng Đức. Các nút phát âm đã bị vô hiệu hoá." : "Đang tìm giọng đọc…"), /* @__PURE__ */ React.createElement("div", { className: "fg" }, /* @__PURE__ */ React.createElement("label", null, "Tốc độ"), /* @__PURE__ */ React.createElement(Chips, { multi: false, opts: [[0.75, "0.75x"], [1, "1x"], [1.25, "1.25x"]], val: S.rate, set: (x) => store.setting({ rate: x }) })), /* @__PURE__ */ React.createElement("div", { className: "fg" }, /* @__PURE__ */ React.createElement("label", null, "Giọng đọc"), /* @__PURE__ */ React.createElement(Chips, { multi: false, opts: [["auto", "Tự chọn"], ["web", "Thiết bị"], ["claude", window.NATIVE ? "Hệ thống" : "Claude"]], val: S.voice, set: (x) => store.setting({ voice: x }) })), /* @__PURE__ */ React.createElement("div", { className: "fg" }, /* @__PURE__ */ React.createElement("label", null, "Tự đọc khi lật thẻ"), /* @__PURE__ */ React.createElement(Chips, { multi: false, opts: [["1", "Bật"], ["0", "Tắt"]], val: S.autoSpeak ? "1" : "0", set: (x) => store.setting({ autoSpeak: x === "1" }) })), /* @__PURE__ */ React.createElement("button", { type: "button", className: "btn ghost", disabled: !v, onClick: () => voice.say("Ich freue mich auf die Ferien.") }, "Nghe thử"), /* @__PURE__ */ React.createElement("h2", null, "Giao diện"), /* @__PURE__ */ React.createElement("div", { className: "fg" }, /* @__PURE__ */ React.createElement(Chips, { multi: false, opts: [["auto", "Theo hệ thống"], ["light", "Sáng"], ["dark", "Tối"]], val: S.theme, set: (x) => store.setting({ theme: x }) })), /* @__PURE__ */ React.createElement("h2", null, "Dữ liệu và tiến độ"), /* @__PURE__ */ React.createElement("p", { className: window.SYNC || store.cloud === "ok" || store.cloud === "wait" ? "muted" : "warn" }, cloud, store.saved && !window.SYNC ? ` Lần lưu gần nhất: ${new Date(store.saved).toLocaleTimeString("vi-VN")}.` : ""), /* @__PURE__ */ React.createElement("div", { className: "row" }, /* @__PURE__ */ React.createElement("button", { type: "button", className: "btn ghost", onClick: () => save(`deutsch-fortschritt-${TODAY()}.json`, JSON.stringify(store.dump(), null, 1)) }, "Export Progress JSON"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "btn ghost", onClick: () => file.current.click() }, "Import Progress JSON"), /* @__PURE__ */ React.createElement("input", { ref: file, type: "file", accept: ".json,application/json", hidden: true, onChange: pickFile }), /* @__PURE__ */ React.createElement("button", { type: "button", className: "btn ghost", onClick: () => save("deutsch-wortschatz.csv", csv()) }, "Export Vocabulary CSV"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "btn ghost", onClick: () => save("deutsch-anki.txt", anki()) }, "Export Anki TSV")), /* @__PURE__ */ React.createElement("p", { className: "muted" }, "Tệp Anki dùng đuôi .txt với các cột cách nhau bằng tab (nền tảng không cho lưu đuôi .tsv). Trong Anki chọn File → Import."), /* @__PURE__ */ React.createElement("div", { className: "row" }, /* @__PURE__ */ React.createElement("button", { type: "button", className: "btn ghost", onClick: async () => {
       try {
         const t = await store.backup("manual");
         setMsg("Đã tạo điểm sao lưu lúc " + when(t) + ".");
@@ -1166,7 +1245,7 @@
     };
     const due = APP.E.cards.filter((c) => isDue(store.P[c.id])).length;
     const P = { dashboard: Dashboard, karten: Decks, grammatik: Grammatik, lernen: Learn, wiederholen: Review, pruefung: Exam, fehler: Errors, wortschatz: Words, optionen: Settings }[page];
-    return /* @__PURE__ */ React.createElement("div", { className: "app" }, /* @__PURE__ */ React.createElement("nav", { "aria-label": "Menü" }, /* @__PURE__ */ React.createElement("p", { className: "logo", lang: "de" }, "Deutsch lernen", /* @__PURE__ */ React.createElement("small", null, "Smart Flashcards")), NAV.map(([id, de, vi, ic]) => /* @__PURE__ */ React.createElement("button", { type: "button", key: id, className: page === id && !ses ? "on" : "", "aria-current": page === id ? "page" : void 0, onClick: () => go(id) }, /* @__PURE__ */ React.createElement(Ic, { n: ic }), /* @__PURE__ */ React.createElement("span", null, de, /* @__PURE__ */ React.createElement("small", null, vi)), id === "wiederholen" && due > 0 && /* @__PURE__ */ React.createElement("em", null, due))), /* @__PURE__ */ React.createElement("p", { className: "sync " + store.cloud }, store.cloud === "ok" ? "Đã lưu theo tài khoản" : store.cloud === "wait" ? "Đang kết nối…" : store.local ? "Lưu trong trình duyệt" : "Chưa lưu bền vững")), /* @__PURE__ */ React.createElement("main", { ref: main }, store.cloud === "none" && !store.local && /* @__PURE__ */ React.createElement("p", { className: "warn top" }, "Trang này không có nơi lưu bền vững. Tiến độ sẽ mất khi đóng trang; hãy xuất JSON ở Einstellungen."), ses ? /* @__PURE__ */ React.createElement(Session, { key: ses.key, title: ses.title, queue: ses.q, style: ses.style, done: () => go("dashboard"), restart: () => start(ses.o) }) : /* @__PURE__ */ React.createElement(P, { key: page + (arg || ""), go, start, focus: arg, show: setUnit })), unit && /* @__PURE__ */ React.createElement(UnitModal, { u: unit, close: () => setUnit(null), start }), none && /* @__PURE__ */ React.createElement(Modal, { title: "Không còn thẻ để học lúc này", close: () => setNone(null) }, /* @__PURE__ */ React.createElement("p", null, none.B.fresh ? "Bạn đã học đủ số từ mới của hôm nay và không có thẻ đến hạn trong lựa chọn này." : none.B.rest ? "Mọi thẻ trong lựa chọn này đã học và chưa đến hạn." : "Không có thẻ nào khớp với chế độ và bộ lọc đã chọn."), /* @__PURE__ */ React.createElement("div", { className: "row" }, none.B.fresh > 0 && /* @__PURE__ */ React.createElement("button", { type: "button", className: "btn", onClick: () => start(none.o, 10) }, "Học thêm 10 từ mới"), none.B.rest > 0 && /* @__PURE__ */ React.createElement("button", { type: "button", className: "btn ghost", onClick: () => start({ ...none.o, review: true }) }, "Ôn trước hạn"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "btn ghost", onClick: () => setNone(null) }, "Đóng"))));
+    return /* @__PURE__ */ React.createElement("div", { className: "app" }, /* @__PURE__ */ React.createElement("nav", { "aria-label": "Menü" }, /* @__PURE__ */ React.createElement("p", { className: "logo", lang: "de" }, "Deutsch lernen", /* @__PURE__ */ React.createElement("small", null, "Smart Flashcards")), NAV.map(([id, de, vi, ic]) => /* @__PURE__ */ React.createElement("button", { type: "button", key: id, className: page === id && !ses ? "on" : "", "aria-current": page === id ? "page" : void 0, onClick: () => go(id) }, /* @__PURE__ */ React.createElement(Ic, { n: ic }), /* @__PURE__ */ React.createElement("span", null, de, /* @__PURE__ */ React.createElement("small", null, vi)), id === "wiederholen" && due > 0 && /* @__PURE__ */ React.createElement("em", null, due))), /* @__PURE__ */ React.createElement("p", { className: "sync " + store.cloud }, store.cloud === "ok" ? "Đã lưu theo tài khoản" : store.cloud === "wait" ? "Đang kết nối…" : window.SYNC && store.cloud === "retry" ? "Chờ mạng để đồng bộ" : store.local ? "Lưu trong trình duyệt" : "Chưa lưu bền vững")), /* @__PURE__ */ React.createElement("main", { ref: main }, store.cloud === "none" && !store.local && /* @__PURE__ */ React.createElement("p", { className: "warn top" }, "Trang này không có nơi lưu bền vững. Tiến độ sẽ mất khi đóng trang; hãy xuất JSON ở Einstellungen."), ses ? /* @__PURE__ */ React.createElement(Session, { key: ses.key, title: ses.title, queue: ses.q, style: ses.style, done: () => go("dashboard"), restart: () => start(ses.o) }) : /* @__PURE__ */ React.createElement(P, { key: page + (arg || ""), go, start, focus: arg, show: setUnit })), unit && /* @__PURE__ */ React.createElement(UnitModal, { u: unit, close: () => setUnit(null), start }), none && /* @__PURE__ */ React.createElement(Modal, { title: "Không còn thẻ để học lúc này", close: () => setNone(null) }, /* @__PURE__ */ React.createElement("p", null, none.B.fresh ? "Bạn đã học đủ số từ mới của hôm nay và không có thẻ đến hạn trong lựa chọn này." : none.B.rest ? "Mọi thẻ trong lựa chọn này đã học và chưa đến hạn." : "Không có thẻ nào khớp với chế độ và bộ lọc đã chọn."), /* @__PURE__ */ React.createElement("div", { className: "row" }, none.B.fresh > 0 && /* @__PURE__ */ React.createElement("button", { type: "button", className: "btn", onClick: () => start(none.o, 10) }, "Học thêm 10 từ mới"), none.B.rest > 0 && /* @__PURE__ */ React.createElement("button", { type: "button", className: "btn ghost", onClick: () => start({ ...none.o, review: true }) }, "Ôn trước hạn"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "btn ghost", onClick: () => setNone(null) }, "Đóng"))));
   }
   class Guard extends React.Component {
     constructor(p) {
