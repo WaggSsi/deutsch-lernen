@@ -1,0 +1,28 @@
+{
+  "name": "deutsch-lernen-app",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@capacitor-community/text-to-speech": "^9.0.0",
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/ios": "^9.2.0",
+    "@capacitor/preferences": "^9.0.2",
+    "@capacitor/share": "^9.0.2",
+    "@fontsource/inter": "^5.3.2"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.2.0",
+    "esbuild": "^0.28.2"
+  },
+  "scripts": {
+    "build:web": "esbuild src/native.js --bundle --minify --format=iife --target=es2019 --outfile=www/native.js && python3 scripts/make-sw.py",
+    "sync": "npm run build:web && cap sync",
+    "apk": "npm run sync && cd android && ./gradlew assembleRelease"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
