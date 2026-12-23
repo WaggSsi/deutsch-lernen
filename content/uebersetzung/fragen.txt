@@ -1,0 +1,150 @@
+# id [= full German sentence, when it is not simply the question with the gap filled] :: Vietnamese
+c940ae :: Bạn nhảy rất giỏi.
+cfcb22 :: Anh ấy thích đọc truyện trinh thám.
+953526 :: Ngày mai các bạn đi Bonn.
+b89ab1 :: Mai là Chủ nhật. Bạn không cần dậy sớm.
+cd7805 :: Bác sĩ của tôi bảo tôi nên ngủ nhiều hơn.
+8c8d3b :: Hôm nay tôi muốn ăn pizza.
+6e1fcf :: Khi nào phim bắt đầu?
+8ea109 :: Tôi đã không hiểu từ đó.
+5c72e7 = Welches Verb ist nicht trennbar? – erzählen :: Động từ nào không tách được? – erzählen (kể)
+5afc59 = Hilf mir bitte! :: Làm ơn giúp tôi với!
+ccaff2 = Seid leise, Kinder! :: Các con ơi, trật tự nào!
+25273d = Kommen Sie bitte mit! :: Mời ông/bà đi cùng!
+4c02fe :: Hôm qua chúng tôi đã ở nhà.
+b7ffff :: Bạn đã viết bức thư đó chưa?
+0e40e2 :: Cô ấy đã trò chuyện với anh ấy rất lâu.
+92958c :: Anh ấy đã lái ô tô vào ga-ra.
+4be451 :: Khi tôi đến nơi thì không có ai ở đó.
+f9efeb :: Tuần trước chúng tôi đã phải làm việc nhiều.
+2777fe :: Cô ấy đã mang cho tôi một cốc nước.
+d98f47 :: Sau khi thi đỗ, cô ấy đã ăn mừng.
+b9609b :: Anh ấy mệt vì trước đó đã ngủ không ngon.
+615a62 :: Khi chúng tôi đến thì khách đã về rồi.
+fb6097 :: Đèn tắt rồi. Chắc họ đã ngủ.
+de1af0 :: Hai năm nữa tôi sẽ học xong đại học.
+ee7f7d :: Anh ấy không trả lời. Chắc anh ấy đã để quên điện thoại.
+fa6361 :: Tôi mua cho mình một chiếc xe đạp mới.
+8bc34c :: Bạn có mong đến kỳ nghỉ không?
+7474ed :: Các bạn giới thiệu ngắn gọn về mình được không?
+d2bf52 :: Anh ấy đã mang máy tính đi sửa (nhờ người khác sửa).
+c57c0e :: Ngôi nhà được xây năm 1990.
+9c9fab :: Bạn không cần phải lo lắng.
+9b8f16 = die steigenden Preise :: giá cả đang tăng
+0c1c7a = das reparierte Auto :: chiếc ô tô đã được sửa
+9c99b7 = der gestern operierte Patient = der Patient, der gestern operiert wurde :: bệnh nhân đã được phẫu thuật hôm qua
+08c368 :: sự tự do
+1df96b = das Buch, die Bücher :: quyển sách, những quyển sách
+fe27ba :: Cửa nhà đang mở.
+750643 :: Tôi đang tìm chìa khoá.
+bc0125 :: Chiếc ô tô này là của cô hàng xóm.
+bab01a :: Anh ấy là một người bạn tốt.
+efe9d2 :: Chúng tôi chơi với bọn trẻ.
+cebf55 :: Lisa đang tìm chìa khoá của cô ấy.
+26348a = Ich trinke gern Kaffee. :: Tôi thích uống cà phê.
+04c962 :: Chúng tôi đi Thuỵ Sĩ.
+75b3b3 :: Đây là Peter. Bạn có quen anh ấy không?
+16fe29 :: Tôi thấy món súp ngon.
+b64e83 :: Bố mẹ tôi sắp đến. Tôi đi đón họ.
+941bb6 :: Chìa khoá này của ai? Đó là chìa khoá của tôi.
+909a66 :: Phòng của bạn lớn hơn phòng của tôi.
+23eb04 :: Tôi có hộ chiếu của tôi rồi, nhưng cô ấy không tìm thấy hộ chiếu của mình.
+6e2ac9 :: Mái của ngôi nhà màu đỏ.
+7362ed :: căn hộ của bạn gái tôi
+2ff198 :: tên của nam sinh viên
+a4ad3e :: Bác sĩ giúp bệnh nhân.
+cac64f :: cách viết của cái tên
+84b591 :: Tôi hỏi thầy giáo.
+909fc5 :: Anh ấy tặng vợ một chiếc nhẫn.
+38c42f :: Bạn đã cho bà xem bức ảnh chưa? Rồi, tôi đã cho bà xem rồi.
+446b83 :: Tôi muốn hỏi ông/bà một điều.
+13d90a :: Đó là một bộ phim hay.
+0a9068 :: Tôi thích uống trà nóng.
+35b51b :: những đứa trẻ nhỏ
+1d4bc1 :: Chúng tôi sống ở một thành phố đẹp.
+338e04 :: Berlin lớn hơn Hamburg.
+c35a67 :: Trong tất cả các môn học, tôi thích âm nhạc nhất.
+44d9b5 :: Đó là toà tháp cao nhất thành phố.
+cb6b62 :: Bạn treo bức tranh lên tường giúp nhé!
+940fde :: Món quà này dành cho bố tôi.
+144db8 :: Thứ Bảy tôi đi khám bác sĩ.
+e75735 :: Cách đây ba ngày tôi đã gặp anh ấy.
+30d97a :: Mặc dù thời tiết xấu, lễ hội vẫn diễn ra.
+da3745 :: Trong giờ nghỉ tôi uống cà phê.
+41dce0 :: Ông/bà phải trả lời trong vòng một tháng.
+e7f988 :: Bạn đang nghĩ về điều gì? Về kỳ thi của tôi.
+99d45b :: Tôi quan tâm đến lịch sử.
+e83265 :: Bạn có biết bà Lang không? Có, tôi đã nói chuyện với bà ấy nhiều lần.
+6d4a5f :: Anh ấy hài lòng với mức lương của mình.
+edb157 :: Bạn giúp ai? Giúp bố tôi.
+eb0ece :: Bạn không thích cà phê à? – Có chứ, ngày nào tôi cũng uống.
+147251 :: Mùa hè bạn đi đâu? Đi Ý.
+157247 :: Đó không phải là con chó của tôi.
+736520 :: Hôm nay chúng tôi không có giờ học.
+07490a :: Anh ấy đã đến chưa? Chưa, vẫn chưa.
+daa576 = Am Montag fängt der Kurs an. :: Khoá học bắt đầu vào thứ Hai.
+2d6f75 :: Tôi đã mua hoa cho mẹ tôi.
+2b657c :: Tháng Năm chúng tôi đi tàu đến Roma.
+a6b013 :: Đây không phải là trà mà là cà phê.
+ba3d5f :: Anh ấy mệt vì đã ngủ không ngon.
+a109e5 :: Tôi đến muộn hơn vì tôi còn phải làm việc.
+53a784 :: Bạn có biết hôm nay cửa hàng có mở cửa không?
+2bcf92 :: Anh ấy sẽ gọi điện ngay khi đến nơi.
+14a880 :: Tôi học một khoá để có thể viết tốt hơn.
+9e3c36 :: Mỗi lần chúng tôi đến thăm bà đều có bánh ngọt.
+49ecb6 :: Trong khi cô ấy làm việc, ông trông đứa bé.
+0224db :: Anh ấy run lên vì lạnh.
+9ccb11 :: Nếu tôi là bạn, tôi sẽ xin lỗi.
+18b74f :: Nếu bạn cần giúp đỡ thì hãy báo nhé.
+476618 :: Nếu anh ấy chú ý hơn thì tai nạn đã không xảy ra.
+296d43 :: Mặc dù mệt, cô ấy vẫn nhảy tiếp.
+c3267d :: Anh ấy đã học rất nhiều. Tuy vậy anh ấy vẫn không thi đỗ.
+998ae8 :: Dù tuổi đã cao, ông ấy vẫn rất khoẻ khoắn.
+383d69 :: Bộ phim chán đến mức tôi ngủ thiếp đi.
+cad09c :: Trời đã có tuyết rơi, vì vậy nhiều chuyến bay bị huỷ.
+cc795d :: Tôi ghi lại để không quên.
+846ccb :: Cô ấy khỏi bệnh nhờ ngủ nhiều.
+809167 :: Anh ta làm như thể mình giàu lắm.
+be36f3 :: Thay vì giúp đỡ, anh ta chỉ đứng nhìn.
+f04cf5 :: Tôi tự hỏi liệu điều đó có đúng không.
+733d6a :: Điều đó còn tuỳ vào việc nó giá bao nhiêu.
+8e93ef :: Việc cô ấy thắng không làm tôi ngạc nhiên.
+b2b12a :: Những đứa trẻ mà tôi giúp đỡ sáu tuổi.
+3b28fe :: Đó là tất cả những gì tôi biết.
+44d7cd :: người phụ nữ có chiếc ô tô bị đánh cắp
+d6a829 :: bộ phim mà mọi người đang bàn tán
+729b5f :: Đồ ăn tuy đắt nhưng rất ngon.
+48b105 :: Chúng ta càng chờ lâu thì nó càng đắt hơn.
+291d5d :: Cô ấy học cả tiếng Đức lẫn tiếng Tây Ban Nha.
+45f800 :: Hôm nay tôi không có thời gian nấu ăn.
+e426e0 :: Cô ấy làm việc nhiều để các con có thể học đại học.
+2a290a :: Tôi nghe tiếng chim hót.
+a7ce26 :: Anh ấy thừa nhận mình đã mắc lỗi đó.
+f64a07 :: Những bức thư đã được gửi đi hôm qua.
+0da3b5 :: Rác vẫn còn phải được mang ra ngoài.
+32a88c = Der Laden ist geöffnet. :: Cửa hàng đang mở cửa.
+439744 :: Người ta đã không trả lời tôi.
+bc5520 = Die Aufgabe ist zu schaffen. = Die Aufgabe kann geschafft werden. :: Bài này có thể làm được.
+07ec28 :: Chữ viết của anh ấy hầu như không đọc nổi.
+9b0d0c :: Ở đây không được hút thuốc.
+96e514 :: Ông/bà có thể đưa giúp tôi lọ muối được không?
+7b6cbb :: Đáng lẽ bạn nên đến sớm hơn!
+5dfa78 :: Anh ta làm như thể không quen tôi.
+1c0ced :: Suýt nữa thì chúng tôi lỡ tàu.
+5e8846 :: Anh ấy khẳng định là không biết gì về chuyện đó.
+ebf79f :: Hàng xóm nói rằng họ không nghe thấy gì.
+93d43e :: „Đến đây!“ → Cô ấy bảo tôi đến.
+53982f :: Tôi đặt quyển sách lên kệ.
+711607 :: Tôi mong đến cuối tuần tới.
+8d6ab0 :: Hầu hết mọi người ở đây nói tiếng Anh.
+1fa5ba :: Ông ấy mắc một căn bệnh nặng.
+d58c28 :: Tôi đã đợi bạn rất lâu.
+6af990 = frei → die Freiheit :: tự do → sự tự do
+b908b8 = unbezahlbar = kann man nicht bezahlen :: vô giá, không thể trả nổi
+34b1e7 :: thời gian làm việc
+679c01 = weil er krank war → wegen seiner Krankheit :: vì anh ấy bị ốm → do bệnh của anh ấy
+f3f9e0 = ankommen → die Ankunft :: đến nơi → sự đến nơi
+c2aa94 :: Khi đọc tôi cần kính.
+6ea46e :: Vì lý do này tôi phản đối.
+4f16a9 :: Điều ủng hộ cho việc đó là nó tốn ít tiền hơn.
+494a20 = Dagegen spricht, dass … :: Điểm bất lợi là … (điều phản bác lại là …)

@@ -84,6 +84,21 @@ def main():
                 topic['rel'] = [x.strip() for x in body.split(',')]
             else:
                 errors.append(f'{where}: unknown line {line[:40]}')
+    # sentence with the right answer (d) and its Vietnamese translation (v), shown after answering
+    tr = {}
+    for line in open(os.path.join(ROOT, 'content', 'uebersetzung', 'fragen.txt'), encoding='utf-8'):
+        if line.strip() and line[0] != '#':
+            left, v = line.strip().split(' :: ')
+            tr[left[:6]] = (left[9:], v)
+    for t in topics:
+        for q in t['q']:
+            if q['id'] not in tr:
+                errors.append(f"{t['id']}: no translation for {q['id']} {q['q']}"); continue
+            d, q['v'] = tr.pop(q['id'])
+            if not d and '___' not in q['q']: errors.append(f"{t['id']}: no German sentence for {q['id']}")
+            d = d or re.sub(r'\s*\([^)]*\)', '', q['q']).replace('___', '' if '(' in q['a'] else q['a'])
+            q['d'] = re.sub(r'\s+', ' ', re.sub(r'([.!?])[.!?]+$', r'\1', d)).strip()
+    if tr: errors.append(f'translations without question: {sorted(tr)}')
     ids = {t['id'] for t in topics}
     if len(ids) != len(topics): errors.append('duplicate topic id')
     qids = [t['id'] + q['id'] for t in topics for q in t['q']]

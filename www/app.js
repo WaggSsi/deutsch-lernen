@@ -1249,7 +1249,7 @@
   const TABS = [["Hôm nay", "dash", ["dashboard"]], ["Lernplan", "plan", ["lernplan"]], ["Ngữ pháp", "gram", ["grammatik"]], ["Từ vựng", "cards", ["karten", "lernen", "wortschatz"]], ["Luyện tập", "rep", ["wiederholen", "pruefung", "fehler"]]];
   const gui = { store, useStore, APP, Say, Star, Chips, Bar, rich, pct };
   const Grammatik = window.Grammatik(gui);
-  const Lernplan = window.Lernplan({ store, useStore, APP, Chips, Modal, Ic, pct, Quiz: Grammatik.Quiz, dueCount: () => APP.E.cards.filter((c) => isDue(store.P[c.id])).length });
+  const Lernplan = window.Lernplan({ store, useStore, APP, Chips, Modal, Ic, pct, Quiz: Grammatik.Quiz, Trans: Grammatik.Trans, dueCount: () => APP.E.cards.filter((c) => isDue(store.P[c.id])).length });
   gui.award = Lernplan.award;
   function App() {
     useStore();

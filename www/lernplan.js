@@ -75,7 +75,7 @@ window.LernplanCore = (function () {
 
 window.Lernplan = function (ui) {
   "use strict";
-  const { store, useStore, APP, Chips, Modal, Ic, Quiz, dueCount, pct } = ui, C = window.LernplanCore;
+  const { store, useStore, APP, Chips, Modal, Ic, Quiz, Trans, dueCount, pct } = ui, C = window.LernplanCore;
   const { useState, useEffect, useMemo } = React, h = React.createElement;
   // weekdays for 1 to 7 sessions a week, spread so that rest days lie between them
   const WEEK = [[1], [1, 4], [1, 3, 5], [1, 2, 4, 5], [1, 2, 3, 4, 5], [1, 2, 3, 4, 5, 6], [1, 2, 3, 4, 5, 6, 0]];
@@ -173,7 +173,8 @@ window.Lernplan = function (ui) {
       h("p", { className: "gq", lang: q.lang || "de" }, q.main.split("___").flatMap((x, k) => k ? [h("span", { key: k, className: "gap" }), x] : [x])),
       q.sub && h("p", { className: "muted" }, q.sub), q.ctx && h("p", { lang: "de" }, q.ctx.replace("___", "＿＿＿")), q.tr && h("p", { className: "muted" }, q.tr), c.f !== "m" && q.ask && h("p", { className: "muted" }, q.ask.join(" · ")),
       h("div", { className: "gopts" }, o.map((x) => h("button", { key: x, type: "button", disabled: pick !== null && x !== a && x !== pick, className: pick === null ? "" : x === a ? "right" : x === pick ? "false" : "", onClick: () => choose(x) }, c.f === "e" ? "-" + x : x))),
-      pick !== null && h("div", { className: "verdict " + (pick === a ? "yes" : "no"), role: "status" }, h("b", null, pick === a ? "Đúng" : "Chưa đúng"), c.u.ex && h("span", { lang: "de" }, c.u.ex)),
+      pick !== null && h("div", { className: "verdict " + (pick === a ? "yes" : "no"), role: "status" }, h("b", null, pick === a ? "Đúng" : "Chưa đúng")),
+      pick !== null && (c.u.ex && (c.u.exvi || c.u.exv) ? h(Trans, { de: c.u.ex, vi: c.u.exvi || c.u.exv }) : c.u.vi && h(Trans, { de: E.full(c.u), vi: c.u.vi, label: "Nghĩa của từ" })),
       pick !== null && h("button", { type: "button", className: "btn", onClick: () => { setPick(null); setI(i + 1); } }, i + 1 < Q.length ? "Câu tiếp" : "Xem kết quả"));
   }
   const End = ({ ok, n, again, done }) => { const w = C.worth(ok / n); return h("div", { className: "end gend" }, h("p", { className: "big" }, ok, "/", n, h("small", null, "câu đúng")), h("p", null, "Lần này được ", w, " cúp. ", w < 2 ? "Đúng từ 60% để được 2 cúp và hoàn thành phần này." : w < 3 ? "Đúng từ 90% để được 3 cúp." : "Bạn đạt số cúp cao nhất."), h("div", { className: "row" }, h("button", { type: "button", className: "btn" + (w > 1 ? " ghost" : ""), onClick: again }, "Làm lại"), h("button", { type: "button", className: "btn" + (w > 1 ? "" : " ghost"), onClick: done }, "Về buổi học"))); };

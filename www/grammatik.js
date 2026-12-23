@@ -47,6 +47,9 @@ window.Grammatik = function (ui) {
       h("em", null, t.lv.join(" "), s && h("small", null, s[0], "/", s[1], " câu đúng"))));
   };
 
+  // shown after an answer: the whole German sentence and its Vietnamese translation
+  const Trans = ({ de, vi, label = "Dịch câu" }) => de && vi ? h("div", { className: "trans" }, h("small", null, label), h("p", { lang: "de" }, de), h("p", { className: "tv" }, vi)) : null;
+
   function Quiz({ items, done, again, onEnd, end }) {
     const Q = useMemo(() => items.map((x) => ({ ...x, o: shuffle([x.q.a, ...x.q.w]) })), [items]);
     const [i, setI] = useState(0), [pick, setPick] = useState(null), [ok, setOk] = useState(0);
@@ -64,6 +67,7 @@ window.Grammatik = function (ui) {
       h("div", { className: "gopts" }, o.map((x) => h("button", { key: x, type: "button", lang: "de", disabled: pick !== null && x !== q.a && x !== pick,
         className: pick === null ? "" : x === q.a ? "right" : x === pick ? "false" : "", onClick: () => choose(x) }, x))),
       pick !== null && h("div", { className: "verdict " + (pick === q.a ? "yes" : "no"), role: "status" }, h("b", null, pick === q.a ? "Đúng" : "Chưa đúng"), h("span", null, q.y)),
+      pick !== null && h(Trans, { de: q.d, vi: q.v }),
       pick !== null && h("button", { type: "button", className: "btn", onClick: () => { setPick(null); setI(i + 1); } }, i + 1 < Q.length ? "Câu tiếp" : "Xem kết quả"));
   }
 
@@ -132,6 +136,7 @@ window.Grammatik = function (ui) {
 
   const Page = ({ go, focus }) => { const t = focus && byId(focus); return t ? h(Topic, { key: t.id, t, go }) : h(Home, { go }); };
   Page.Quiz = Quiz;
+  Page.Trans = Trans;
   Page.progress = () => [D().topics.filter(learned).length, D().topics.length];
   return Page;
 };
