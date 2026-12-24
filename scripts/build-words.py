@@ -1,4 +1,4 @@
-# Builds www/wortschatz.json from content/wortschatz: word forms (goethe.json), Vietnamese meanings (vi-*.txt) and the B2 list (b2.txt).
+# Builds www/wortschatz.json from content/wortschatz: word forms (goethe.json), Vietnamese meanings (vi-*.txt), the B2 list (b2.txt) and the topics (themen.txt).
 # Ids are kept in ids.json: a word never changes its id, so learning progress stays attached to it.
 import json, os, re
 root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
@@ -52,6 +52,18 @@ for l in rd('b2.txt').split('\n'):
         if key in G or key in first: continue
         if plain in G and '(' not in u['de']: continue
         first[key] = 1; add('2' + key, u)
+# topics (themen.txt): "#id;German;Vietnamese", then the words. Words in no topic go to a general set of their word class.
+names = {}
+for u in units + old: names.setdefault(u['de'], []).append(u)
+topics, used = [], set()
+for l in rd('themen.txt').split('\n'):
+    if l[0] == '#': i, de, v = l[1:].split(';'); topics.append({'id': i, 'de': de, 'vi': v, 'u': []}); continue
+    for w in l.split('|'):
+        assert w in names, 'themen.txt: ' + w
+        used.add(w); topics[-1]['u'] += [u['id'] for u in names[w] if u['id'] not in topics[-1]['u']]
+for i, de, v, k in [('nomen', 'Weitere Nomen', 'Danh từ thông dụng khác', 'noun'), ('verben', 'Weitere Verben', 'Động từ thông dụng khác', 'V'), ('adjektive', 'Weitere Adjektive', 'Tính từ thông dụng khác', 'A'), ('wendungen', 'Feste Wendungen', 'Cụm từ cố định', 'P')]:
+    topics.append({'id': i, 'de': de, 'vi': v, 'u': [u['id'] for u in units + old if (k == 'P' or u['de'] not in used) and ('A' if u['kind'] == 'adj' else u.get('c') or u['kind']) == k]})
+assert {x for t in topics for x in t['u']} == {u['id'] for u in units + old}
 json.dump(ids, open(idf, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
-json.dump({'units': units, 'known': known}, open(os.path.join(root, 'www', 'wortschatz.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-print(len(units), 'new units,', len(known), 'already in units.json')
+json.dump({'units': units, 'known': known, 'topics': topics}, open(os.path.join(root, 'www', 'wortschatz.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+print(len(topics), 'topics,', len(units), 'new units,', len(known), 'already in units.json')

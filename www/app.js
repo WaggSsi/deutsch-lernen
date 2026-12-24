@@ -930,31 +930,6 @@
           h("h2", null, "Từ vựng theo cấp độ"), h("ul", { className: "plist lv2" }, S.lv.map((x) => h("li", { key: x.l || "-" }, h("span", null, x.l || "Không ghi cấp độ"), h("em", null, x.a, " / ", x.n), h(Bar, { ...x }))))),
         h("div", null, h("h2", null, "Từ vựng theo nhóm"), h("ul", { className: "plist" }, S.dk.map((x) => h("li", { key: x.d.id }, h("button", { type: "button", onClick: () => go("karten", x.d.id) }, h("span", null, x.d.de, h("small", null, x.d.vi)), h("em", null, x.a, " / ", x.n), h(Bar, { ...x }))))), h("p", { className: "legend" }, h("i", null), " đã học ", h("b", null), " đã thuộc"))));
   }
-  function Decks({ go, start, focus }) {
-    useStore();
-    const E = APP.E;
-    const [open, setOpen] = useState(focus || null);
-    const [mode, setMode] = useState("mix");
-    const favs = E.units.filter((u) => store.fav[u.id] > 0);
-    const m = MODES.find((x) => x.id === mode);
-    const nCards = (U) => {
-      const s = new Set(U.map((u) => u.id));
-      return E.cards.filter((c) => s.has(c.u.id) && facOf(m)(c)).length;
-    };
-    useEffect(() => {
-      if (focus) {
-        const e = document.getElementById("deck-" + focus);
-        if (e) e.scrollIntoView({ block: "start" });
-      }
-    }, [focus]);
-    return /* @__PURE__ */ React.createElement("section", { className: "page" }, /* @__PURE__ */ React.createElement("h1", null, "Meine Karteikarten"), /* @__PURE__ */ React.createElement("p", { className: "lead" }, "Chọn chế độ, rồi bấm vào cả Deck hoặc một bộ nhỏ để học."), /* @__PURE__ */ React.createElement("div", { className: "fg" }, /* @__PURE__ */ React.createElement("label", null, "Chế độ"), /* @__PURE__ */ React.createElement(Chips, { multi: false, opts: [MIX, ...M8].filter((x) => x.id !== "exam").map((x) => [x.id, x.vi, x.de]), val: mode, set: setMode })), /* @__PURE__ */ React.createElement("div", { className: "decks" }, favs.length > 0 && /* @__PURE__ */ React.createElement("article", null, /* @__PURE__ */ React.createElement("header", null, /* @__PURE__ */ React.createElement("h2", null, "Favoriten", /* @__PURE__ */ React.createElement("small", null, "Từ yêu thích")), /* @__PURE__ */ React.createElement("span", null, favs.length, " đơn vị")), /* @__PURE__ */ React.createElement("div", { className: "row" }, /* @__PURE__ */ React.createElement("button", { type: "button", className: "btn", disabled: !nCards(favs), onClick: () => start({ mode, f: { ...F0, st: ["fav"] }, title: "Favoriten" }) }, "Học ", nCards(favs), " thẻ"))), E.DECKS.map((d) => {
-      const k = nCards(d.units), a = d.units.filter((u) => unitState(u) !== "new").length, b = d.units.filter((u) => unitState(u) === "known").length;
-      return /* @__PURE__ */ React.createElement("article", { key: d.id, id: "deck-" + d.id }, /* @__PURE__ */ React.createElement("header", null, /* @__PURE__ */ React.createElement("h2", null, d.id, " ", d.de, /* @__PURE__ */ React.createElement("small", null, d.vi)), /* @__PURE__ */ React.createElement("span", null, d.units.length, " đơn vị · ", d.src)), /* @__PURE__ */ React.createElement(Bar, { a, b, n: d.units.length }), /* @__PURE__ */ React.createElement("div", { className: "row" }, /* @__PURE__ */ React.createElement("button", { type: "button", className: "btn", disabled: !k, onClick: () => start({ mode, f: { ...F0, decks: [d.id] }, title: d.de }) }, k ? `Học Deck (${k} thẻ)` : "Không có thẻ cho chế độ này"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "btn ghost", "aria-expanded": open === d.id, onClick: () => setOpen(open === d.id ? null : d.id) }, d.subs.length, " bộ nhỏ"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "link", onClick: () => go("wortschatz", d.id) }, "Xem danh sách")), open === d.id && /* @__PURE__ */ React.createElement("ul", { className: "subs" }, d.subs.map((s) => {
-        const q = nCards(s.units);
-        return /* @__PURE__ */ React.createElement("li", { key: s.id }, /* @__PURE__ */ React.createElement("button", { type: "button", disabled: !q, onClick: () => start({ mode, f: { ...F0, decks: [d.id], subs: [s.id] }, title: s.de }) }, /* @__PURE__ */ React.createElement("span", { lang: "de" }, s.de), s.vi && /* @__PURE__ */ React.createElement("small", null, s.vi), /* @__PURE__ */ React.createElement("em", null, s.units.length, " đơn vị, ", q, " thẻ")));
-      })));
-    })));
-  }
   const STY = [["auto", "Theo chế độ"], ["flip", "Lật thẻ"], ["choice", "Trắc nghiệm"], ["type", "Gõ đáp án"]];
   function Learn({ start }) {
     useStore();
@@ -1057,6 +1032,8 @@
     })), cur.length > 0 && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "row" }, /* @__PURE__ */ React.createElement("button", { type: "button", className: "btn", onClick: () => start({ cards: cur.map((x) => x.c), title: "Fehler: " + (cat ? ERR[cat] : tab === "open" ? "cần sửa" : "đã sửa"), style: "flip", size: 50, review: true }) }, "Học lại ", Math.min(50, cur.length), " thẻ"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "btn ghost", onClick: () => start({ cards: cur.map((x) => x.c), title: "Fehler: " + (cat ? ERR[cat] : tab === "open" ? "cần sửa" : "đã sửa"), style: "type", size: 50, review: true }) }, "Học lại bằng cách gõ")), /* @__PURE__ */ React.createElement("ul", { className: "words" }, cur.slice(0, 80).map(({ c, r }) => /* @__PURE__ */ React.createElement("li", { key: c.id }, /* @__PURE__ */ React.createElement("button", { type: "button", onClick: () => show(c.u) }, /* @__PURE__ */ React.createElement("span", { className: "h", lang: "de" }, /* @__PURE__ */ React.createElement(Struct, { u: c.u })), /* @__PURE__ */ React.createElement("span", null, c.u.vi || c.u.exvi || c.u.tip || ""), /* @__PURE__ */ React.createElement("small", null, F[c.f].vi, " · sai ", r.w, ", đúng ", r.c, " · ", Object.entries(r.e || {}).map(([k, v]) => `${ERR[k].toLowerCase()} ${v}`).join(", "))))))));
   }
   const KIND = { word: "Từ vựng", verb: "Động từ + giới từ", refl: "Động từ phản thân", noun: "Danh từ", adj: "Tính từ", multi: "Nhiều giới từ", group: "Nhóm so sánh", combo: "Hai giới từ", decl: "Bảng chia đuôi", time: "Cụm thời gian", sent: "Câu luyện đuôi", contrast: "Đối chiếu", wclass: "Từ loại", fix: "Lỗi dễ sai", pron: "Đại từ phản thân" };
+  // one word in a list: meaning, status, sound and star
+  const Row = ({ u, show }) => /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("button", { type: "button", onClick: () => show(u) }, /* @__PURE__ */ React.createElement("span", { className: "h", lang: "de" }, /* @__PURE__ */ React.createElement(Struct, { u })), /* @__PURE__ */ React.createElement("span", null, u.vi || u.tip || u.exvi || (u.kind === "multi" ? u.refs.map((x) => APP.E.by[x].prep).join(", ") : u.kind === "fix" ? u.right : u.kind === "pron" ? u.ans : u.ck ? KN[u.ck] + ", " + GN[u.g] : "")), /* @__PURE__ */ React.createElement("small", null, KIND[u.kind], " · trang ", u.page || "–", u.lvl && !u.inh ? ` · ${u.lvl}${u.est ? "*" : ""}` : "", " · ", { new: "chưa học", learning: "đang học", known: "đã thuộc" }[unitState(u)])), /* @__PURE__ */ React.createElement(Say, { t: u.kind === "noun" ? u.art + " " + u.de : u.kind === "verb" ? u.de + " " + u.prep : u.de || u.ex }), /* @__PURE__ */ React.createElement(Star, { id: u.id }));
   function Words({ show, focus, start }) {
     useStore();
     const [tab, setTab] = useState("w");
@@ -1073,7 +1050,7 @@
       return U.map((u, i) => [u, best(u), i]).sort((x, y) => x[1] - y[1] || x[2] - y[2]).map((x) => x[0]);
     }, [f, store.ver]);
     useEffect(() => setLim(60), [f]);
-    return /* @__PURE__ */ React.createElement("section", { className: "page" }, /* @__PURE__ */ React.createElement("h1", null, "Wortschatz"), /* @__PURE__ */ React.createElement("div", { className: "tabs", role: "tablist" }, [["w", "Từ và cấu trúc"], ["g", "Ngữ pháp trong tài liệu"]].map(([k, l]) => /* @__PURE__ */ React.createElement("button", { key: k, role: "tab", "aria-selected": tab === k, type: "button", onClick: () => setTab(k) }, l))), tab === "g" ? /* @__PURE__ */ React.createElement(Grammar, null) : /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "sbox" }, /* @__PURE__ */ React.createElement("input", { id: "suche-w", type: "search", placeholder: "Tìm bằng tiếng Đức hoặc tiếng Việt, có dấu hay không dấu", "aria-label": "Tìm kiếm", value: f.q, onChange: (e) => setF({ ...f, q: e.target.value }) })), /* @__PURE__ */ React.createElement("details", { className: "fwrap" }, /* @__PURE__ */ React.createElement("summary", null, "Bộ lọc", active({ ...f, q: "" }) ? ` (${active({ ...f, q: "" })})` : ""), /* @__PURE__ */ React.createElement(Filters, { f, set: setF })), /* @__PURE__ */ React.createElement("p", { className: "muted" }, fmt(L.length), " đơn vị ", L.length > 0 && /* @__PURE__ */ React.createElement("button", { type: "button", className: "link", onClick: () => start({ mode: "devi", cards: ((S) => E.cards.filter((c) => S.has(c.u)))(new Set(L)), title: "Wortschatz", style: "flip", size: store.set.size }) }, "Học danh sách này")), /* @__PURE__ */ React.createElement("ul", { className: "words" }, L.slice(0, lim).map((u) => /* @__PURE__ */ React.createElement("li", { key: u.id }, /* @__PURE__ */ React.createElement("button", { type: "button", onClick: () => show(u) }, /* @__PURE__ */ React.createElement("span", { className: "h", lang: "de" }, /* @__PURE__ */ React.createElement(Struct, { u })), /* @__PURE__ */ React.createElement("span", null, u.vi || u.tip || u.exvi || (u.kind === "multi" ? u.refs.map((x) => E.by[x].prep).join(", ") : u.kind === "fix" ? u.right : u.kind === "pron" ? u.ans : u.ck ? KN[u.ck] + ", " + GN[u.g] : "")), /* @__PURE__ */ React.createElement("small", null, KIND[u.kind], " · trang ", u.page || "–", u.lvl && !u.inh ? ` · ${u.lvl}${u.est ? "*" : ""}` : "", " · ", { new: "chưa học", learning: "đang học", known: "đã thuộc" }[unitState(u)])), /* @__PURE__ */ React.createElement(Say, { t: u.kind === "noun" ? u.art + " " + u.de : u.kind === "verb" ? u.de + " " + u.prep : u.de || u.ex }), /* @__PURE__ */ React.createElement(Star, { id: u.id })))), L.length > lim && /* @__PURE__ */ React.createElement("button", { type: "button", className: "btn ghost", onClick: () => setLim(lim + 100) }, "Xem thêm (", fmt(L.length - lim), ")")));
+    return /* @__PURE__ */ React.createElement("section", { className: "page" }, /* @__PURE__ */ React.createElement("h1", null, "Wortschatz"), /* @__PURE__ */ React.createElement("div", { className: "tabs", role: "tablist" }, [["w", "Từ và cấu trúc"], ["g", "Ngữ pháp trong tài liệu"]].map(([k, l]) => /* @__PURE__ */ React.createElement("button", { key: k, role: "tab", "aria-selected": tab === k, type: "button", onClick: () => setTab(k) }, l))), tab === "g" ? /* @__PURE__ */ React.createElement(Grammar, null) : /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "sbox" }, /* @__PURE__ */ React.createElement("input", { id: "suche-w", type: "search", placeholder: "Tìm bằng tiếng Đức hoặc tiếng Việt, có dấu hay không dấu", "aria-label": "Tìm kiếm", value: f.q, onChange: (e) => setF({ ...f, q: e.target.value }) })), /* @__PURE__ */ React.createElement("details", { className: "fwrap" }, /* @__PURE__ */ React.createElement("summary", null, "Bộ lọc", active({ ...f, q: "" }) ? ` (${active({ ...f, q: "" })})` : ""), /* @__PURE__ */ React.createElement(Filters, { f, set: setF })), /* @__PURE__ */ React.createElement("p", { className: "muted" }, fmt(L.length), " đơn vị ", L.length > 0 && /* @__PURE__ */ React.createElement("button", { type: "button", className: "link", onClick: () => start({ mode: "devi", cards: ((S) => E.cards.filter((c) => S.has(c.u)))(new Set(L)), title: "Wortschatz", style: "flip", size: store.set.size }) }, "Học danh sách này")), /* @__PURE__ */ React.createElement("ul", { className: "words" }, L.slice(0, lim).map((u) => React.createElement(Row, { key: u.id, u, show }))), L.length > lim && /* @__PURE__ */ React.createElement("button", { type: "button", className: "btn ghost", onClick: () => setLim(lim + 100) }, "Xem thêm (", fmt(L.length - lim), ")")));
   }
   function Grammar() {
     const G = APP.G;
@@ -1251,6 +1228,7 @@
   const Grammatik = window.Grammatik(gui);
   const Lernplan = window.Lernplan({ store, useStore, APP, Chips, Modal, Ic, pct, Quiz: Grammatik.Quiz, Trans: Grammatik.Trans, Review: Grammatik.Review, dueCount: () => APP.E.cards.filter((c) => isDue(store.P[c.id])).length });
   gui.award = Lernplan.award;
+  const Karten = window.Karten({ store, useStore, APP, Chips, Bar, Row, MODES: [MIX, ...M8].filter((x) => x.id !== "exam"), facOf, unitState, SRS, fmt, pct });
   function App() {
     useStore();
     const at = () => {
@@ -1281,7 +1259,8 @@
       setArg(a);
       setSes(null);
       setPage(p);
-      if (location.hash.slice(1) !== p) history.replaceState(null, "", "#" + p);
+      const to = "#" + p + (a ? "/" + a : "");
+      if (location.hash !== to) history.replaceState(null, "", to);
     };
     const start = (o, extra) => {
       const m = MODES.find((x) => x.id === (o.mode || "devi"));
@@ -1299,7 +1278,7 @@
     };
     const due = APP.E.cards.filter((c) => isDue(store.P[c.id])).length;
     const group = TABS.find((x) => x[2].includes(page)) || ["", "", []];
-    const P = { dashboard: Dashboard, lernplan: Lernplan, karten: Decks, grammatik: Grammatik, lernen: Learn, wiederholen: Review, pruefung: Exam, fehler: Errors, wortschatz: Words, optionen: Settings }[page];
+    const P = { dashboard: Dashboard, lernplan: Lernplan, karten: Karten, grammatik: Grammatik, lernen: Learn, wiederholen: Review, pruefung: Exam, fehler: Errors, wortschatz: Words, optionen: Settings }[page];
     return /* @__PURE__ */ React.createElement("div", { className: "app" }, /* @__PURE__ */ React.createElement("nav", { className: "side", "aria-label": "Menü" }, React.createElement("p", { className: "logo", lang: "de" }, "Deutsch lernen"), NAV.map(([id, de, vi, ic, head]) => React.createElement(React.Fragment, { key: id }, head !== void 0 && React.createElement("p", { className: "navh" }, head), React.createElement("button", { type: "button", className: page === id && !ses ? "on" : "", "aria-current": page === id ? "page" : void 0, onClick: () => go(id) }, React.createElement(Ic, { n: ic }), React.createElement("span", null, de, React.createElement("small", null, vi)), id === "wiederholen" && due > 0 && React.createElement("em", null, due)))), /* @__PURE__ */ React.createElement("p", { className: "sync " + store.cloud }, store.cloud === "ok" ? "Đã lưu theo tài khoản" : store.cloud === "wait" ? "Đang kết nối…" : window.SYNC && store.cloud === "retry" ? "Chờ mạng để đồng bộ" : store.local ? "Lưu trong trình duyệt" : "Chưa lưu bền vững")), !ses && React.createElement("header", { className: "mbar" }, React.createElement("b", { lang: "de" }, "Deutsch lernen"), React.createElement("button", { type: "button", className: "ic", "aria-label": "Cài đặt", "aria-current": page === "optionen" ? "page" : void 0, onClick: () => go("optionen") }, React.createElement(Ic, { n: "set" }))), /* @__PURE__ */ React.createElement("main", { ref: main }, !ses && group[2].length > 1 && React.createElement("div", { className: "sub-nav", role: "group", "aria-label": group[0] }, group[2].map((id) => React.createElement("button", { type: "button", key: id, "aria-current": page === id ? "page" : void 0, onClick: () => go(id) }, NAV.find((x) => x[0] === id)[2]))), store.cloud === "none" && !store.local && /* @__PURE__ */ React.createElement("p", { className: "warn top" }, "Trang này không có nơi lưu bền vững. Tiến độ sẽ mất khi đóng trang; hãy xuất JSON ở Einstellungen."), ses ? /* @__PURE__ */ React.createElement(Session, { key: ses.key, title: ses.title, queue: ses.q, style: ses.style, home: ses.o.from ? "Về buổi học" : null, done: () => {
       go(ses.o.from || "dashboard", ses.o.arg || null);
       if (ses.o.arg) history.replaceState(null, "", "#" + ses.o.from + "/" + ses.o.arg);
@@ -1326,6 +1305,7 @@
         return r.json();
       }));
       APP.E = Eng.Engine(Eng.withWords(u, w));
+      APP.T = w.topics.map((t) => ({ ...t, u: t.u.map((id) => APP.E.by[id]) }));
       APP.G = g;
       APP.L = l;
       await (window.NATIVE_READY || Promise.resolve());
