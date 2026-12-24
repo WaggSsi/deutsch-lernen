@@ -7,7 +7,7 @@
      gq:<topic>:<question> last answer right (+) or wrong (-) */
 window.Grammatik = function (ui) {
   "use strict";
-  const { store, useStore, APP, Say, Star, Chips, Bar, rich, pct } = ui;
+  const { Pic, store, useStore, APP, Say, Star, Chips, Bar, rich, pct } = ui;
   const { useState, useEffect, useMemo } = React, h = React.createElement;
   const LEVELS = ["A1", "A2", "B1", "B2"], KASUS = { N: "kN", A: "kA", D: "kD", G: "kG" }, GENUS = { m: "der", f: "die", n: "das" };
   const D = () => APP.L, byId = (id) => D().topics.find((t) => t.id === id);
@@ -48,7 +48,7 @@ window.Grammatik = function (ui) {
   };
 
   // shown after an answer: the whole German sentence and its Vietnamese translation
-  const Trans = ({ de, vi, label = "Dịch câu" }) => de && vi ? h("div", { className: "trans" }, h("small", null, label), h("p", { lang: "de" }, de), h("p", { className: "tv" }, vi)) : null;
+  const Trans = ({ de, vi, pic, label = "Dịch câu" }) => de && vi ? h("div", { className: "trans" }, pic && h(Pic, { id: pic }), h("small", null, label), h("p", { lang: "de" }, de), h("p", { className: "tv" }, vi)) : null;
 
   const Review = ({ rows }) => h("section", { className: "review" }, h("h2", null, "Xem lại đáp án"), h("ol", null, rows.map((r, i) => {
     const ok = r.pick === r.a;

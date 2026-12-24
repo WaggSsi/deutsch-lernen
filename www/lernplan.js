@@ -186,7 +186,7 @@ window.Lernplan = function (ui) {
     const [i, setI] = useState(0), [pick, setPick] = useState(null), [ok, setOk] = useState(0), [log, setLog] = useState([]);
     const gap = (q) => q.main.split("___").flatMap((x, k) => k ? [h("span", { key: k, className: "gap" }), x] : [x]);
     const show = (c, x) => c.f === "e" ? "-" + x : x;
-    const tr = (u) => u.ex && (u.exvi || u.exv) ? { de: u.ex, vi: u.exvi || u.exv } : { de: E.full(u), vi: u.vi, label: "Nghĩa của từ" };
+    const tr = (u) => u.ex && (u.exvi || u.exv) ? { de: u.ex, vi: u.exvi || u.exv, pic: u.id } : { de: E.full(u), vi: u.vi, label: "Nghĩa của từ", pic: u.id };
     useEffect(() => { if (Q.length && i === Q.length) onEnd(ok / Q.length); }, [i]);
     if (!Q.length) return h("p", { className: "warn" }, "Phần này không có câu trắc nghiệm.");
     if (i >= Q.length) return h(React.Fragment, null, h(End, { ok, n: Q.length, again, done }), h(Review, { rows: log.map(({ c, p }) => { const q = E.cue(c); return { q: gap(q), ql: q.lang, pick: show(c, p), a: show(c, E.answer(c)), note: [Eng.F[c.f].vi, q.sub].filter(Boolean).join(" · "), tr: tr(c.u) }; }) }));
