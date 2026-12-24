@@ -11,6 +11,7 @@ Text format, one item per line:
   ! wrong :: right :: why                  typical mistake
   ? question :: right :: wrong :: ... :: why
   ~ id, id                                 related topics
+More questions per topic, with their translation in the same line, are in content/uebungen/*.txt.
 Inline: **bold**, {N:..} {A:..} {D:..} {G:..} Kasus colour, {m:..} {f:..} {n:..} gender colour.
 """
 import glob, hashlib, json, os, re
@@ -84,6 +85,27 @@ def main():
                 topic['rel'] = [x.strip() for x in body.split(',')]
             else:
                 errors.append(f'{where}: unknown line {line[:40]}')
+    # further practice questions: question :: right :: wrong :: ... :: why || Vietnamese [|| full German sentence]
+    extra = {}
+    for path in sorted(glob.glob(os.path.join(ROOT, 'content', 'uebungen', '*.txt'))):
+        topic = None
+        for no, line in enumerate(open(path, encoding='utf-8'), 1):
+            line = line.strip()
+            where = f'{os.path.basename(path)}:{no}'
+            if not line or line[0] == '#':
+                continue
+            if line[0] == '@':
+                topic = next((t for t in topics if t['id'] == line[2:]), None)
+                if not topic: raise SystemExit(f'{where}: unknown topic')
+                continue
+            parts = [x.strip() for x in line.split(' || ')]
+            f = [x.strip() for x in parts[0].split(' :: ')]
+            if len(parts) not in (2, 3) or len(f) < 5 or len(set(f[1:-1])) != len(f) - 2:
+                errors.append(f'{where}: question')
+                continue
+            q = {'id': hashlib.sha1(f[0].encode()).hexdigest()[:6], 'q': f[0], 'a': f[1], 'w': f[2:-1], 'y': f[-1]}
+            topic['q'].append(q)
+            extra[topic['id'] + q['id']] = (parts[2] if len(parts) == 3 else '', parts[1])
     # sentence with the right answer (d) and its Vietnamese translation (v), shown after answering
     tr = {}
     for line in open(os.path.join(ROOT, 'content', 'uebersetzung', 'fragen.txt'), encoding='utf-8'):
@@ -92,9 +114,10 @@ def main():
             tr[left[:6]] = (left[9:], v)
     for t in topics:
         for q in t['q']:
-            if q['id'] not in tr:
+            own = extra.get(t['id'] + q['id'])
+            if not own and q['id'] not in tr:
                 errors.append(f"{t['id']}: no translation for {q['id']} {q['q']}"); continue
-            d, q['v'] = tr.pop(q['id'])
+            d, q['v'] = own or tr.pop(q['id'])
             if not d and '___' not in q['q']: errors.append(f"{t['id']}: no German sentence for {q['id']}")
             d = d or re.sub(r'\s*\([^)]*\)', '', q['q']).replace('___', '' if '(' in q['a'] else q['a'])
             q['d'] = re.sub(r'\s+', ' ', re.sub(r'([.!?])[.!?]+$', r'\1', d)).strip()
@@ -109,7 +132,7 @@ def main():
         for n in t['src']:
             lessons[n - 1]['to'].append(t['id'])
             if lessons[n - 1]['lv'] not in t['lv']: errors.append(f"{t['id']}: level of lesson {n} missing")
-        if not (t['core'] and t['ex'] and t['err'] and len(t['q']) >= 3 and t['rel']): errors.append(f"{t['id']}: incomplete")
+        if not (t['core'] and t['ex'] and t['err'] and len(t['q']) >= 10 and t['rel']): errors.append(f"{t['id']}: incomplete")
     errors += [f"lesson {x['n']} has no topic" for x in lessons if not x['to']]
     if errors:
         raise SystemExit('\n'.join(errors))

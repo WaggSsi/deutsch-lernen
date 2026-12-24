@@ -1,0 +1,170 @@
+@ fragen
+___ heißt du? :: Wie :: Was :: Wer :: Hỏi tên: Wie heißt du? || Bạn tên là gì?
+___ kommst du? – Aus Vietnam. :: Woher :: Wohin :: Wo :: Hỏi xuất xứ (aus …): woher. || Bạn đến từ đâu? – Từ Việt Nam.
+___ du heute Abend Zeit? :: Hast :: Du hast :: Haben :: Câu hỏi có/không: động từ đứng đầu, chia theo du. || Tối nay bạn có thời gian không?
+___ besuchst du am Wochenende? – Meine Tante. :: Wen :: Wer :: Wem :: Hỏi người ở Akkusativ: wen. || Cuối tuần bạn thăm ai? – Thăm dì tôi.
+___ kostet das Brot? :: Wie viel :: Wie viele :: Wie lange :: Hỏi giá: wie viel. wie viele đi với danh từ số nhiều. || Bánh mì giá bao nhiêu?
+___ dauert der Film? – Zwei Stunden. :: Wie lange :: Wann :: Wie oft :: Hỏi khoảng thời gian: wie lange. || Phim dài bao lâu? – Hai tiếng.
+Welche Frage ist richtig? :: Wann beginnt der Kurs? :: Wann der Kurs beginnt? :: Beginnt wann der Kurs? :: Từ hỏi ở vị trí 1, động từ ở vị trí 2. || Khi nào khoá học bắt đầu? || Wann beginnt der Kurs?
+@ negation
+Ich habe ___ Auto. (das) :: kein :: nicht :: keinen :: Có ein thì phủ định bằng kein; das Auto: kein. || Tôi không có ô tô.
+Er kommt heute ___. :: nicht :: kein :: nichts :: Phủ định cả câu, động từ: nicht. || Hôm nay anh ấy không đến.
+Das Zimmer ist ___ groß. :: nicht :: kein :: keine :: nicht đứng trước tính từ. || Căn phòng không rộng.
+Wir haben ___ Kinder. :: keine :: nicht :: kein :: Danh từ số nhiều không quán từ: keine. || Chúng tôi không có con.
+Früher habe ich geraucht. Jetzt rauche ich ___. :: nicht mehr :: noch nicht :: kein mehr :: Trước có, giờ không còn: nicht mehr. || Trước đây tôi hút thuốc. Bây giờ tôi không hút nữa.
+Der Kühlschrank ist leer. Es ist ___ drin. (không có gì) :: nichts :: nicht :: niemand :: nichts = không có gì; niemand = không có ai. || Tủ lạnh trống. Không có gì trong đó.
+Ich kenne hier ___. (không ai) :: niemanden :: nichts :: niemand nicht :: niemand ở Akkusativ: niemanden. || Tôi không quen ai ở đây.
+@ wortstellung
+Heute Abend ___ zu Hause. :: bleiben wir :: wir bleiben :: wir zu bleiben :: Trạng ngữ ở vị trí 1 thì động từ ở vị trí 2, chủ ngữ theo sau. || Tối nay chúng tôi ở nhà.
+Ich schenke ___. :: es meinem Bruder :: meinem Bruder es :: meinen Bruder es :: Đại từ đứng trước danh từ. || Tôi tặng nó cho em trai tôi.
+Er ist gestern ___ gefahren. :: mit dem Bus nach Hause :: nach Hause mit dem Bus :: Hause mit dem Bus nach :: Cách thức đứng trước nơi chốn (te-ka-mo-lo). || Hôm qua anh ấy đi xe buýt về nhà.
+Welcher Satz ist richtig? (Modalverb) :: Sie will morgen ihre Eltern besuchen. :: Sie will besuchen morgen ihre Eltern. :: Sie morgen will ihre Eltern besuchen. :: Modalverb ở vị trí 2, nguyên mẫu ở cuối câu. || Ngày mai cô ấy muốn thăm bố mẹ. || Sie will morgen ihre Eltern besuchen.
+Weil es regnet, ___ zu Hause. :: bleibe ich :: ich bleibe :: ich zu bleiben :: Mệnh đề phụ chiếm vị trí 1, động từ câu chính theo ngay sau dấu phẩy. || Vì trời mưa nên tôi ở nhà.
+Ich weiß nicht, wann der Zug ___. :: ankommt :: kommt an :: an kommt :: Trong mệnh đề phụ động từ đứng cuối, viết liền. || Tôi không biết khi nào tàu đến.
+Welcher Satz ist richtig? (Perfekt) :: Wir haben gestern lange gearbeitet. :: Wir haben gearbeitet gestern lange. :: Wir gestern haben lange gearbeitet. :: haben ở vị trí 2, Partizip II ở cuối câu. || Hôm qua chúng tôi đã làm việc lâu. || Wir haben gestern lange gearbeitet.
+@ konjunktionen
+Ich bleibe zu Hause, ___ ich bin krank. :: denn :: weil :: deshalb :: denn ở vị trí 0: sau đó là chủ ngữ + động từ. weil đẩy động từ xuống cuối. || Tôi ở nhà vì tôi bị ốm.
+Möchtest du Tee ___ Kaffee? :: oder :: aber :: denn :: Lựa chọn: oder. || Bạn muốn uống trà hay cà phê?
+Sie ist krank, deshalb ___ nicht. :: kommt sie :: sie kommt :: sie kommen :: deshalb chiếm vị trí 1 nên động từ đứng ngay sau. || Cô ấy bị ốm nên không đến.
+Er ist klein, ___ sehr stark. :: aber :: sondern :: denn :: aber nêu sự đối lập. sondern chỉ đứng sau phủ định. || Anh ấy nhỏ người nhưng rất khoẻ.
+Ich glaube, ___ er recht hat. :: dass :: das :: denn :: dass mở đầu mệnh đề phụ, viết với ss. || Tôi nghĩ rằng anh ấy đúng.
+Zuerst essen wir, dann ___ spazieren. :: gehen wir :: wir gehen :: wir gegangen :: dann chiếm vị trí 1, động từ đứng ngay sau. || Đầu tiên chúng tôi ăn, sau đó chúng tôi đi dạo.
+Welches Wort schickt das Verb ans Satzende? :: weil :: denn :: deshalb :: weil mở đầu mệnh đề phụ; denn ở vị trí 0; deshalb ở vị trí 1. || „weil“ đẩy động từ xuống cuối câu. || „weil“ schickt das Verb ans Satzende.
+@ nebensaetze
+Ich bleibe im Bett, ___ ich Fieber habe. :: weil :: denn :: deshalb :: Động từ habe ở cuối nên phải là weil. || Tôi nằm trên giường vì tôi bị sốt.
+Sie sagt, dass sie morgen keine Zeit ___. :: hat :: haben :: zu haben :: Động từ chia đứng cuối, theo chủ ngữ sie: hat. || Cô ấy nói ngày mai cô ấy không có thời gian.
+Wenn du Hunger hast, ___ etwas. :: koche ich :: ich koche :: ich kochen :: Mệnh đề phụ đứng trước: câu chính bắt đầu bằng động từ. || Nếu bạn đói, tôi sẽ nấu gì đó.
+___ er wenig Geld hat, kauft er ein teures Auto. (mặc dù) :: Obwohl :: Weil :: Trotzdem :: obwohl + mệnh đề phụ = mặc dù. || Mặc dù có ít tiền, anh ấy vẫn mua ô tô đắt.
+Kannst du mir sagen, wo der Bahnhof ___? :: ist :: liegen :: sein :: Câu hỏi gián tiếp: động từ chia đứng cuối. || Bạn nói cho tôi biết nhà ga ở đâu được không?
+Ich warte, ___ der Regen aufhört. (cho đến khi) :: bis :: seit :: ob :: bis = cho đến khi. || Tôi đợi cho đến khi tạnh mưa.
+Er fragt, ob ich ihm helfen ___. :: kann :: können :: zu können :: Modalverb chia đứng cuối cùng, sau nguyên mẫu. || Anh ấy hỏi tôi có thể giúp anh ấy không.
+@ temporal-kausal
+___ ich zehn Jahre alt war, zogen wir um. :: Als :: Wenn :: Wann :: Một giai đoạn, một lần trong quá khứ: als. || Khi tôi mười tuổi, chúng tôi chuyển nhà.
+Ruf mich bitte an, ___ du zu Hause bist. :: wenn :: als :: wann :: Hiện tại hoặc tương lai: wenn. || Khi nào về đến nhà thì gọi cho tôi nhé.
+___ sie in Köln wohnt, geht es ihr besser. (từ khi) :: Seit :: Bis :: Bevor :: seit(dem) = từ khi, kéo dài đến giờ. || Từ khi sống ở Köln, cô ấy thấy khoẻ hơn.
+Wasch dir die Hände, ___ du isst! :: bevor :: nachdem :: seitdem :: bevor = trước khi. || Rửa tay trước khi ăn!
+Nachdem er gegessen ___, legte er sich hin. :: hatte :: hat :: war :: Câu chính ở Präteritum thì nachdem đi với Plusquamperfekt. || Sau khi ăn xong, anh ấy nằm nghỉ.
+Es war glatt. ___ fuhr er langsam. :: Deshalb :: Weil :: Denn :: deshalb nêu kết quả, động từ đứng ngay sau. || Đường trơn. Vì vậy anh ấy lái chậm.
+___ Freude sprang sie in die Luft. :: Vor :: Von :: Durch :: Cảm xúc gây phản ứng tức thời: vor + danh từ không quán từ. || Cô ấy nhảy cẫng lên vì vui sướng.
+@ konditional
+Wenn es morgen ___, bleiben wir zu Hause. (có thể xảy ra) :: regnet :: regnete :: geregnet hätte :: Điều kiện có thể xảy ra: Indikativ Präsens. || Nếu ngày mai trời mưa, chúng tôi sẽ ở nhà.
+Wenn ich mehr Zeit ___, würde ich öfter Sport treiben. :: hätte :: habe :: würde :: Không có thật ở hiện tại: Konjunktiv II hätte. || Nếu có nhiều thời gian hơn, tôi sẽ tập thể thao thường xuyên hơn.
+Wenn du mich gefragt ___, hätte ich dir geholfen. :: hättest :: hast :: wärst :: Không có thật trong quá khứ: hätte + Partizip II. || Nếu bạn đã hỏi tôi thì tôi đã giúp bạn rồi.
+___ es Probleme gibt, rufen Sie mich an. :: Falls :: Ob :: Sollte :: falls = trong trường hợp, đứng đầu mệnh đề phụ. || Nếu có vấn đề, xin hãy gọi cho tôi.
+___ ich reich, würde ich um die Welt reisen. :: Wäre :: Wenn wäre :: Bin :: Bỏ wenn thì động từ đứng đầu: Wäre ich … || Nếu tôi giàu, tôi sẽ đi vòng quanh thế giới.
+Beeil dich, ___ verpassen wir den Zug! :: sonst :: falls :: wenn :: sonst = nếu không thì, động từ đứng ngay sau. || Nhanh lên, nếu không chúng ta lỡ tàu!
+Bei ___ findet das Fest drinnen statt. (= Wenn es regnet) :: Regen :: Regnen es :: regnet :: bei + danh từ có thể thay cho câu với wenn. || Nếu trời mưa, buổi lễ được tổ chức trong nhà.
+@ konzessiv
+Es war kalt, ___ ging er ohne Jacke hinaus. :: trotzdem :: obwohl :: deshalb :: Động từ ging đứng ngay sau nên phải là trotzdem. || Trời lạnh, vậy mà anh ấy vẫn ra ngoài không mặc áo khoác.
+Er geht zur Arbeit, ___ er krank ist. :: obwohl :: trotzdem :: trotz :: Động từ ở cuối: obwohl. || Anh ấy đi làm mặc dù đang ốm.
+Trotz des ___ gingen wir spazieren. (der Regen) :: Regens :: Regen :: Regnen :: trotz + Genitiv: des Regens. || Mặc dù trời mưa, chúng tôi vẫn đi dạo.
+Das Hotel war ___ teuer, aber nicht gut. :: zwar :: obwohl :: trotzdem :: zwar … aber: tuy … nhưng. || Khách sạn tuy đắt nhưng không tốt.
+Obwohl sie wenig geschlafen hatte, ___ gut gelaunt. :: war sie :: sie war :: trotzdem sie war :: Mệnh đề phụ đứng trước, câu chính bắt đầu bằng động từ. || Mặc dù ngủ ít, cô ấy vẫn vui vẻ.
+Die Aufgabe war schwer. ___ haben wir sie gelöst. :: Dennoch :: Obwohl :: Trotz :: dennoch = trotzdem, ở vị trí 1. || Bài tập khó. Tuy vậy chúng tôi vẫn giải được.
+„Trotz seiner Angst sprang er.“ bedeutet: :: Obwohl er Angst hatte, sprang er. :: Weil er Angst hatte, sprang er. :: Er hatte Angst, deshalb sprang er. :: trotz + danh từ = obwohl + mệnh đề phụ. || Mặc dù sợ, anh ấy vẫn nhảy. || Obwohl er Angst hatte, sprang er.
+@ konsekutiv
+Es regnete stark, ___ wir nass wurden. :: sodass :: deshalb :: so :: Động từ wurden ở cuối: sodass. || Trời mưa to khiến chúng tôi bị ướt.
+Er sprach so leise, ___ niemand ihn verstand. :: dass :: sodass :: damit :: so + tính từ …, dass. || Anh ấy nói nhỏ đến mức không ai hiểu.
+Der Bus kam nicht, ___ gingen wir zu Fuß. :: also :: sodass :: dass :: Động từ gingen đứng ngay sau: also ở vị trí 1. || Xe buýt không đến nên chúng tôi đi bộ.
+Sie hatte ___ Hunger, dass sie zwei Pizzen aß. (der Hunger) :: solchen :: solche :: so :: Trước danh từ dùng solch-; Akkusativ giống đực: solchen. || Cô ấy đói đến mức ăn hai chiếc pizza.
+Der Koffer ist ___ schwer, um ihn allein zu tragen. :: zu :: so :: sehr :: zu + tính từ, um … zu: quá … để có thể. || Va li quá nặng để mang một mình.
+Er hat die Frist verpasst. ___ bekommt er kein Geld. :: Folglich :: Sodass :: Weil :: folglich = do đó, ở vị trí 1, động từ theo sau. || Anh ấy đã lỡ hạn. Do đó anh ấy không nhận được tiền.
+Der Lärm war so laut, dass ich nicht ___. :: schlafen konnte :: konnte schlafen :: zu schlafen konnte :: Mệnh đề phụ với dass: động từ chia đứng cuối. || Tiếng ồn lớn đến mức tôi không ngủ được.
+@ modalsaetze
+Man lernt eine Sprache, ___ man viel spricht. (bằng cách) :: indem :: ohne dass :: damit :: indem nêu phương tiện, cách thức. || Người ta học một ngôn ngữ bằng cách nói nhiều.
+Er ging weg, ohne sich ___. :: zu verabschieden :: verabschieden :: verabschiedet :: ohne … zu + nguyên mẫu. || Anh ấy bỏ đi mà không chào tạm biệt.
+Sie nahm mein Rad, ohne ___ ich es bemerkte. :: dass :: zu :: ob :: Hai chủ ngữ khác nhau: ohne dass. || Cô ấy lấy xe đạp của tôi mà tôi không nhận ra.
+Es sieht aus, als ___ es gleich regnen. :: würde :: ob würde :: wird :: als + động từ ở Konjunktiv II đứng ngay sau. || Trông như thể trời sắp mưa.
+___ das Fenster zu öffnen, schaltete er die Klimaanlage ein. (thay vì) :: Anstatt :: Indem :: Ohne dass :: (an)statt … zu = thay vì. || Thay vì mở cửa sổ, anh ấy bật điều hoà.
+___ Üben wird man besser. (= indem man übt) :: Durch :: Ohne :: Trotz :: durch + danh từ hoá = indem. || Nhờ luyện tập, người ta giỏi lên.
+Er spricht, als ob er alles ___. (không đúng thật) :: wüsste :: wissen :: gewusst :: als ob + Konjunktiv II: wüsste. || Anh ấy nói như thể biết hết mọi thứ.
+@ subjekt-objekt
+Ich hoffe, ___ du bald gesund wirst. :: dass :: ob :: das :: hoffen, dass: hy vọng rằng. || Tôi hy vọng bạn sớm khoẻ lại.
+Weißt du, ___ er wohnt? (ở đâu) :: wo :: dass :: ob :: Câu hỏi có từ hỏi giữ nguyên từ hỏi. || Bạn có biết anh ấy sống ở đâu không?
+Es ist wichtig, ___ man genug trinkt. :: dass :: damit :: was :: Es ist wichtig, dass …: mệnh đề chủ ngữ. || Điều quan trọng là uống đủ nước.
+Ich bin nicht sicher, ___ ich morgen kommen kann. :: ob :: als :: wenn :: Chưa chắc có hay không: ob. || Tôi không chắc ngày mai có đến được không.
+Es freut mich, Sie ___. :: kennenzulernen :: kennenlernen :: kennengelernt :: Mệnh đề nguyên mẫu làm chủ ngữ cần zu, đứng giữa động từ tách. || Rất vui được làm quen với ông/bà.
+Mir ist egal, ___ du darüber denkst. :: was :: dass :: ob :: was là tân ngữ của denken trong mệnh đề phụ. || Bạn nghĩ gì về chuyện đó tôi không quan tâm.
+Ich verlasse mich ___, dass du mir hilfst. :: darauf :: daran :: darüber :: sich verlassen auf → darauf, dass … || Tôi tin tưởng là bạn sẽ giúp tôi.
+@ relativsaetze
+Der Mann, ___ dort steht, ist mein Onkel. :: der :: den :: dem :: Chủ ngữ của mệnh đề quan hệ, giống đực: der. || Người đàn ông đứng đằng kia là chú tôi.
+Das Buch, ___ ich lese, ist spannend. :: das :: was :: dem :: das Buch → das, tân ngữ của lesen. || Quyển sách tôi đang đọc rất hấp dẫn.
+Der Kuchen, ___ du gebacken hast, schmeckt toll. :: den :: der :: dem :: Tân ngữ Akkusativ giống đực: den. || Cái bánh bạn nướng ngon tuyệt.
+Die Freundin, mit ___ ich reise, heißt Lena. :: der :: die :: deren :: mit + Dativ giống cái: der. || Cô bạn mà tôi đi du lịch cùng tên là Lena.
+Die Stadt, ___ ich geboren bin, liegt am Meer. (= in der) :: wo :: die :: wohin :: Nơi chốn: wo hoặc in der. || Thành phố nơi tôi sinh ra nằm bên bờ biển.
+Der Junge, ___ Vater Arzt ist, geht in meine Klasse. :: dessen :: deren :: dem :: Sở hữu, người đi trước giống đực: dessen. || Cậu bé có bố là bác sĩ học cùng lớp với tôi.
+@ doppelkonnektoren
+Entweder gehen wir ins Kino ___ wir bleiben zu Hause. :: oder :: und :: noch :: entweder … oder: hoặc … hoặc. || Hoặc là chúng ta đi xem phim, hoặc là ở nhà.
+Er trinkt weder Bier ___ Wein. :: noch :: oder :: und :: weder … noch: không … cũng không. || Anh ấy không uống bia cũng không uống rượu vang.
+Sie ist nicht nur klug, ___ auch fleißig. :: sondern :: aber :: und :: nicht nur … sondern auch: không chỉ … mà còn. || Cô ấy không chỉ thông minh mà còn chăm chỉ.
+___ mehr du übst, desto besser wirst du. :: Je :: Desto :: So :: je + so sánh hơn …, desto + so sánh hơn. || Bạn càng luyện tập nhiều thì càng giỏi.
+Einerseits möchte ich reisen, ___ habe ich kein Geld. :: andererseits :: einerseits :: sowohl :: einerseits … andererseits: một mặt … mặt khác. || Một mặt tôi muốn đi du lịch, mặt khác tôi lại không có tiền.
+Wir haben ___ einen Hund als auch eine Katze. :: sowohl :: weder :: entweder :: sowohl … als auch: cả … lẫn. || Chúng tôi có cả chó lẫn mèo.
+Er hat ___ angerufen noch geschrieben. :: weder :: nicht nur :: entweder :: Có noch ở vế sau nên vế trước là weder. || Anh ấy không gọi điện cũng không viết thư.
+@ infinitiv-zu
+Ich habe vergessen, die Tür ___. (abschließen) :: abzuschließen :: zu abschließen :: abschließen :: Động từ tách: zu đứng giữa tiền tố và gốc. || Tôi đã quên khoá cửa.
+Er lernt Deutsch, ___ in Berlin zu arbeiten. :: um :: damit :: für :: Cùng chủ ngữ, mục đích: um … zu. || Anh ấy học tiếng Đức để làm việc ở Berlin.
+Wir gehen heute ___. (schwimmen) :: schwimmen :: zu schwimmen :: um schwimmen :: Sau gehen không có zu. || Hôm nay chúng tôi đi bơi.
+Es ist verboten, hier ___. (rauchen) :: zu rauchen :: rauchen :: rauchen zu :: Es ist verboten, … zu + nguyên mẫu. || Ở đây cấm hút thuốc.
+Kannst du mir bitte ___? (helfen) :: helfen :: zu helfen :: geholfen :: Sau Modalverb không có zu. || Bạn giúp tôi được không?
+Sie hofft, bald eine Wohnung ___. (finden) :: zu finden :: finden :: um zu finden :: hoffen + zu + nguyên mẫu; um chỉ dùng cho mục đích. || Cô ấy hy vọng sớm tìm được căn hộ.
+@ passiv
+Hier ___ ein neues Haus gebaut. (Präsens) :: wird :: ist worden :: werden :: Bị động Präsens: wird + Partizip II; chủ ngữ số ít. || Ở đây một ngôi nhà mới đang được xây.
+Der Brief ist gestern geschrieben ___. :: worden :: geworden :: wurde :: Bị động Perfekt: ist … worden, không có ge-. || Bức thư đã được viết hôm qua.
+Das Buch wurde ___ einem jungen Autor geschrieben. :: von :: durch :: aus :: Người thực hiện: von + Dativ. || Quyển sách được viết bởi một tác giả trẻ.
+Das Auto muss repariert ___. :: werden :: worden :: sein worden :: Bị động với Modalverb: Partizip II + werden. || Ô tô phải được sửa.
+Aktiv: „Man öffnet die Tür.“ Passiv: :: Die Tür wird geöffnet. :: Die Tür hat geöffnet. :: Die Tür wird öffnen. :: Tân ngữ thành chủ ngữ, werden + Partizip II. || Cánh cửa được mở ra. || Die Tür wird geöffnet.
+Die Kinder ___ um zwölf Uhr abgeholt. :: werden :: wird :: worden :: Chủ ngữ số nhiều: werden. || Bọn trẻ được đón lúc mười hai giờ.
+@ passiv-ersatz
+In Österreich ___ Deutsch. (người ta nói) :: spricht man :: sprechen man :: man spricht :: man đi với động từ số ít, động từ ở vị trí 2. || Ở Áo người ta nói tiếng Đức.
+Das Fenster ___ nicht öffnen. (không mở được) :: lässt sich :: lässt :: ist sich :: sich lassen + nguyên mẫu = có thể được. || Cửa sổ không mở được.
+Diese Regeln sind unbedingt ___. (beachten) :: zu beachten :: beachten :: beachtet zu :: sein + zu + nguyên mẫu = phải được. || Những quy tắc này nhất định phải được tuân thủ.
+Das Wasser ist ___. (trinken, có thể uống) :: trinkbar :: getrunken :: trinkend :: -bar = có thể được làm. || Nước này uống được.
+„Das lässt sich leicht erklären“ bedeutet: :: Das kann leicht erklärt werden. :: Das muss leicht erklärt werden. :: Das wurde leicht erklärt. :: sich lassen = können + bị động. || Điều đó có thể giải thích dễ dàng. || Das kann leicht erklärt werden.
+„Man muss den Antrag heute abgeben.“ = Der Antrag ___ heute abzugeben. :: ist :: hat :: wird :: Nghĩa bị động: sein + zu. haben + zu mang nghĩa chủ động. || Đơn phải được nộp hôm nay. || Der Antrag ist heute abzugeben.
+Der Text ist schwer ___. (verstehen) :: verständlich :: verstehend :: verstanden zu :: Tính từ đuôi -lich cũng có thể mang nghĩa bị động: hiểu được. || Bài viết khó hiểu.
+@ konjunktiv2
+Ich ___ gern einen Kaffee, bitte. (câu lịch sự) :: hätte :: hatte :: wäre :: Gọi món lịch sự: Ich hätte gern … || Cho tôi một cà phê ạ.
+Wenn ich Flügel ___, würde ich fliegen. :: hätte :: habe :: wäre :: Không có thật: hätte. || Nếu có cánh, tôi sẽ bay.
+An deiner Stelle ___ ich zum Arzt gehen. :: würde :: wurde :: werde :: Lời khuyên: An deiner Stelle würde ich … || Nếu là bạn, tôi sẽ đi khám bác sĩ.
+Wenn er doch nur hier ___! (ước) :: wäre :: ist :: hätte :: Ước muốn không có thật: wäre. || Giá mà anh ấy ở đây!
+Du ___ mehr schlafen. (lời khuyên) :: solltest :: sollte :: solltet :: Lời khuyên: sollte; du solltest. || Bạn nên ngủ nhiều hơn.
+Wenn wir früher losgefahren ___, wären wir pünktlich gewesen. :: wären :: hätten :: waren :: losfahren dùng sein, không có thật trong quá khứ: wären. || Nếu khởi hành sớm hơn, chúng ta đã đúng giờ.
+@ indirekte-rede
+Der Minister sagt, die Lage ___ stabil. (sein) :: sei :: sein :: seid :: Konjunktiv I của sein: er/sie/es sei. || Bộ trưởng nói rằng tình hình ổn định.
+Sie sagt, sie ___ keine Zeit. (haben, Konjunktiv I) :: habe :: hast :: haben :: Konjunktiv I: gốc + -e: habe. || Cô ấy nói rằng cô ấy không có thời gian.
+„Ich bin gestern angekommen.“ → Er sagt, er ___ gestern angekommen. :: sei :: habe :: werde :: Quá khứ: sei hoặc habe + Partizip II; ankommen dùng sein. || Anh ấy nói anh ấy đã đến hôm qua. || Er sagt, er sei gestern angekommen.
+„Hast du Zeit?“ → Er fragt, ___ ich Zeit hätte. :: ob :: dass :: wenn :: Câu hỏi có/không ở lời gián tiếp: ob. || Anh ấy hỏi tôi có thời gian không. || Er fragt, ob ich Zeit hätte.
+„Ich liebe meine Arbeit.“ → Sie sagt, sie liebe ___ Arbeit. :: ihre :: meine :: seine :: Đại từ đổi theo người nói: meine → ihre. || Cô ấy nói rằng cô ấy yêu công việc của mình. || Sie sagt, sie liebe ihre Arbeit.
+Der Zeuge sagt, er ___ den Täter gesehen. (Konjunktiv I) :: habe :: sei :: hatte :: sehen dùng haben: habe … gesehen. || Nhân chứng nói rằng anh ta đã thấy thủ phạm.
+Wo steht Konjunktiv I? :: Er sagt, er komme später. :: Er sagt, er kommt später. :: Er sagt, dass er später kommt. :: komme ở ngôi er là Konjunktiv I. || Anh ấy nói rằng anh ấy sẽ đến muộn hơn. || Er sagt, er komme später.
+@ verwechslung
+Ich ___ Herrn Klein seit vielen Jahren. :: kenne :: weiß :: kann :: Quen người: kennen. || Tôi quen ông Klein từ nhiều năm nay.
+___ du, wie spät es ist? :: Weißt :: Kennst :: Kannst :: Biết một thông tin (cả mệnh đề): wissen. || Bạn có biết mấy giờ rồi không?
+Das Bild ___ an der Wand. :: hängt :: legt :: stellt :: Vị trí của tranh trên tường: hängen. || Bức tranh treo trên tường.
+Ich lege mich ins Bett. Jetzt ___ ich im Bett. :: liege :: lege :: stelle :: legen = đặt nằm (hành động), liegen = đang nằm (trạng thái). || Tôi lên giường nằm. Bây giờ tôi đang nằm trên giường.
+___ ich 18 wurde, machte ich den Führerschein. :: Als :: Wenn :: Wann :: Một lần trong quá khứ: als. || Khi tròn 18 tuổi, tôi đã thi lấy bằng lái.
+@ wortbildung
+Nomen zu „möglich“: :: die Möglichkeit :: die Möglichheit :: das Möglichung :: Tính từ đuôi -lich, -ig, -bar tạo danh từ với -keit. || Danh từ của „möglich“ (có thể) là „die Möglichkeit“ (khả năng). || möglich – die Möglichkeit
+Nomen zu „wohnen“ (Ort): :: die Wohnung :: der Wohnung :: die Wohnheit :: Động từ + -ung, luôn là die. || Danh từ chỉ nơi ở của „wohnen“ là „die Wohnung“ (căn hộ). || wohnen – die Wohnung
+Das Gegenteil von „glücklich“: :: unglücklich :: missglücklich :: nichtglücklich :: un- phủ định tính từ. || Trái nghĩa của „glücklich“ (hạnh phúc) là „unglücklich“ (bất hạnh). || glücklich – unglücklich
+„zuckerfrei“ bedeutet: :: ohne Zucker :: mit viel Zucker :: Zucker ist kostenlos :: -frei = không có. || „zuckerfrei“ nghĩa là không đường. || zuckerfrei = ohne Zucker
+___ Haustürschlüssel (der Schlüssel, die Haustür) :: der :: die :: das :: Danh từ ghép lấy giống của từ cuối: der Schlüssel. || chìa khoá cửa nhà
+Eine Person, die Bücher verkauft, ist ein ___. :: Buchhändler :: Buchhandlung :: Bücherei :: -er/-ler chỉ người; Buchhandlung là hiệu sách, Bücherei là thư viện. || Người bán sách là „Buchhändler“.
+Adjektiv zu „die Gefahr“: :: gefährlich :: gefahrig :: gefährbar :: Danh từ + -lich, có Umlaut. || Tính từ của „die Gefahr“ (sự nguy hiểm) là „gefährlich“ (nguy hiểm). || die Gefahr – gefährlich
+@ nominalisierung
+Nomen zu „entscheiden“: :: die Entscheidung :: die Entscheid :: das Entscheidung :: Động từ + -ung: die Entscheidung. || Danh từ của „entscheiden“ (quyết định) là „die Entscheidung“. || entscheiden – die Entscheidung
+Nomen zu „fliegen“: :: der Flug :: die Fliege :: die Fliegung :: Nhiều động từ mạnh đổi nguyên âm: der Flug. die Fliege là con ruồi. || Danh từ của „fliegen“ (bay) là „der Flug“ (chuyến bay). || fliegen – der Flug
+bevor er abreist → ___ :: vor seiner Abreise :: vor seine Abreise :: nach seiner Abreise :: bevor → vor + Dativ. || trước khi anh ấy khởi hành || bevor er abreist – vor seiner Abreise
+Nach dem ___ gehen wir spazieren. (essen) :: Essen :: essen :: Esses :: Nguyên mẫu làm danh từ: das, viết hoa. || Sau khi ăn, chúng tôi đi dạo.
+obwohl es regnete → ___ :: trotz des Regens :: wegen des Regens :: trotz der Regen :: obwohl → trotz + Genitiv. || mặc dù trời mưa || obwohl es regnete – trotz des Regens
+Ich wünsche dir alles ___. (gut) :: Gute :: gute :: Gutes :: Tính từ làm danh từ sau alles: viết hoa, đuôi -e. || Chúc bạn mọi điều tốt lành.
+Die ___ der Straße dauert zwei Monate. (reparieren) :: Reparatur :: Reparierung :: Reparieren :: Danh từ của reparieren: die Reparatur. || Việc sửa đường kéo dài hai tháng.
+@ argumentation
+Meiner Meinung nach ___ das zu teuer. :: ist :: es ist :: dass ist :: Meiner Meinung nach chiếm vị trí 1, động từ đứng ngay sau. || Theo ý kiến của tôi, cái đó quá đắt.
+Ich bin der ___, dass Schulen mehr Geld brauchen. :: Meinung :: Grund :: Beispiel :: der Meinung sein, dass …: cho rằng. || Tôi cho rằng các trường học cần nhiều tiền hơn.
+Welcher Ausdruck leitet ein Beispiel ein? :: zum Beispiel :: im Gegensatz dazu :: zusammenfassend :: zum Beispiel, beispielsweise: đưa ví dụ. || „zum Beispiel“ mở đầu một ví dụ. || „Zum Beispiel“ leitet ein Beispiel ein.
+Welcher Satz leitet den Schluss ein? :: Zusammenfassend lässt sich sagen, dass … :: Ein weiteres Argument ist, dass … :: Zunächst möchte ich … :: zusammenfassend = tóm lại, dùng ở phần kết. || Tóm lại có thể nói rằng … || Zusammenfassend lässt sich sagen, dass …
+Ein Vorteil besteht ___, dass man Zeit spart. :: darin :: daran :: davon :: bestehen in + Dativ → darin, dass … || Một ưu điểm là người ta tiết kiệm được thời gian.
+Im ___ zu früher arbeiten heute mehr Menschen zu Hause. :: Vergleich :: Meinung :: Grund :: im Vergleich zu = so với. || So với trước đây, ngày nay nhiều người làm việc ở nhà hơn.
+Ich stimme dieser Aussage ___. (đồng ý) :: zu :: an :: ab :: zustimmen + Dativ: đồng ý với. || Tôi đồng ý với nhận định này.

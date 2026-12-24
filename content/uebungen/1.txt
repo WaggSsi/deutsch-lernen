@@ -1,0 +1,189 @@
+# More practice questions, added to the ones in content/*.txt so that every topic has ten.
+# @ topic    then: question :: right :: wrong :: wrong :: why || Vietnamese [|| full German sentence, when it is not simply the question with the gap filled]
+@ praesens
+Wir ___ in einer kleinen Stadt. (wohnen) :: wohnen :: wohnt :: wohne :: wir giữ đuôi -en như nguyên mẫu. || Chúng tôi sống ở một thành phố nhỏ.
+Wie lange ___ du heute? (arbeiten) :: arbeitest :: arbeitst :: arbeitet :: Gốc kết thúc bằng -t nên chêm -e- trước đuôi -st. || Hôm nay bạn làm việc bao lâu?
+Mein Bruder ___ immer bis zehn Uhr. (schlafen) :: schläft :: schlaft :: schlafen :: schlafen đổi a → ä ở du và er/sie/es. || Em trai tôi lúc nào cũng ngủ đến mười giờ.
+Ich ___ keine Zeit. (haben) :: habe :: hat :: hast :: Ngôi ich: ich habe. || Tôi không có thời gian.
+Ihr ___ sehr nett. (sein) :: seid :: sind :: seit :: ihr seid. Viết với d; seit là giới từ „từ khi“. || Các bạn rất tử tế.
+Meine Tochter ___ Ärztin. (werden) :: wird :: werdet :: werdt :: werden bất quy tắc: du wirst, er/sie/es wird. || Con gái tôi sẽ trở thành bác sĩ.
+Was ___ du zum Frühstück? (nehmen) :: nimmst :: nehmst :: nimmt :: nehmen đổi thành du nimmst, er nimmt. || Bạn dùng gì cho bữa sáng?
+@ modalverben
+Hier ___ man nicht parken. Es ist verboten. :: darf :: muss :: will :: Điều bị cấm: nicht dürfen. || Ở đây không được đỗ xe. Điều đó bị cấm.
+Meine Schwester ___ drei Sprachen sprechen. (có khả năng) :: kann :: könnt :: können :: Khả năng dùng können; er/sie/es kann, không có đuôi. || Chị tôi có thể nói ba thứ tiếng.
+Er ___ morgen zum Zahnarzt gehen. Er hat starke Schmerzen. :: muss :: müsst :: musst :: Việc bắt buộc, cần thiết: müssen, er muss. || Ngày mai anh ấy phải đi nha sĩ. Anh ấy đau dữ lắm.
+___ ich das Fenster öffnen? Es ist so warm. (xin phép) :: Darf :: Durf :: Dürft :: Xin phép dùng dürfen: Darf ich …? || Tôi mở cửa sổ được không? Nóng quá.
+Die Kinder ___ heute Abend ins Kino gehen. (muốn) :: wollen :: wollt :: will :: Chủ ngữ số nhiều: sie wollen. || Tối nay bọn trẻ muốn đi xem phim.
+Welcher Satz ist richtig? :: Ich kann heute nicht kommen. :: Ich kann heute nicht zu kommen. :: Ich kann nicht kommen heute zu. :: Sau Modalverb là nguyên mẫu không có zu, đứng cuối câu. || Hôm nay tôi không đến được. || Ich kann heute nicht kommen.
+Ihr ___ jetzt nach Hause gehen. (können) :: könnt :: kannt :: können :: Số nhiều giữ ö: wir können, ihr könnt. || Bây giờ các bạn có thể về nhà.
+@ trennbar
+Ich ___ jeden Tag um sechs Uhr ___. (aufstehen) :: stehe … auf :: aufstehe … – :: stehen … auf :: aufstehen tách: stehe ở vị trí 2, auf ở cuối câu. || Ngày nào tôi cũng dậy lúc sáu giờ. || Ich stehe jeden Tag um sechs Uhr auf.
+Kannst du mich morgen ___? (anrufen) :: anrufen :: rufen an :: anzurufen :: Sau Modalverb, động từ tách ở nguyên mẫu và viết liền. || Mai bạn gọi cho tôi được không?
+Er hat das Fenster ___. (zumachen) :: zugemacht :: gezumacht :: zumacht :: Động từ tách: ge đứng giữa tiền tố và gốc. || Anh ấy đã đóng cửa sổ.
+Wir ___ unsere Eltern am Sonntag. (besuchen) :: besuchen :: suchen … be :: besuchen … an :: be- không bao giờ tách. || Chủ nhật chúng tôi thăm bố mẹ.
+Welches Verb ist trennbar? :: einkaufen :: verkaufen :: bezahlen :: Tiền tố ein- tách được; ver- và be- thì không. || „einkaufen“ (đi mua sắm) là động từ tách. || „einkaufen“ ist trennbar: Ich kaufe ein.
+Der Zug ___ um neun Uhr in Köln ___. (ankommen) :: kommt … an :: ankommt … – :: komme … an :: Der Zug là ngôi thứ ba số ít: kommt … an. || Tàu đến Köln lúc chín giờ. || Der Zug kommt um neun Uhr in Köln an.
+Ich weiß, dass er heute ___. (zurückkommen) :: zurückkommt :: kommt zurück :: zurück kommt er :: Trong mệnh đề phụ, động từ tách đứng cuối và viết liền. || Tôi biết hôm nay anh ấy quay về.
+@ imperativ
+(warten, du) ___ bitte einen Moment! :: Warte :: Wartest :: Warten :: Dạng du bỏ -st; gốc kết thúc bằng -t thì giữ -e. || Bạn đợi một lát nhé!
+(nehmen, du) ___ den Bus! :: Nimm :: Nehm :: Nimmst :: e → i(e) vẫn đổi ở dạng du: nimm. || Hãy đi xe buýt!
+(schlafen, du) ___ gut! :: Schlaf :: Schläf :: Schläfst :: a → ä không đổi ở câu mệnh lệnh: schlaf. || Ngủ ngon nhé!
+(kommen, ihr) ___ bitte herein! :: Kommt :: Kommen :: Komm :: Dạng ihr giống Präsens, chỉ bỏ ihr: kommt. || Mời các bạn vào!
+(sein, Sie) ___ bitte pünktlich! :: Seien Sie :: Sind Sie :: Sein Sie :: sein bất quy tắc: Seien Sie. || Xin ông/bà hãy đến đúng giờ!
+(aufmachen, du) ___ bitte die Tür ___! :: Mach … auf :: Aufmach … – :: Machst … auf :: Động từ tách vẫn tách, tiền tố ở cuối câu. || Bạn mở cửa giúp nhé! || Mach bitte die Tür auf!
+(gehen, wir) ___ ins Kino! :: Gehen wir :: Wir gehen :: Geht wir :: Lời rủ „chúng ta hãy“: động từ đứng đầu, sau đó là wir. || Chúng ta đi xem phim đi!
+@ perfekt
+Ich ___ heute um sieben Uhr aufgestanden. :: bin :: habe :: werde :: aufstehen chỉ sự thay đổi trạng thái nên dùng sein. || Hôm nay tôi dậy lúc bảy giờ.
+Wo hast du Deutsch ___? (lernen) :: gelernt :: gelernen :: lernt :: Động từ yếu: ge- + gốc + -t. || Bạn đã học tiếng Đức ở đâu?
+Wir haben lange mit dem Chef ___. (telefonieren) :: telefoniert :: getelefoniert :: telefonieren :: Động từ đuôi -ieren không có ge-. || Chúng tôi đã gọi điện lâu với sếp.
+Hast du schon ___? (einkaufen) :: eingekauft :: geeinkauft :: einkauft :: Động từ tách: ge đứng giữa, eingekauft. || Bạn đã đi mua sắm chưa?
+Der Film ___ um acht Uhr angefangen. :: hat :: ist :: wird :: anfangen dùng haben. || Phim đã bắt đầu lúc tám giờ.
+Was ist denn ___? (passieren) :: passiert :: gepassiert :: passieren :: passieren có đuôi -ieren nên không có ge-, và dùng sein. || Có chuyện gì xảy ra vậy?
+@ praeteritum
+Ich ___ gestern krank. (sein) :: war :: bin :: wäre :: Präteritum của sein: ich war. || Hôm qua tôi bị ốm.
+Früher ___ wir einen Hund. (haben) :: hatten :: hätten :: habten :: haben → hatte. hätten là Konjunktiv II. || Trước đây chúng tôi có nuôi một con chó.
+Er ___ als Kind nicht schwimmen. (können) :: konnte :: könnte :: kannte :: Quá khứ của können không có Umlaut: konnte. || Hồi nhỏ anh ấy không biết bơi.
+Vor langer Zeit ___ ein König in einem großen Schloss. (leben) :: lebte :: lebt :: lebtet :: Động từ yếu: gốc + -te. || Ngày xưa có một nhà vua sống trong một lâu đài lớn.
+Sie ___ die Tür und ging hinaus. (öffnen) :: öffnete :: öffnte :: öffnet :: Gốc öffn- khó đọc nên chêm -e-: öffnete. || Cô ấy mở cửa rồi đi ra ngoài.
+Um Mitternacht ___ er endlich nach Hause. (kommen) :: kam :: kamte :: kommte :: Động từ mạnh: kommen – kam, không có đuôi ở er. || Đến nửa đêm cuối cùng anh ấy cũng về nhà.
+Die Kinder ___ den ganzen Tag im Garten. (spielen) :: spielten :: spielte :: spielt :: Chủ ngữ số nhiều: spielten. || Bọn trẻ chơi trong vườn cả ngày.
+@ plusquamperfekt
+Bevor er ins Bett ging, ___ er die Zähne geputzt. :: hatte :: hat :: war :: Việc xảy ra trước dùng Plusquamperfekt; putzen đi với haben. || Trước khi đi ngủ, anh ấy đã đánh răng.
+Nachdem wir ___ waren, tranken wir einen Tee. (ankommen) :: angekommen :: ankommen :: angekamen :: war + Partizip II: angekommen. || Sau khi đến nơi, chúng tôi uống trà.
+Ich hatte meinen Schlüssel ___, deshalb musste ich warten. (vergessen) :: vergessen :: gevergessen :: vergesst :: ver- không có ge-: vergessen. || Tôi đã quên chìa khoá nên phải đợi.
+Der Zug ___ schon abgefahren, als sie den Bahnhof erreichte. :: war :: hatte :: ist :: abfahren dùng sein, ở Plusquamperfekt là war. || Tàu đã chạy khi cô ấy đến được nhà ga.
+Was passierte zuerst? „Als ich kam, hatte er schon gegessen.“ :: Er aß. :: Ich kam. :: beides zugleich :: Plusquamperfekt (hatte gegessen) là việc xảy ra trước. || Khi tôi đến thì anh ấy đã ăn xong rồi. || Als ich kam, hatte er schon gegessen.
+Wir ___ noch nie in Italien gewesen, bevor wir 2010 dorthin fuhren. :: waren :: hatten :: wären :: sein đi với sein: waren gewesen. || Chúng tôi chưa từng đến Ý trước khi tới đó năm 2010.
+Sie freute sich, weil sie die Stelle ___. (bekommen) :: bekommen hatte :: hatte bekommen :: bekommen war :: Mệnh đề phụ: động từ chia hatte đứng cuối. || Cô ấy vui vì đã nhận được công việc.
+@ futur
+Nächstes Jahr ___ ich nach Berlin ziehen. :: werde :: bin :: wurde :: Futur I: werden ở Präsens + nguyên mẫu. || Năm sau tôi sẽ chuyển đến Berlin.
+Du ___ die Prüfung sicher schaffen. :: wirst :: werdest :: wurdest :: werden: du wirst. || Chắc chắn bạn sẽ thi đỗ.
+Es wird morgen ___. (regnen) :: regnen :: geregnet :: zu regnen :: Futur I dùng nguyên mẫu, không có zu. || Ngày mai trời sẽ mưa.
+Bis Freitag ___ wir das Projekt beendet haben. :: werden :: wurden :: sind :: Futur II: werden + Partizip II + haben. || Đến thứ Sáu chúng tôi sẽ hoàn thành xong dự án.
+Er ist nicht im Büro. Er wird wohl schon nach Hause gegangen ___. :: sein :: haben :: werden :: gehen dùng sein: wird gegangen sein, phỏng đoán về quá khứ. || Anh ấy không có ở văn phòng. Chắc anh ấy đã về nhà rồi.
+„Sie wird jetzt im Zug sitzen.“ Was drückt der Satz aus? :: eine Vermutung :: einen Befehl :: einen Wunsch :: werden + jetzt: phỏng đoán về hiện tại. || Giờ chắc cô ấy đang ngồi trên tàu. (câu phỏng đoán) || Sie wird jetzt im Zug sitzen.
+Welcher Satz ist richtig? :: Ich werde dir morgen helfen. :: Ich werde helfen dir morgen. :: Ich will werden dir morgen helfen. :: werden ở vị trí 2, nguyên mẫu ở cuối câu. || Ngày mai tôi sẽ giúp bạn. || Ich werde dir morgen helfen.
+@ reflexiv
+Wir treffen ___ um acht vor dem Kino. :: uns :: sich :: euch :: wir → uns. || Chúng ta gặp nhau lúc tám giờ trước rạp phim.
+Ich wasche ___ die Hände. :: mir :: mich :: sich :: Đã có tân ngữ Akkusativ (die Hände) nên sich ở Dativ: mir. || Tôi rửa tay.
+Ich wasche ___ jeden Morgen. :: mich :: mir :: sich :: Không có tân ngữ khác nên dùng Akkusativ: mich. || Sáng nào tôi cũng tắm rửa.
+Er hat ___ in sie verliebt. :: sich :: ihn :: ihm :: sich verlieben; ngôi thứ ba là sich. || Anh ấy đã phải lòng cô ấy.
+Kannst du ___ das vorstellen? (tưởng tượng) :: dir :: dich :: sich :: sich etwas vorstellen: tưởng tượng, sich ở Dativ. || Bạn có tưởng tượng được điều đó không?
+Meine Eltern ärgern ___ über den Lärm. :: sich :: ihnen :: sie :: Ngôi sie số nhiều: sich. || Bố mẹ tôi bực mình vì tiếng ồn.
+Setzen Sie ___ bitte! :: sich :: Ihnen :: Sie :: Với Sie lịch sự luôn dùng sich, viết thường. || Mời ông/bà ngồi!
+@ lassen
+Ich ___ mir morgen die Haare schneiden. (nhờ người khác làm) :: lasse :: werde :: brauche :: lassen + nguyên mẫu: để người khác làm cho mình. || Ngày mai tôi đi cắt tóc.
+___ mich bitte in Ruhe! (du) :: Lass :: Lässt :: Lassen :: Mệnh lệnh của lassen với du: lass. || Hãy để tôi yên!
+Es ___ langsam dunkel. :: wird :: lässt :: braucht :: werden + tính từ: trở nên. || Trời tối dần.
+Wir ___ noch zwei Eier für den Kuchen. :: brauchen :: lassen :: werden :: brauchen + danh từ: cần cái gì. || Chúng tôi còn cần hai quả trứng để làm bánh.
+Du ___ nicht zu kommen, wenn du müde bist. :: brauchst :: musst :: lässt :: nicht brauchen + zu = không cần. müssen không đi với zu. || Bạn không cần đến nếu mệt.
+Ich habe meinen Schirm im Bus liegen ___. :: lassen :: gelassen :: gelasst :: lassen đi cùng nguyên mẫu khác thì ở Perfekt giữ dạng lassen. || Tôi đã bỏ quên ô trên xe buýt.
+Das Essen ___ gerade gekocht. :: wird :: lässt :: braucht :: werden + Partizip II: bị động. || Món ăn đang được nấu.
+@ partizip
+das ___ Kind (đang ngủ) :: schlafende :: geschlafene :: schlafendes :: Đang làm: Partizip I (schlafend) + đuôi -e sau das. || đứa trẻ đang ngủ
+die ___ Tür (đã bị đóng, schließen) :: geschlossene :: schließende :: geschlossenen :: Đã hoàn thành: Partizip II geschlossen + đuôi -e sau die. || cánh cửa đã đóng
+Vorsicht vor dem ___ Wasser! (kochen, đang sôi) :: kochenden :: gekochten :: kochende :: Nước đang sôi: Partizip I. Sau dem đuôi là -en. || Cẩn thận nước đang sôi!
+ein ___ Ei (đã luộc) :: gekochtes :: kochendes :: gekochte :: Đã luộc xong: Partizip II. Sau ein với das Ei: đuôi -es. || một quả trứng luộc
+„die lachenden Kinder“ bedeutet: :: die Kinder, die lachen :: die Kinder, die ausgelacht werden :: die Kinder, die gelacht haben :: Partizip I = chủ động, đang diễn ra. || những đứa trẻ đang cười || die lachenden Kinder = die Kinder, die lachen
+der vor einer Stunde ___ Zug (abfahren) :: abgefahrene :: abfahrende :: abgefahrener :: Đã khởi hành xong: Partizip II, đuôi -e sau der. || chuyến tàu đã khởi hành một tiếng trước
+mit ___ Augen (schließen, đã nhắm) :: geschlossenen :: schließenden :: geschlossene :: Mắt đã nhắm: Partizip II. Dativ số nhiều không quán từ: -en. || với đôi mắt nhắm
+@ genus-plural
+Plural von „der Apfel“: :: die Äpfel :: die Apfels :: die Äpfeln :: Danh từ đuôi -el thường không thêm đuôi, ở đây có Umlaut: Äpfel. || Số nhiều của „der Apfel“ (quả táo) là „die Äpfel“. || der Apfel – die Äpfel
+Plural von „die Blume“: :: die Blumen :: die Blume :: die Blümer :: Danh từ giống cái đuôi -e thêm -n. || Số nhiều của „die Blume“ (bông hoa) là „die Blumen“. || die Blume – die Blumen
+Plural von „das Hotel“: :: die Hotels :: die Hoteln :: die Hotele :: Nhiều từ mượn thêm -s. || Số nhiều của „das Hotel“ (khách sạn) là „die Hotels“. || das Hotel – die Hotels
+___ Mädchen spielt Klavier. :: Das :: Die :: Der :: Đuôi -chen luôn là das. || Cô bé chơi đàn piano.
+___ Wohnung ist sehr hell. :: Die :: Der :: Das :: Đuôi -ung luôn là die. || Căn hộ rất sáng.
+___ Lehrer kommt aus Bonn. :: Der :: Die :: Das :: Người nam làm nghề, đuôi -er: der. || Thầy giáo đến từ Bonn.
+Plural von „das Fenster“: :: die Fenster :: die Fensters :: die Fenstern :: Danh từ đuôi -er giống đực và trung thường không đổi. || Số nhiều của „das Fenster“ (cửa sổ) là „die Fenster“. || das Fenster – die Fenster
+@ kasus
+___ Hund schläft auf dem Sofa. :: Der :: Den :: Dem :: Chủ ngữ ở Nominativ: der Hund. || Con chó ngủ trên ghế sofa.
+Hast du ___ Auto? (ein, das) :: ein :: einen :: einem :: das-Wörter ở Akkusativ giữ nguyên: ein Auto. || Bạn có ô tô không?
+Ich helfe ___ Mann über die Straße. (der) :: dem :: den :: der :: helfen đi với Dativ: dem Mann. || Tôi giúp người đàn ông qua đường.
+Sie kauft ___ Rock. (ein, der) :: einen :: ein :: einem :: Tân ngữ Akkusativ giống đực: einen. || Cô ấy mua một chiếc váy.
+Ich danke ___ für die Hilfe. (die Kollegen) :: den Kollegen :: die Kollegen :: der Kollegen :: danken đi với Dativ, số nhiều: den … -n. || Tôi cảm ơn các đồng nghiệp đã giúp đỡ.
+Wir besuchen heute ___. (die Großeltern) :: die Großeltern :: den Großeltern :: der Großeltern :: besuchen đi với Akkusativ, số nhiều: die. || Hôm nay chúng tôi đi thăm ông bà.
+@ artikelwoerter
+Ich habe ein Buch gekauft. ___ Buch ist sehr spannend. :: Das :: Ein :: Kein :: Nhắc lại lần thứ hai thì dùng quán từ xác định. || Tôi đã mua một quyển sách. Quyển sách đó rất hấp dẫn.
+Er hat leider ___ Geld dabei. (phủ định) :: kein :: nicht :: keinen :: Phủ định danh từ không có quán từ: kein; das Geld → kein. || Tiếc là anh ấy không mang theo tiền.
+Mein Vater ist ___ Lehrer. :: – (không quán từ) :: ein :: der :: Nghề nghiệp sau sein không có quán từ. || Bố tôi là giáo viên. || Mein Vater ist Lehrer.
+___ Kinder spielen draußen? (nào) :: Welche :: Welcher :: Welches :: Số nhiều: welche, giống die. || Những đứa trẻ nào đang chơi ngoài kia?
+Paul liebt ___ Schwester. (của anh ấy) :: seine :: ihre :: sein :: Của er: sein; die Schwester → seine. || Paul yêu quý em gái mình.
+Kinder, wo sind ___ Schuhe? (của các con) :: eure :: ihre :: euer :: Của ihr: euer, thêm đuôi thì thành eure. || Các con ơi, giày của các con đâu?
+Ich möchte ___ Apfel, bitte. (một) :: einen :: ein :: den einen :: der Apfel ở Akkusativ: einen. || Cho tôi một quả táo.
+@ personalpronomen
+Wo ist die Tasche? – ___ liegt auf dem Tisch. :: Sie :: Es :: Er :: die Tasche → sie. || Cái túi ở đâu? – Nó nằm trên bàn.
+Der Tisch ist neu. ___ war teuer. :: Er :: Es :: Sie :: Đồ vật cũng theo giống: der Tisch → er. || Cái bàn này mới. Nó đắt lắm.
+Kann ich ___ helfen? (Sie, lịch sự) :: Ihnen :: Sie :: Ihr :: helfen đi với Dativ: Ihnen. || Tôi có thể giúp gì cho ông/bà?
+Ich liebe ___. (du) :: dich :: dir :: du :: lieben đi với Akkusativ: dich. || Anh yêu em.
+Wir haben Hunger. Gib ___ bitte etwas zu essen! :: uns :: wir :: ihnen :: wir ở Dativ: uns. || Chúng tôi đói. Cho chúng tôi gì đó ăn đi!
+Anna hat Geburtstag. Ich schenke ___ ein Buch. :: ihr :: sie :: ihm :: Người nhận ở Dativ: sie → ihr. || Anna có sinh nhật. Tôi tặng cô ấy một quyển sách.
+Hört ihr mich? – Ja, wir hören ___. :: dich :: dir :: euch :: mich → trả lời về người hỏi: dich, Akkusativ. || Các bạn nghe thấy tôi không? – Có, chúng tôi nghe thấy bạn.
+@ possessivpronomen
+Ist das dein Auto? – Ja, das ist ___. (ich) :: meins :: mein :: meiner :: Đứng một mình, das-Wort: meins. || Đó là ô tô của bạn à? – Vâng, của tôi.
+Meine Jacke ist hier. Wo ist ___? (du) :: deine :: deins :: dein :: die Jacke → deine. || Áo khoác của tôi ở đây. Của bạn đâu?
+Unser Garten ist klein, aber ___ ist groß. (ihr) :: eurer :: euer :: eures :: der Garten, đứng một mình: eurer. || Vườn của chúng tôi nhỏ, còn vườn của các bạn thì to.
+Ich habe keinen Stift. Kannst du mir ___ geben? (du, der) :: deinen :: deiner :: dein :: Akkusativ giống đực: deinen. || Tôi không có bút. Bạn đưa tôi bút của bạn được không?
+Sind das eure Bücher? – Nein, das sind ___. (er) :: seine :: seins :: seiner :: Số nhiều: seine. || Đó là sách của các bạn à? – Không, đó là sách của anh ấy.
+Mein Handy ist kaputt. Darf ich ___ benutzen? (du, das) :: deins :: dein :: deinen :: das Handy ở Akkusativ, đứng một mình: deins. || Điện thoại của tôi hỏng rồi. Tôi dùng của bạn được không?
+Ich fahre mit meinem Rad und er mit ___. (er, das) :: seinem :: seins :: seinen :: Sau mit là Dativ: seinem. || Tôi đi xe đạp của tôi, còn anh ấy đi xe của anh ấy.
+@ genitiv
+Das ist das Auto ___ Vaters. (mein) :: meines :: meinem :: meiner :: Genitiv giống đực: meines Vaters. || Đó là ô tô của bố tôi.
+Die Farbe ___ Blume gefällt mir. (die) :: der :: des :: die :: Genitiv giống cái: der. || Tôi thích màu của bông hoa.
+Am Ende ___ fahren wir in den Urlaub. (der Monat) :: des Monats :: des Monat :: dem Monats :: der → des, danh từ thêm -s. || Cuối tháng chúng tôi đi nghỉ.
+Das ist ___ Fahrrad. (của Peter) :: Peters :: Peter's :: des Peter :: Tên riêng thêm -s, không có dấu phẩy trên. || Đó là xe đạp của Peter.
+Die Eltern ___ Kinder sind nett. (die) :: der :: den :: des :: Genitiv số nhiều: der. || Bố mẹ của bọn trẻ rất tử tế.
+Der Titel ___ Buches ist lang. (das) :: des :: der :: dem :: Genitiv giống trung: des Buches. || Tên của quyển sách dài.
+Die Meinung ___ Freunde ist mir wichtig. (mein) :: meiner :: meine :: meinen :: Genitiv số nhiều: meiner. || Ý kiến của bạn bè quan trọng với tôi.
+@ n-deklination
+Kennst du diesen ___? (der Junge) :: Jungen :: Junge :: Junges :: der Junge thuộc N-Deklination: Akkusativ den Jungen. || Bạn có biết cậu bé này không?
+Ich spreche mit dem ___. (der Kollege) :: Kollegen :: Kollege :: Kolleges :: Danh từ giống đực đuôi -e: Dativ dem Kollegen. || Tôi nói chuyện với đồng nghiệp.
+Das ist das Büro des ___. (der Präsident) :: Präsidenten :: Präsidents :: Präsident :: Đuôi -ent: Genitiv cũng là -en, không có -s. || Đó là văn phòng của tổng thống.
+Haben Sie ___ Müller gesehen? (der Herr) :: Herrn :: Herr :: Herren :: der Herr: số ít thêm -n, số nhiều mới là Herren. || Ông/bà có thấy ông Müller không?
+Wir haben im Zoo einen ___ gesehen. (der Affe) :: Affen :: Affe :: Affens :: Con vật giống đực đuôi -e: den Affen. || Chúng tôi đã thấy một con khỉ ở sở thú.
+Der ___ wartet draußen. (der Kunde) :: Kunde :: Kunden :: Kundes :: Nominativ số ít không thêm -n. || Khách hàng đang đợi bên ngoài.
+Er hört auf sein ___. (das Herz) :: Herz :: Herzen :: Herzens :: das Herz ở Akkusativ không đổi; chỉ Dativ là dem Herzen. || Anh ấy nghe theo trái tim mình.
+@ zwei-objekte
+Ich gebe ___ das Buch. (der Lehrer) :: dem Lehrer :: den Lehrer :: der Lehrer :: Người nhận ở Dativ: dem Lehrer. || Tôi đưa thầy giáo quyển sách.
+Die Oma erzählt den Kindern ___. (eine Geschichte) :: eine Geschichte :: einer Geschichte :: eines Geschichte :: Cái được kể ở Akkusativ. || Bà kể cho bọn trẻ nghe một câu chuyện.
+Kannst du mir das Salz geben? – Ja, ich gebe ___ sofort. :: es dir :: dir es :: es dich :: Hai đại từ: Akkusativ đứng trước Dativ. || Bạn đưa tôi lọ muối được không? – Được, tôi đưa bạn ngay.
+Sie hat ___ eine E-Mail geschickt. (ich) :: mir :: mich :: ich :: Người nhận ở Dativ: mir. || Cô ấy đã gửi cho tôi một email.
+Welcher Satz ist richtig? :: Er kauft seinem Sohn ein Fahrrad. :: Er kauft seinen Sohn ein Fahrrad. :: Er kauft ein Fahrrad seinen Sohn. :: Dativ (người) trước, Akkusativ (vật) sau khi cả hai là danh từ. || Anh ấy mua cho con trai một chiếc xe đạp. || Er kauft seinem Sohn ein Fahrrad.
+Der Kellner bringt ___ die Speisekarte. (die Gäste) :: den Gästen :: die Gäste :: der Gäste :: Dativ số nhiều: den Gästen. || Người phục vụ mang thực đơn cho khách.
+Wer hat ___ das gesagt? (du) :: dir :: dich :: du :: jemandem etwas sagen: Dativ. || Ai đã nói với bạn điều đó?
+@ adjektivdeklination
+Ich habe ein ___ Auto gekauft. (neu) :: neues :: neue :: neuen :: ein không cho thấy giống das nên tính từ mang -es. || Tôi đã mua một chiếc ô tô mới.
+Der ___ Mann heißt Karl. (alt) :: alte :: alter :: alten :: Sau der ở Nominativ: -e. || Người đàn ông già tên là Karl.
+Sie trägt einen ___ Mantel. (rot) :: roten :: roter :: rote :: Akkusativ giống đực: -en. || Cô ấy mặc một chiếc áo khoác đỏ.
+Ich helfe der ___ Frau. (alt) :: alten :: alte :: alter :: Dativ sau quán từ luôn là -en. || Tôi giúp bà cụ.
+Bei ___ Wetter bleiben wir zu Hause. (schlecht, das Wetter) :: schlechtem :: schlechten :: schlechtes :: Không quán từ, Dativ giống trung: đuôi của dem. || Khi thời tiết xấu chúng tôi ở nhà.
+Wir haben ___ Freunde eingeladen. (viele, gut) :: viele gute :: viele guten :: vielen gute :: Sau viele tính từ có đuôi như không quán từ: -e. || Chúng tôi đã mời nhiều bạn tốt.
+@ komparativ
+Mein Bruder ist ___ ich. (alt) :: älter als :: alter als :: älter wie :: alt → älter, so sánh hơn dùng als. || Anh trai tôi lớn tuổi hơn tôi.
+Tee trinke ich gern, aber Kaffee trinke ich ___. :: lieber :: gerner :: am lieber :: gern – lieber – am liebsten. || Tôi thích uống trà, nhưng tôi thích uống cà phê hơn.
+Sie ist genauso groß ___ ihre Mutter. :: wie :: als :: so :: Bằng nhau: (genau)so … wie. || Cô ấy cao bằng mẹ.
+Der Film war ___ als das Buch. (gut) :: besser :: guter :: am besten :: gut – besser – am besten. || Phim hay hơn sách.
+Im Sommer sind die Tage ___. (lang, nhất) :: am längsten :: am langsten :: längsten :: am …-sten, lang có Umlaut. || Vào mùa hè ngày dài nhất.
+Er spricht ___ Deutsch als vor einem Jahr. (viel) :: mehr :: vieler :: meist :: viel – mehr – am meisten. || Anh ấy nói tiếng Đức nhiều hơn một năm trước.
+Das ist mein ___ Pullover. (warm, nhất) :: wärmster :: wärmste :: wärmsten :: Sau mein, giống đực Nominativ: -er. || Đây là chiếc áo len ấm nhất của tôi.
+@ praepositionen
+Das Buch liegt auf ___ Tisch. (der) :: dem :: den :: der :: Wo? Ở đâu: Dativ. || Quyển sách nằm trên bàn.
+Ich lege das Buch auf ___ Tisch. (der) :: den :: dem :: der :: Wohin? Đi tới đâu: Akkusativ. || Tôi đặt quyển sách lên bàn.
+Wir fahren mit ___ Bus. (der) :: dem :: den :: der :: mit luôn đi với Dativ. || Chúng tôi đi bằng xe buýt.
+Er kommt ___ der Schweiz. (quê quán) :: aus :: von :: nach :: Xuất xứ, quê quán: aus. || Anh ấy đến từ Thuỵ Sĩ.
+Ohne ___ Brille sehe ich nichts. (mein, die) :: meine :: meiner :: meinen :: ohne đi với Akkusativ: meine Brille. || Không có kính tôi chẳng nhìn thấy gì.
+Der Unterricht beginnt ___ neun Uhr. :: um :: am :: im :: Giờ: um. Ngày: am. Tháng, mùa: im. || Buổi học bắt đầu lúc chín giờ.
+@ praep-genitiv
+Wegen ___ Regens bleiben wir hier. (der) :: des :: dem :: der :: wegen + Genitiv: des Regens. || Vì trời mưa nên chúng tôi ở lại đây.
+Trotz ___ Krankheit geht sie arbeiten. (ihr) :: ihrer :: ihre :: ihres :: die Krankheit ở Genitiv: ihrer. || Mặc dù bị bệnh, cô ấy vẫn đi làm.
+Statt ___ Autos kaufte er ein Fahrrad. (ein) :: eines :: einem :: einer :: das Auto ở Genitiv: eines Autos. || Thay vì ô tô, anh ấy đã mua xe đạp.
+___ der Ferien arbeitet er in einem Café. (trong suốt) :: Während :: Wegen :: Trotz :: während = trong suốt thời gian. || Trong kỳ nghỉ anh ấy làm việc ở một quán cà phê.
+Außerhalb ___ ist es ruhiger. (die Stadt) :: der Stadt :: die Stadt :: des Stadt :: außerhalb + Genitiv: der Stadt. || Bên ngoài thành phố yên tĩnh hơn.
+___ eines Unfalls ist die Straße gesperrt. (do) :: Aufgrund :: Trotz :: Statt :: aufgrund nêu lý do, đi với Genitiv. || Do một vụ tai nạn, con đường bị chặn.
+Mithilfe ___ löste er die Aufgabe. (ein Computer) :: eines Computers :: einem Computer :: einen Computer :: mithilfe + Genitiv: eines Computers. || Nhờ một chiếc máy tính, anh ấy đã giải được bài.
+@ verben-praepositionen
+Ich warte ___ den Bus. :: auf :: für :: an :: warten auf + Akkusativ. || Tôi đang đợi xe buýt.
+Sie hat Angst ___ Hunden. :: vor :: von :: für :: Angst haben vor + Dativ. || Cô ấy sợ chó.
+___ wartest du? – Auf meine Schwester. :: Auf wen :: Worauf :: Auf was :: Hỏi về người: giới từ + wen/wem. || Bạn đang đợi ai? – Đợi em gái tôi.
+Freust du dich auf das Fest? – Ja, ich freue mich sehr ___. :: darauf :: auf es :: worauf :: Thay cho vật: da(r)- + giới từ. || Bạn có mong đến buổi lễ không? – Có, tôi rất mong.
+Er ist stolz ___ seine Tochter. :: auf :: über :: für :: stolz auf + Akkusativ. || Anh ấy tự hào về con gái mình.
+Wir nehmen ___ einem Kurs teil. :: an :: bei :: in :: teilnehmen an + Dativ. || Chúng tôi tham gia một khoá học.
