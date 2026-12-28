@@ -32,7 +32,7 @@ window.KI = function (ui) {
   const Note = () => h("p", { className: "muted kinote" }, "AI có thể sai, hãy đối chiếu với bài trong app. Nội dung được gửi tới Google Gemini, đừng gõ thông tin cá nhân.");
 
   // system: () => instructions, tips: suggested questions, keep: number of messages sent along
-  function Chat({ system, tips, keep = 9, hint, hello, field }) {
+  function Chat({ system, tips, keep = 9, hint, hello, field, on = () => {} }) {
     useStore();
     const [log, setLog] = useState([]), [part, setPart] = useState(null), [bad, setBad] = useState(null), [txt, setTxt] = useState("");
     const live = useRef(true), end = useRef();
@@ -45,14 +45,14 @@ window.KI = function (ui) {
       q = q.trim();
       if (!q || busy) return;
       const L = [...log, { role: "user", text: q }];
-      setLog(L); setPart(""); setBad(null); setTxt("");
+      setLog(L); setPart(""); setBad(null); setTxt(""); on("think");
       try {
         const last = L.slice(-keep), from = last.findIndex((x) => x.role === "user");
-        const a = await window.AI.run({ system: system(), contents: last.slice(from), onText: (t) => live.current && setPart(t) });
-        if (live.current) setLog([...L, { role: "model", text: a }]);
+        const a = await window.AI.run({ system: system(), contents: last.slice(from), onText: (t) => { if (live.current) { setPart(t); on("talk"); } } });
+        if (live.current) { setLog([...L, { role: "model", text: a }]); on("happy"); }
       } catch (e) {
         // the question goes back to the input so that nothing has to be typed again
-        if (live.current) { setBad(e.message); setLog(log); setTxt(q); }
+        if (live.current) { setBad(e.message); setLog(log); setTxt(q); on("sad"); }
       }
       if (live.current) setPart(null);
     };
@@ -70,8 +70,10 @@ window.KI = function (ui) {
       h(Note));
   }
 
-  function Ask({ ok, about }) {
+  // calm: a card that was only turned over, so there is nothing to cheer or comfort
+  function Ask({ ok, about, calm }) {
     const [open, setOpen] = useState(false);
+    useEffect(() => { if (!calm) feel(ok ? "happy" : "sad"); }, []);
     if (!usable) return null;
     if (!open) return h("p", { className: "kiopen" }, h("button", { type: "button", className: "btn ghost", onClick: () => setOpen(true) }, "Hỏi AI"));
     return h("div", { className: "ki", onClick: (e) => e.stopPropagation(), onKeyDown: (e) => e.stopPropagation() }, h("p", { className: "kih" }, h("b", null, "Hỏi AI")),
@@ -79,18 +81,17 @@ window.KI = function (ui) {
         system: () => TUTOR + "Người học vừa làm câu dưới đây. Đáp án và giải thích trong app là chuẩn; nếu bạn thật sự thấy chúng sai thì nói rõ là bạn không chắc. Nếu câu hỏi không liên quan đến việc học tiếng Đức, hãy nhẹ nhàng đưa về bài học.\n\n" + about() }));
   }
 
-  // Brezi, the mascot: a small robot with a felt hat, drawn for this app
-  const Face = () => h("svg", { viewBox: "0 0 64 64", "aria-hidden": "true" },
-    h("path", { d: "M44 15c1-7 5-11 9-12 1 5-1 11-6 14z", fill: "#fff" }), h("path", { d: "M46 16l5-9", stroke: "#a3187a", strokeWidth: 1.2, fill: "none", strokeLinecap: "round" }),
-    h("rect", { x: 5, y: 33, width: 8, height: 14, rx: 4, fill: "#7a0f5a" }), h("rect", { x: 51, y: 33, width: 8, height: 14, rx: 4, fill: "#7a0f5a" }),
-    h("rect", { x: 9, y: 22, width: 46, height: 36, rx: 15, fill: "#fff" }),
-    h("rect", { x: 14, y: 30, width: 36, height: 22, rx: 11, fill: "#3a0a2c" }),
-    h("g", { className: "eyes", fill: "#ffafe4" }, h("ellipse", { cx: 25, cy: 39, rx: 3.2, ry: 4 }), h("ellipse", { cx: 39, cy: 39, rx: 3.2, ry: 4 })),
-    h("path", { d: "M28 45.500q4 3.500 8 0", stroke: "#ffafe4", strokeWidth: 2.2, fill: "none", strokeLinecap: "round" }),
-    h("path", { d: "M18 21c1-10 6-15 11-14 2 .5 3 2 5 1.500 6-1.500 11 3 12 12.500z", fill: "#2f7a4b" }), h("path", { d: "M17.500 17.500h29.500l.6 4.500H17z", fill: "#7a0f5a" }),
-    h("rect", { x: 9, y: 21, width: 46, height: 5.500, rx: 2.750, fill: "#256640" }));
+  // Brezi reacts to answers given anywhere in the app
+  const feel = (m) => window.dispatchEvent(new CustomEvent("brezi", { detail: m }));
+  // touching Brezi: a mood and a short German line
+  const TOUCH = {
+    head: [["love", "Schnurr …", "Gừ gừ …"], ["love", "Ich mag dich!", "Mình thích bạn!"], ["happy", "Noch einmal, bitte!", "Làm lại lần nữa đi!"], ["happy", "Das ist schön!", "Thích quá!"]],
+    ears: [["happy", "Das kitzelt!", "Nhột quá!"], ["hi", "Ich höre dir zu.", "Mình đang nghe bạn đây."], ["happy", "Vorsicht, meine Ohren!", "Cẩn thận tai mình!"]],
+    tail: [["sad", "Nicht am Schwanz ziehen!", "Đừng kéo đuôi mình!"], ["hi", "Na, was machst du da?", "Này, bạn làm gì đấy?"], ["happy", "Fang mich doch!", "Bắt mình đi!"]],
+    body: [["happy", "Hihi, hör auf!", "Hihi, thôi nào!"], ["hi", "Hast du Hunger? Ich habe eine Brezel.", "Bạn đói không? Mình có bánh Brezel."], ["hi", "Los, wir lernen!", "Nào, mình học thôi!"], ["love", "Wir sind ein gutes Team.", "Chúng mình là một đội tốt."]],
+  };
 
-  const CHAT = "Bạn là Brezi, chú robot trợ lý trong app „Deutsch lernen“ dành cho người Việt học tiếng Đức, trình độ A1 đến B2. Thân thiện, xưng „mình“, gọi người học là „bạn“. " +
+  const CHAT = "Bạn là Brezi, chú robot mèo trợ lý trong app „Deutsch lernen“ dành cho người Việt học tiếng Đức, trình độ A1 đến B2. Thân thiện, xưng „mình“, gọi người học là „bạn“. " +
     "Trả lời bằng tiếng Việt, ngắn và dễ hiểu, thường dưới 150 từ, đi thẳng vào ý chính. Mỗi câu ví dụ tiếng Đức phải đúng ngữ pháp, hợp trình độ và có bản dịch tiếng Việt. Danh từ luôn kèm der, die, das. " +
     "Chỉ dùng **chữ đậm** và dòng bắt đầu bằng „- “; không dùng bảng, tiêu đề hay ký hiệu định dạng khác. " +
     "Khi người học muốn luyện nói chuyện: đóng vai, viết 1 đến 2 câu tiếng Đức đơn giản kèm bản dịch, hỏi lại một câu, và sửa ngắn gọn lỗi trong câu trước của họ nếu có. " +
@@ -101,6 +102,22 @@ window.KI = function (ui) {
   function Bot({ page, arg }) {
     const [open, setOpen] = useState(false), [run, setRun] = useState(0), [was, setWas] = useState(false);
     const field = useRef(), btn = useRef();
+    const [mood, setMood] = useState("idle"), [say, setSay] = useState(null), t = useRef(), nap = useRef(), last = useRef("");
+    // short moods fall back to idle; after two quiet minutes Brezi falls asleep
+    const rest = () => { clearTimeout(nap.current); nap.current = setTimeout(() => setMood((m) => m === "idle" ? "sleep" : m), 120000); };
+    const show = (m, ms = 2600) => { clearTimeout(t.current); setMood(m); rest(); if (m !== "think" && m !== "talk") t.current = setTimeout(() => { setMood("idle"); setSay(null); }, ms); };
+    const touch = (p) => {
+      const L = TOUCH[p].filter((x) => x[1] !== last.current), x = L[Math.floor(Math.random() * L.length)];
+      last.current = x[1]; setSay(x);
+      if (mood !== "think" && mood !== "talk") show(x[0], 3600); else setTimeout(() => setSay(null), 3600);
+    };
+    useEffect(() => {
+      const f = (e) => { setSay(null); show(e.detail); }, wake = () => { setMood((m) => m === "sleep" ? "idle" : m); rest(); };
+      rest(); window.addEventListener("brezi", f); window.addEventListener("pointerdown", wake); window.addEventListener("keydown", wake);
+      return () => { clearTimeout(t.current); clearTimeout(nap.current); window.removeEventListener("brezi", f); window.removeEventListener("pointerdown", wake); window.removeEventListener("keydown", wake); };
+    }, []);
+    const hover = (e) => { if (e.pointerType === "mouse" && (mood === "idle" || mood === "sleep")) show("hi", 1800); };
+    const B = window.Brezi, line = (c) => say && h("span", { className: "bzsay " + c, role: "status" }, h("b", { lang: "de" }, say[1]), h("small", null, say[2]));
     useEffect(() => { if (open && field.current && matchMedia("(min-width:901px)").matches) field.current.focus(); }, [open, run]);
     // on a phone the chat covers the page, so it closes when a link opens another page
     useEffect(() => { if (matchMedia("(max-width:900px)").matches) setOpen(false); }, [page, arg]);
@@ -108,11 +125,11 @@ window.KI = function (ui) {
     const topic = page === "grammatik" && arg && APP.L.topics.find((t) => t.id === arg);
     const close = () => { setOpen(false); setTimeout(() => btn.current && btn.current.focus(), 0); };
     return h(React.Fragment, null,
-      h("button", { type: "button", ref: btn, className: "botb" + (open ? " open" : ""), "aria-label": "Hỏi Brezi, trợ lý AI", "aria-expanded": open, title: "Hỏi Brezi", onClick: () => { setWas(true); setOpen(!open); } }, h(Face)),
+      h("button", { type: "button", ref: btn, className: "botb" + (open ? " open" : ""), "aria-label": "Hỏi Brezi, trợ lý AI", "aria-expanded": open, title: "Hỏi Brezi", onPointerEnter: hover, onClick: () => { setWas(true); setOpen(!open); show("hi"); } }, h("span", { className: "full" }, h(B, { mood })), h("span", { className: "only" }, h(B, { mood, head: true }))),
       was && h("section", { className: "bot", hidden: !open, role: "dialog", "aria-label": "Trò chuyện với Brezi", onKeyDown: (e) => { e.stopPropagation(); if (e.key === "Escape") close(); } },
-        h("header", null, h("span", { className: "boti" }, h(Face)), h("div", null, h("b", null, "Brezi"), h("small", null, "Trợ lý AI tiếng Đức")),
-          h("button", { type: "button", className: "link", onClick: () => setRun(run + 1) }, "Chat mới"), h("button", { type: "button", className: "ic", "aria-label": "Đóng", onClick: close }, "✕")),
-        h(Chat, { key: run, field, keep: 15, hint: "Hỏi về tiếng Đức", hello: h("div", { className: "kia" }, h("p", null, "Hallo! Mình là Brezi. Bạn muốn hỏi gì về tiếng Đức?")),
+        h("header", null, h("button", { type: "button", className: "boti", "aria-label": "Chạm vào Brezi", onClick: (e) => { if (e.target === e.currentTarget) touch("head"); } }, h(B, { mood, head: true, touch })), h("div", null, h("b", null, "Brezi"), h("small", null, "Trợ lý AI tiếng Đức")), line("top"),
+          h("button", { type: "button", className: "link", onClick: () => { setRun(run + 1); show("hi"); } }, "Chat mới"), h("button", { type: "button", className: "ic", "aria-label": "Đóng", onClick: close }, "✕")),
+        h(Chat, { key: run, field, on: show, keep: 15, hint: "Hỏi về tiếng Đức", hello: h("div", { className: "kia bzhi" }, h("button", { type: "button", className: "bzbig", "aria-label": "Chạm vào Brezi", onPointerEnter: hover, onClick: (e) => { if (e.target === e.currentTarget) touch("body"); } }, h(B, { mood, touch })), h("p", null, line("") || "Hallo! Mình là Brezi. Bạn muốn hỏi gì về tiếng Đức? Thử chạm vào mình xem!")),
           tips: [topic ? "Giải thích bài đang mở thật dễ hiểu" : "Khi nào dùng Dativ, khi nào dùng Akkusativ?", "Nói chuyện tiếng Đức với tôi", "Đố tôi một câu", "Dịch giúp tôi một câu"],
           system: () => CHAT + (topic ? `\n\nNgười học đang mở bài ngữ pháp „${topic.de}“ (${topic.vi}), trình độ ${topic.lv.join(", ")}. Quy tắc chính trong app: ${topic.core.replace(/\*\*|\{.:|\}/g, "")}` : "") + "\n\nDanh sách bài ngữ pháp (mã: tên):\n" + APP.L.topics.map((t) => `${t.id}: ${t.de}`).join("\n") })));
   }
