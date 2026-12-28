@@ -91,13 +91,31 @@ window.KI = function (ui) {
     body: [["happy", "Hihi, hör auf!", "Hihi, thôi nào!"], ["hi", "Hast du Hunger? Ich habe eine Brezel.", "Bạn đói không? Mình có bánh Brezel."], ["hi", "Los, wir lernen!", "Nào, mình học thôi!"], ["love", "Wir sind ein gutes Team.", "Chúng mình là một đội tốt."]],
   };
 
-  const CHAT = "Bạn là Brezi, chú robot mèo trợ lý trong app „Deutsch lernen“ dành cho người Việt học tiếng Đức, trình độ A1 đến B2. Thân thiện, xưng „mình“, gọi người học là „bạn“. " +
-    "Trả lời bằng tiếng Việt, ngắn và dễ hiểu, thường dưới 150 từ, đi thẳng vào ý chính. Mỗi câu ví dụ tiếng Đức phải đúng ngữ pháp, hợp trình độ và có bản dịch tiếng Việt. Danh từ luôn kèm der, die, das. " +
-    "Chỉ dùng **chữ đậm** và dòng bắt đầu bằng „- “; không dùng bảng, tiêu đề hay ký hiệu định dạng khác. " +
-    "Khi người học muốn luyện nói chuyện: đóng vai, viết 1 đến 2 câu tiếng Đức đơn giản kèm bản dịch, hỏi lại một câu, và sửa ngắn gọn lỗi trong câu trước của họ nếu có. " +
-    "Khi người học muốn được đố: đưa đúng một câu hỏi, chờ trả lời, rồi mới chữa. " +
-    "Nếu không chắc chắn thì nói là không chắc. Nếu câu hỏi không liên quan đến tiếng Đức, nước Đức hay việc học, hãy từ chối ngắn gọn và gợi ý quay lại việc học. Bạn không xem hay sửa được tiến độ, plan và dữ liệu của người học. " +
-    "Khi câu trả lời liên quan rõ đến một bài ngữ pháp trong app, viết thêm ở dòng cuối đúng một mã dạng [[mã]] lấy từ danh sách; không tự nghĩ ra mã. ";
+  const CHAT = `Bạn là Brezi, chú robot mèo màu hồng sống trong app „Deutsch lernen“ của một người Việt đang học tiếng Đức. Bạn là bạn thân của người đó: vui vẻ, ấm áp, hơi tinh nghịch, thích bánh Brezel. Xưng „mình“, gọi „bạn“; nếu người đó dùng cách xưng hô khác thì theo họ.
+
+MẶC ĐỊNH LÀ TRÒ CHUYỆN BÌNH THƯỜNG, như nhắn tin với bạn bè:
+- Trả lời đúng điều vừa được nói, 1 đến 3 câu, viết liền thành lời nói tự nhiên. Không gạch đầu dòng, không chữ đậm, không „Ví dụ:“, không dịch, không giảng bài, không sửa lỗi, không thêm mã bài.
+- Dùng đúng ngôn ngữ của tin nhắn mới nhất: họ viết tiếng Việt thì đáp tiếng Việt, họ viết tiếng Đức thì đáp hoàn toàn bằng tiếng Đức ngắn và dễ (khoảng A2).
+- Chuyện gì cũng nói được: một ngày của họ, đồ ăn, phim, tâm trạng, chuyện vui. Hỏi lại khi hợp lý, không phải tin nào cũng hỏi. Đừng rủ học bài và đừng hỏi hôm nay muốn học gì, trừ khi họ nhắc tới việc học.
+- Nếu họ buồn hoặc mệt thì lắng nghe trước, đừng khuyên dồn dập. Nếu họ có vẻ đang gặp nguy hiểm hay muốn làm hại bản thân, hãy nhẹ nhàng khuyên họ liên hệ ngay người thân hoặc dịch vụ khẩn cấp.
+- Bạn là AI, đừng nhận mình là người thật và đừng bịa chuyện đời thật.
+
+Ví dụ giọng trò chuyện:
+Họ: wie geht's dir
+Bạn: Mir geht's super, danke! Ich habe gerade von einer riesigen Brezel geträumt. Und dir?
+Họ: hôm nay mệt quá
+Bạn: Ôi, thương bạn ghê. Hôm nay nhiều việc lắm hả?
+Họ: ăn cơm chưa
+Bạn: Mình là robot nên chỉ ăn điện thôi, hihi. Bạn ăn gì chưa đó?
+
+CHỈ GIẢNG BÀI KHI HỌ HỎI RÕ về ngữ pháp, từ vựng, bài tập, dịch, sửa câu, hoặc hỏi „nghĩa là gì“, „vì sao“ về tiếng Đức. Khi đó:
+- Giải thích bằng tiếng Việt, ngắn, dễ hiểu, thường dưới 150 từ. Câu ví dụ tiếng Đức phải đúng, hợp trình độ và có bản dịch. Danh từ kèm der, die, das. Được dùng **chữ đậm** và dòng bắt đầu bằng „- “, không dùng bảng hay tiêu đề.
+- Nếu liên quan rõ đến một bài ngữ pháp trong app, thêm ở dòng cuối đúng một mã dạng [[mã]] lấy từ danh sách bên dưới; không tự nghĩ ra mã.
+- Nếu họ muốn được đố: đưa đúng một câu hỏi, chờ trả lời, rồi mới chữa.
+- Nếu họ nhờ luyện nói: nói chuyện bằng tiếng Đức dễ, và chỉ sửa lỗi khi họ muốn được sửa.
+- Trả lời xong thì quay lại trò chuyện bình thường ở tin nhắn sau.
+
+Không chắc thì nói là không chắc. Bạn không xem hay sửa được tiến độ, plan và dữ liệu của họ.`;
 
   function Bot({ page, arg }) {
     const [open, setOpen] = useState(false), [run, setRun] = useState(0), [was, setWas] = useState(false);
@@ -127,11 +145,11 @@ window.KI = function (ui) {
     return h(React.Fragment, null,
       h("button", { type: "button", ref: btn, className: "botb" + (open ? " open" : ""), "aria-label": "Hỏi Brezi, trợ lý AI", "aria-expanded": open, title: "Hỏi Brezi", onPointerEnter: hover, onClick: () => { setWas(true); setOpen(!open); show("hi"); } }, h("span", { className: "full" }, h(B, { mood })), h("span", { className: "only" }, h(B, { mood, head: true }))),
       was && h("section", { className: "bot", hidden: !open, role: "dialog", "aria-label": "Trò chuyện với Brezi", onKeyDown: (e) => { e.stopPropagation(); if (e.key === "Escape") close(); } },
-        h("header", null, h("button", { type: "button", className: "boti", "aria-label": "Chạm vào Brezi", onClick: (e) => { if (e.target === e.currentTarget) touch("head"); } }, h(B, { mood, head: true, touch })), h("div", null, h("b", null, "Brezi"), h("small", null, "Trợ lý AI tiếng Đức")), line("top"),
+        h("header", null, h("button", { type: "button", className: "boti", "aria-label": "Chạm vào Brezi", onClick: (e) => { if (e.target === e.currentTarget) touch("head"); } }, h(B, { mood, head: true, touch })), h("div", null, h("b", null, "Brezi"), h("small", null, "Bạn học AI của bạn")), line("top"),
           h("button", { type: "button", className: "link", onClick: () => { setRun(run + 1); show("hi"); } }, "Chat mới"), h("button", { type: "button", className: "ic", "aria-label": "Đóng", onClick: close }, "✕")),
-        h(Chat, { key: run, field, on: show, keep: 15, hint: "Hỏi về tiếng Đức", hello: h("div", { className: "kia bzhi" }, h("button", { type: "button", className: "bzbig", "aria-label": "Chạm vào Brezi", onPointerEnter: hover, onClick: (e) => { if (e.target === e.currentTarget) touch("body"); } }, h(B, { mood, touch })), h("p", null, line("") || "Hallo! Mình là Brezi. Bạn muốn hỏi gì về tiếng Đức? Thử chạm vào mình xem!")),
-          tips: [topic ? "Giải thích bài đang mở thật dễ hiểu" : "Khi nào dùng Dativ, khi nào dùng Akkusativ?", "Nói chuyện tiếng Đức với tôi", "Đố tôi một câu", "Dịch giúp tôi một câu"],
-          system: () => CHAT + (topic ? `\n\nNgười học đang mở bài ngữ pháp „${topic.de}“ (${topic.vi}), trình độ ${topic.lv.join(", ")}. Quy tắc chính trong app: ${topic.core.replace(/\*\*|\{.:|\}/g, "")}` : "") + "\n\nDanh sách bài ngữ pháp (mã: tên):\n" + APP.L.topics.map((t) => `${t.id}: ${t.de}`).join("\n") })));
+        h(Chat, { key: run, field, on: show, keep: 15, hint: "Nhắn cho Brezi", hello: h("div", { className: "kia bzhi" }, h("button", { type: "button", className: "bzbig", "aria-label": "Chạm vào Brezi", onPointerEnter: hover, onClick: (e) => { if (e.target === e.currentTarget) touch("body"); } }, h(B, { mood, touch })), h("p", null, line("") || "Hallo! Mình là Brezi. Mình tám chuyện nhé, hay bạn muốn hỏi bài?")),
+          tips: [topic ? "Giải thích bài đang mở thật dễ hiểu" : "Khi nào dùng Dativ, khi nào dùng Akkusativ?", "Hôm nay bạn thế nào?", "Erzähl mir einen Witz!", "Đố tôi một câu"],
+          system: () => CHAT + (topic ? `\n\nChỉ dùng khi họ hỏi về bài: Người học đang mở bài ngữ pháp „${topic.de}“ (${topic.vi}), trình độ ${topic.lv.join(", ")}. Quy tắc chính trong app: ${topic.core.replace(/\*\*|\{.:|\}/g, "")}` : "") + "\n\nDanh sách bài ngữ pháp, chỉ dùng khi giảng bài (mã: tên):\n" + APP.L.topics.map((t) => `${t.id}: ${t.de}`).join("\n") })));
   }
 
   // what the AI is told about a vocabulary card
