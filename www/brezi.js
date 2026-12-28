@@ -1,5 +1,5 @@
 /* Brezi, the mascot of the AI chat: a pink robot cat, drawn as SVG so that every part can move.
-   Brezi({ mood, head, touch }): head = only the head; touch(part) = called with ears, tail, head or body.
+   Brezi({ mood, head, touch }): head = only the head; study = with glasses; touch(part) = called with ears, tail, head or body.
    Moods: idle, hi, think, talk, happy, love, sad, sleep. The movements are in style.css under .bz. */
 window.Brezi = (function () {
   "use strict";
@@ -19,7 +19,7 @@ window.Brezi = (function () {
   EYES.talk = EYES.idle;
   const MOUTH = { sad: "M89 101q6-6 12 0", think: "M91 99h8", sleep: "M92 99q3 2 6 0" };
 
-  return function Brezi({ mood = "idle", head, touch }) {
+  return function Brezi({ mood = "idle", head, study, touch }) {
     const box = useRef(), id = "bz" + useId().replace(/\W/g, "");
     // the eyes follow the pointer
     useEffect(() => {
@@ -60,7 +60,7 @@ window.Brezi = (function () {
           h("rect", { x: 18, y: 66, width: 18, height: 40, rx: 9, fill: DARK }), h("rect", { x: 154, y: 66, width: 18, height: 40, rx: 9, fill: DARK }), L("M21 76v20M169 76v20", GLOW, 3.5, { className: "led" }),
           h("rect", { x: 28, y: 32, width: 134, height: 92, rx: 42, fill: g("s") }), L("M76 34q-3 16 4 17h30q7-1 4-17", "#d9789c", 2), L("M87 42v7M95 42v7M103 42v7", "#ff8fe0", 4, { className: "led" }),
           P("M58 58h22l8 6h14l8-6h22q17 0 17 18v20q0 18-17 18H58q-17 0-17-18V76q0-18 17-18z", g("b")), P("M58 61h18l5 4q-26 2-34 16-5-20 11-20z", "#fff1"),
-          EYES[mood](), mood === "talk" ? h("ellipse", { className: "lip", cx: 95, cy: 100, rx: 6, ry: 5, fill: GLOW }) : L(MOUTH[mood] || "M85 97q0 6 5 6t5-6q0 6 5 6t5-6", GLOW, 3.5),
+          EYES[mood](), study && h("g", { fill: "none", stroke: "#e9b872", strokeWidth: 3 }, h("circle", { cx: 72, cy: 82, r: 17 }), h("circle", { cx: 118, cy: 82, r: 17 }), P("M89 80q6-4 12 0", "none")), mood === "talk" ? h("ellipse", { className: "lip", cx: 95, cy: 100, rx: 6, ry: 5, fill: GLOW }) : L(MOUTH[mood] || "M85 97q0 6 5 6t5-6q0 6 5 6t5-6", GLOW, 3.5),
           L("M46 95l9 1M47 104l9-2M144 95l-9 1M143 104l-9-2", "#ff7fd6", 2.6))),
       !head && part("body", "", P("M58 116q37 18 74 0 6 9-2 17-35 20-70 0-8-8-2-17z", g("k")), L("M64 126q31 15 62 0", "#ad1f63", 2)),
       mood === "sleep" && h("g", { className: "zzz", fill: "#d63aa3", fontWeight: 700, fontSize: 22 }, h("text", { x: 150, y: 34 }, "z"), h("text", { x: 162, y: 20 }, "Z")),
