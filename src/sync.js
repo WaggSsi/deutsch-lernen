@@ -7,6 +7,7 @@ import {
   initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, connectAuthEmulator, onAuthStateChanged,
   signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, signOut,
 } from 'firebase/auth';
+import { createAI } from './ai.js';
 import { getFirestore, connectFirestoreEmulator, collection, doc, getDocs, runTransaction } from 'firebase/firestore/lite';
 
 const POLL = 120000;
@@ -101,4 +102,5 @@ if (cfg && cfg.apiKey) {
     reset: (m) => say(sendPasswordResetEmail(auth, m.trim())),
     signOut: () => say(signOut(auth)),
   };
+  if (window.RECAPTCHA_KEY && !window.NATIVE) window.AI = createAI(cfg, window.RECAPTCHA_KEY, auth);
 }

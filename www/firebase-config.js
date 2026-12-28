@@ -8,3 +8,5 @@ window.FIREBASE_CONFIG = {
   messagingSenderId: "583621505584",
   appId: "1:583621505584:web:4829ad527a8d6c55cbb3f5",
 };
+// reCAPTCHA Enterprise site key (public) for waggssi.github.io. Firebase App Check uses it for the AI helper.
+window.RECAPTCHA_KEY = "6LfQHlMuAAAAADGxaWCsa8bPJbUtFEalId7SPTeo";

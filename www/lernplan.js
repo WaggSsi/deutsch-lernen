@@ -94,7 +94,7 @@ window.LernplanCore = (function () {
 
 window.Lernplan = function (ui) {
   "use strict";
-  const { store, useStore, APP, Chips, Modal, Ic, Quiz, Trans, Review, dueCount, pct } = ui, C = window.LernplanCore;
+  const { Ask, aboutCard, store, useStore, APP, Chips, Modal, Ic, Quiz, Trans, Review, dueCount, pct } = ui, C = window.LernplanCore;
   const { useState, useEffect, useMemo } = React, h = React.createElement;
   // weekdays for 1 to 7 sessions a week, spread so that rest days lie between them
   const WEEK = [[1], [1, 4], [1, 3, 5], [1, 2, 4, 5], [1, 2, 3, 4, 5], [1, 2, 3, 4, 5, 6], [1, 2, 3, 4, 5, 6, 0]];
@@ -198,6 +198,7 @@ window.Lernplan = function (ui) {
       h("div", { className: "gopts" }, o.map((x) => h("button", { key: x, type: "button", disabled: pick !== null && x !== a && x !== pick, className: pick === null ? "" : x === a ? "right" : x === pick ? "false" : "", onClick: () => choose(x) }, show(c, x)))),
       pick !== null && h("div", { className: "verdict " + (pick === a ? "yes" : "no"), role: "status" }, h("b", null, pick === a ? "Đúng" : "Chưa đúng")),
       pick !== null && h(Trans, tr(c.u)),
+      pick !== null && h(Ask, { key: i, ok: pick === a, about: () => aboutCard(c, { pick: show(c, pick), opts: o.map((x) => show(c, x)) }) }),
       pick !== null && h("button", { type: "button", className: "btn", onClick: () => { setPick(null); setI(i + 1); } }, i + 1 < Q.length ? "Câu tiếp" : "Xem kết quả"));
   }
   const End = ({ ok, n, again, done }) => { const w = C.worth(ok / n); return h("div", { className: "end gend" }, h("p", { className: "big" }, ok, "/", n, h("small", null, "câu đúng")), h("p", null, "Lần này được ", w, " cúp. ", w < 2 ? "Đúng từ 60% để được 2 cúp và hoàn thành phần này." : w < 3 ? "Đúng từ 90% để được 3 cúp." : "Bạn đạt số cúp cao nhất."), h("div", { className: "row" }, h("button", { type: "button", className: "btn" + (w > 1 ? " ghost" : ""), onClick: again }, "Làm lại"), h("button", { type: "button", className: "btn" + (w > 1 ? "" : " ghost"), onClick: done }, "Về buổi học"))); };

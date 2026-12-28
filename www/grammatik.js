@@ -7,7 +7,7 @@
      gq:<topic>:<question> last answer right (+) or wrong (-) */
 window.Grammatik = function (ui) {
   "use strict";
-  const { Pic, store, useStore, APP, Say, Star, Chips, Bar, rich, pct } = ui;
+  const { Ask, Pic, store, useStore, APP, Say, Star, Chips, Bar, rich, pct } = ui;
   const { useState, useEffect, useMemo } = React, h = React.createElement;
   const LEVELS = ["A1", "A2", "B1", "B2"], KASUS = { N: "kN", A: "kA", D: "kD", G: "kG" }, GENUS = { m: "der", f: "die", n: "das" };
   const D = () => APP.L, byId = (id) => D().topics.find((t) => t.id === id);
@@ -79,6 +79,7 @@ window.Grammatik = function (ui) {
         className: pick === null ? "" : x === q.a ? "right" : x === pick ? "false" : "", onClick: () => choose(x) }, x))),
       pick !== null && h("div", { className: "verdict " + (pick === q.a ? "yes" : "no"), role: "status" }, h("b", null, pick === q.a ? "Đúng" : "Chưa đúng"), h("span", null, q.y)),
       pick !== null && h(Trans, { de: q.d, vi: q.v }),
+      pick !== null && h(Ask, { key: i, ok: pick === q.a, about: () => `Bài ngữ pháp: ${t.de} (${t.vi}), trình độ ${t.lv.join(", ")}.\nQuy tắc trong app: ${plain(t.core)}\nCâu hỏi: ${q.q}\nCác lựa chọn: ${o.join(" | ")}\nĐáp án đúng: ${q.a}\nNgười học chọn: ${pick}\nCâu đầy đủ: ${q.d}\nNghĩa: ${q.v}\nGiải thích trong app: ${q.y}` }),
       pick !== null && h("button", { type: "button", className: "btn", onClick: () => { setPick(null); setI(i + 1); } }, i + 1 < Q.length ? "Câu tiếp" : "Xem kết quả"));
   }
 
