@@ -1,5 +1,5 @@
 // Offline cache for the web (PWA) version. Not used inside the native app.
-const CACHE='dlsf-f0c8cd3a60';
+const CACHE='dlsf-30f405cad2';
 const FILES=['./', 'LICENSE-fluent-emoji.txt', 'app.js', 'bilder.json', 'brezi.js', 'engine.js', 'firebase-config.js', 'fonts/inter-latin-400-normal.woff2', 'fonts/inter-latin-500-normal.woff2', 'fonts/inter-latin-600-normal.woff2', 'fonts/inter-latin-700-normal.woff2', 'fonts/inter-latin-ext-400-normal.woff2', 'fonts/inter-latin-ext-500-normal.woff2', 'fonts/inter-latin-ext-600-normal.woff2', 'fonts/inter-latin-ext-700-normal.woff2', 'fonts/inter-vietnamese-400-normal.woff2', 'fonts/inter-vietnamese-500-normal.woff2', 'fonts/inter-vietnamese-600-normal.woff2', 'fonts/inter-vietnamese-700-normal.woff2', 'fonts/inter.css', 'grammar.json', 'grammatik.js', 'icons/apple-touch-icon.png', 'icons/icon-192.png', 'icons/icon-512.png', 'index.html', 'karten.js', 'ki.js', 'lernplan.js', 'lessons.json', 'manifest.webmanifest', 'native.css', 'native.js', 'react-dom.production.min.js', 'react.production.min.js', 'style.css', 'sync.js', 'units.json', 'update.js', 'wortschatz.json'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil((async()=>{

@@ -195,7 +195,7 @@
             this.setT = d.t;
           }
         } else if (k === "plan") {
-          if ((d.t || 0) > this.planT) {
+          if ((d.t || 0) >= this.planT && d.t) {
             this.plan = d.v || null;
             this.planT = d.t;
           }
@@ -918,7 +918,7 @@
       h("header", { className: "hello" }, h("div", null, h("p", { className: "muted" }, (/* @__PURE__ */ new Date()).toLocaleDateString("vi-VN", { weekday: "long", day: "numeric", month: "numeric" })), h("h1", { lang: "de" }, "Guten Tag!")), h("p", { className: "streak" }, h("b", null, streak), " ngày liên tiếp")),
       h("div", { className: "today" }, plan === null ? h(React.Fragment, null, h("p", null, "Lernplan"), h("h2", null, "Học theo kế hoạch của bạn"), h("p", null, "Chọn số buổi mỗi tuần và số ngày muốn học. App chia ngữ pháp và từ vựng thành từng buổi."), h("button", { type: "button", className: "btn", onClick: () => go("lernplan") }, "Tạo kế hoạch học"))
         : !plan.it ? h(React.Fragment, null, h("p", null, "Lernplan"), h("h2", null, "Bạn đã học xong toàn bộ plan"), h("button", { type: "button", className: "btn", onClick: () => go("lernplan") }, "Xem lại plan"))
-        : h(React.Fragment, null, h("p", null, plan.when), h("h2", null, "Buổi ", plan.no, " / ", plan.n), h("p", { lang: "de" }, plan.text), h("span", { className: "bar", role: "img", "aria-label": `Đã xong ${plan.done} trên ${plan.n} buổi` }, h("i", { style: { width: 100 * plan.done / plan.n + "%" } })), h("div", { className: "row" }, h("button", { type: "button", className: "btn", onClick: () => { location.hash = "lernplan/" + plan.it.i; } }, plan.future ? "Học trước" : "Vào học"), h("button", { type: "button", className: "btn ghost", onClick: () => go("lernplan") }, "Xem cả plan")))),
+        : h(React.Fragment, null, h("p", null, plan.when), h("h2", null, "Buổi ", plan.no, " / ", plan.n), h("p", null, plan.text), h("span", { className: "bar", role: "img", "aria-label": `Đã xong ${plan.done} trên ${plan.n} buổi` }, h("i", { style: { width: 100 * plan.done / plan.n + "%" } })), h("div", { className: "row" }, h("button", { type: "button", className: "btn", onClick: () => { location.hash = "lernplan/" + plan.it.i; } }, plan.future ? "Học trước" : "Vào học"), h("button", { type: "button", className: "btn ghost", onClick: () => go("lernplan") }, "Xem cả plan")))),
       h("h2", null, "Việc hôm nay"),
       h("ul", { className: "tasks" },
         h(Task, { ok: !S.due, name: "Ôn từ đến hạn", note: S.due ? `${fmt(S.due)} thẻ cần ôn` : n ? "Không còn thẻ nào đến hạn" : "Chưa có thẻ nào cần ôn", label: S.due ? "Ôn tập" : null, run: () => go("wiederholen") }),
@@ -1261,6 +1261,10 @@
     useEffect(() => {
       if (page !== "grammatik" && page !== "lernplan" || arg) window.scrollTo(0, 0);
     }, [page, ses, arg]);
+    // words of an older plan are sorted by theme, but never while a session is open or before the cloud copy is known
+    useEffect(() => {
+      if (!ses && !(page === "lernplan" && arg) && (store.ready || !store.uid)) Lernplan.upgrade();
+    }, [page, ses, arg, store.ready, store.uid, store.plan]);
     const go = (p, a = null) => {
       setArg(a);
       setSes(null);

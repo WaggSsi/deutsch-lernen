@@ -1,6 +1,6 @@
 /* Lernplan: splits grammar topics and flashcards into dated sessions.
    store.plan = { id, lv, none, wd, start, end, next, items } (null when there is no plan), saved and synced as one document.
-     study session: { i, d, t: [topic ids], u: [unit ids] }
+     study session: { i, d, t: [topic ids], u: [unit ids], h: [vocabulary themes], n: [part, parts], l: level }
      test session:  { i, d, x: 1, t, u }      covers the sessions since the previous test
    Cups are kept in store.fav as "lp:<plan>:<part>:<1..3>" = time reached, so two devices can only add cups, never lose them.
      parts: g:<topic>, w:<session>, x:<session> (grammar test), y:<session> (word test) */
@@ -20,33 +20,91 @@ window.LernplanCore = (function () {
   const nth = (from, wd, n) => { let d = from; for (let k = 0; k < 4000; k++, d = add(d, 1)) if (wd.includes(at(d).getDay()) && --n <= 0) return d; return d; };
   const thin = (L, n) => L.length <= n ? L : Array.from({ length: n }, (_, i) => L[Math.floor(i * L.length / n)]);
 
-  /* what a level choice contains, in learning order */
+  /* Vocabulary by theme. ORDER goes from close to everyday life to abstract, with related themes next to each other.
+     Words of the other themes (conjunctions, general verbs ...) and the verb structures are "extras": a few of them in every session. */
+  const ORDER = "person familie sprechen essen kochen einkauf kleidung farbe wohnen alltag zeit zahl ort verkehr reise land wetter natur tiere koerper gesundheit aussehen gefuehl freizeit feste kultur medien schule berufe arbeit amt geld denken wirtschaft staat".split(" ");
+  function themes(units, topics) {
+    const M = {}, all = {};
+    topics.forEach((t) => t.u.forEach((x) => { const id = x.id || x; (all[id] = all[id] || []).push(t.id); }));
+    units.forEach((u, o) => {
+      const L = all[u.id] || [], th = ORDER.find((x) => L.includes(x));
+      M[u.id] = { l: u.lvl || "", th, s: th || L[0] || u.kind, o, p: u.kind === "verb" ? u.sub : "" };
+    });
+    return M;
+  }
+  // shares n sessions out among the weights, one each at least, so that the fullest session stays as small as possible
+  const deal = (W, n) => { const c = W.map(() => 1); for (let k = W.length; k < n; k++) { let b = 0; W.forEach((w, i) => { if (w / c[i] > W[b] / c[b]) b = i; }); c[b]++; } return c; };
+  const pieces = (L, n) => Array.from({ length: n }, (_, k) => L.slice(Math.round(k * L.length / n), Math.round((k + 1) * L.length / n)));
+  // joins the smallest neighbours until every group is worth a session of its own
+  function join(G, n, min) {
+    G = G.slice();
+    while (G.length > 1) {
+      let b = 0;
+      for (let i = 1; i < G.length - 1; i++) if (G[i].u.length + G[i + 1].u.length < G[b].u.length + G[b + 1].u.length) b = i;
+      const s = G.findIndex((g) => g.u.length < min);
+      if (G.length <= n) { if (s < 0) break; b = !s ? 0 : s === G.length - 1 || G[s - 1].u.length <= G[s + 1].u.length ? s - 1 : s; }
+      G.splice(b, 2, { h: [...G[b].h, ...G[b + 1].h], u: [...G[b].u, ...G[b + 1].u] });
+    }
+    return G;
+  }
+  /* the words of n sessions: level by level, inside a level theme by theme */
+  function layout(ids, n, M) {
+    if (n < 1) return [];
+    const at = (id) => M[id] || { l: "", s: "", o: 0, p: "" }, out = [], free = ids.filter((id) => !at(id).l);
+    let lv = LEVELS.map((l) => ({ l: [l], u: ids.filter((id) => at(id).l === l) })).filter((x) => x.u.length);
+    if (lv.length > n) lv = [{ l: lv.flatMap((x) => x.l), u: lv.flatMap((x) => x.u) }];
+    const share = lv.length ? deal(lv.map((x) => x.u.length), n) : [];
+    lv.forEach((x, k) => {
+      const S = share[k], big = x.u.filter((id) => at(id).th), themed = big.length >= 3 * S, main = themed ? big : [], rest = themed ? x.u.filter((id) => !at(id).th) : x.u;
+      const by = ORDER.map((t) => ({ h: [t], u: main.filter((id) => at(id).th === t) })).filter((g) => g.u.length);
+      const G = join(by, S, .6 * main.length / S), c = deal(G.map((g) => g.u.length), S);
+      const R = G.length ? G.flatMap((g, i) => pieces(g.u, c[i]).map((u, j) => ({ u, h: g.h, n: [j + 1, c[i]], ...(x.l.length === 1 && { l: x.l[0] }) }))) : Array.from({ length: S }, () => ({ u: [] }));
+      // extras in runs of four of the same sort (verbs with the same preposition together), every sort spread over the level
+      const sort = {}; rest.forEach((id) => { (sort[at(id).s] = sort[at(id).s] || []).push(id); });
+      const E = Object.values(sort).flatMap((L) => { L.sort((a, b) => at(a).p.localeCompare(at(b).p) || at(a).o - at(b).o); return L.map((id, i) => [id, (Math.floor(i / 4) * 4 + 2) / Math.max(4, L.length)]); }).sort((a, b) => a[1] - b[1]).map((y) => y[0]);
+      const size = R.map((y) => y.u.length); // lighter sessions get more extras
+      for (let i = 0; i < E.length; i++) size[size.indexOf(Math.min(...size))]++;
+      let e = 0; R.forEach((y, i) => { const m = size[i] - y.u.length; out.push({ ...y, u: [...y.u, ...E.slice(e, e + m)] }); e += m; });
+    });
+    while (out.length < n) out.push({ u: [] });
+    // cards without a level: some kinds have no quiz question, so every kind is spread over the whole plan
+    const size = {}, pos = free.map((id) => (size[at(id).s] = (size[at(id).s] || 0) + 1) - 1);
+    const F = free.map((id, i) => [id, (pos[i] + .5) / size[at(id).s]]).sort((a, b) => a[1] - b[1]).map((y) => y[0]);
+    return out.map((y, i) => ({ ...y, u: [...y.u, ...F.slice(Math.floor(i * F.length / n), Math.floor((i + 1) * F.length / n))] }));
+  }
+  /* a plan from before the themes: untouched sessions keep their number, day and grammar and only get other words.
+     keep(it) = true leaves a session as it is; sessions with cups always stay. */
+  function byTheme(fav, plan, M, keep) {
+    const open = (it) => !state(fav, plan, it).begun && !(keep && keep(it)), S = plan.items.filter((it) => !it.x && open(it));
+    const W = layout(S.flatMap((it) => it.u), S.length, M);
+    let k = 0, since = [];
+    const items = plan.items.map((it) => {
+      if (it.x) { const r = open(it) ? { ...it, u: thin(since, 24) } : it; since = []; return r; }
+      const r = open(it) ? { i: it.i, d: it.d, t: it.t, ...W[k++] } : it;
+      since = [...since, ...r.u];
+      return r;
+    });
+    return { ...plan, items, v: 2 };
+  }
+
+  /* what a level choice contains */
   function content(lessons, units, lv, none, src) {
     // src: "v" verbs and structures, "w" word lists, otherwise both
     units = src === "v" ? units.filter((u) => !u.nw) : src === "w" ? units.filter((u) => u.wl) : units;
     const first = (t) => Math.min(...t.src.filter((n) => lv.includes(lessons.lessons[n - 1].lv)));
     const t = lessons.topics.filter((x) => x.lv.some((l) => lv.includes(l))).sort((a, b) => first(a) - first(b)).map((x) => x.id);
-    // level by level; inside a level the word list runs alongside the verbs and structures
-    const A = LEVELS.filter((l) => lv.includes(l)).flatMap((l) => {
-      const U = units.filter((u) => u.lvl === l), O = U.filter((u) => !u.nw), N = U.filter((u) => u.nw);
-      return [...O.map((u, i) => [u, (i + .5) / O.length]), ...N.map((u, i) => [u, (i + .5) / N.length])].sort((a, b) => a[1] - b[1]).map((x) => x[0]);
-    });
-    const B = none ? units.filter((u) => !u.lvl) : [];
-    // spread every kind of card over the whole plan; some kinds have no quiz question and must not end up in one session
-    const size = {}, pos = B.map((x) => (size[x.kind] = (size[x.kind] || 0) + 1) - 1), rank = (x, i) => pos[i];
-    const u = [...A.map((x, i) => [x.id, (i + .5) / A.length]), ...B.map((x, i) => [x.id, (rank(x, i) + .5) / size[x.kind]])].sort((a, b) => a[1] - b[1]).map((x) => x[0]);
+    const u = units.filter((x) => x.lvl ? lv.includes(x.lvl) : none).map((x) => x.id);
     return { t, u };
   }
-  function split(t, u, days, next, before) {
+  function split(t, u, days, next, M, before) {
     // no point in stretching the plan until almost nothing is left per day
-    const n = Math.min(days.length, sessionsFor(Math.max(1, t.length, Math.ceil(u.length / 8)))), S = study(n), items = [];
+    const n = Math.min(days.length, sessionsFor(Math.max(1, t.length, Math.ceil(u.length / 8)))), S = study(n), items = [], W = layout(u, S, M);
     let k = 0, since = before || { t: [], u: [] };
     for (let i = 0; i < n; i++) {
       const it = { i: next++, d: days[i] };
       if (isTest(i, n)) { Object.assign(it, { x: 1, t: since.t, u: thin(since.u, 24) }); since = { t: [], u: [] }; }
       else {
-        const cut = (L, f) => L.slice(f(k * L.length / S), f((k + 1) * L.length / S));
-        it.t = cut(t, Math.ceil); it.u = cut(u, Math.floor); k++;
+        it.t = t.slice(Math.ceil(k * t.length / S), Math.ceil((k + 1) * t.length / S)); Object.assign(it, W[k++]);
         since = { t: [...since.t, ...it.t], u: [...since.u, ...it.u] };
       }
       items.push(it);
@@ -78,7 +136,7 @@ window.LernplanCore = (function () {
     return { ...plan, items, end: last(items) < last(plan.items) ? last(items) : plan.end };
   }
   /* sessions with cups stay as they are; everything untouched is split again over the new days */
-  function again(fav, plan, today, end, wd) {
+  function again(fav, plan, today, end, wd, M) {
     const S = plan.items.map((it) => ({ it, s: state(fav, plan, it) }));
     const done = S.filter((x) => x.s.done).map((x) => x.it), begun = S.filter((x) => x.s.begun && !x.s.done).map((x) => x.it), rest = S.filter((x) => !x.s.begun).map((x) => x.it);
     const from = done.some((x) => x.d === today) ? add(today, 1) : today, days = dates(from, end, wd);
@@ -86,10 +144,10 @@ window.LernplanCore = (function () {
     const lastTest = !t.length && !u.length ? rest : [], kept = [...begun, ...lastTest].map((x, i) => ({ ...x, d: days[Math.min(i, days.length - 1)] }));
     const seen = [...done, ...begun], tail = seen.slice(seen.map((x) => !!x.x).lastIndexOf(true) + 1);
     const before = { t: tail.flatMap((x) => x.t), u: tail.flatMap((x) => x.u) }; // learned, but not tested yet
-    const free = days.slice(kept.length), more = t.length || u.length ? split(t, u, free, plan.next, before) : { items: [], next: plan.next };
+    const free = days.slice(kept.length), more = t.length || u.length ? split(t, u, free, plan.next, M, before) : { items: [], next: plan.next };
     return { ok: days.length > 0 && (free.length > 0 || !(t.length || u.length)), from, begun: kept.length, T: t.length, U: u.length, items: [...done, ...kept, ...more.items], next: more.next, fresh: more.items };
   }
-  return { LEVELS, at, str, add, gap, dates, study, comfy, nth, content, split, load, parts, cups, worth, state, doneOn, dated, again };
+  return { LEVELS, at, str, add, gap, dates, study, comfy, nth, ORDER, themes, layout, byTheme, content, split, load, parts, cups, worth, state, doneOn, dated, again };
 })();
 
 window.Lernplan = function (ui) {
@@ -103,6 +161,11 @@ window.Lernplan = function (ui) {
   const day = (s, o) => C.at(s).toLocaleDateString("vi-VN", o || { weekday: "short", day: "numeric", month: "numeric" });
   const month = (s) => { const [y, m] = s.split("-"); return `Tháng ${+m} năm ${y}`; };
   const topic = (id) => APP.L.topics.find((t) => t.id === id);
+  let map = null;
+  const M = () => map || (map = C.themes(APP.E.units, APP.T));
+  // "Đồ ăn, đồ uống (1/3)", or null for sessions without a theme
+  const theme = (it) => { const L = (it.h || []).map((id) => APP.T.find((t) => t.id === id)).filter(Boolean).map((t) => t.vi); return L.length ? L.slice(0, 3).join("; ") + (L.length > 3 ? ` và ${L.length - 3} chủ đề khác` : "") + (it.n && it.n[1] > 1 ? ` (${it.n[0]}/${it.n[1]})` : "") : null; };
+  const words = (it) => it.u.length ? theme(it) || it.u.length + " từ và cấu trúc" : null;
   const st = (it) => C.state(store.fav, store.plan, it), cup = (p) => C.cups(store.fav, store.plan, p);
   const real = () => C.dated(store.fav, store.plan, today());
   const view = { mode: "grid", y: 0 };
@@ -148,10 +211,10 @@ window.Lernplan = function (ui) {
     const c = useMemo(() => C.content(APP.L, APP.E.units, lv, none === "1" && src !== "w", src), [lv, none, src]);
     const any = c.t.length + c.u.length > 0, from = start || today();
     const best = wd.length && any ? C.gap(from, C.nth(from, wd, C.comfy(c.t.length, c.u.length))) + 1 : 30, n = len || best, to = C.add(from, n - 1);
-    const days = C.dates(from, to, wd), plan = any && days.length ? C.split(c.t, c.u, days, 1) : null, short = plan && plan.items.length < days.length;
-    const make = () => { save({ id: Date.now().toString(36), lv, none: none === "1", wd, start: from, end: short ? plan.items[plan.items.length - 1].d : to, next: plan.next, items: plan.items }); window.scrollTo(0, 0); cancel && cancel(); };
+    const days = C.dates(from, to, wd), plan = any && days.length ? C.split(c.t, c.u, days, 1, M()) : null, short = plan && plan.items.length < days.length;
+    const make = () => { save({ v: 2, id: Date.now().toString(36), lv, none: none === "1", wd, start: from, end: short ? plan.items[plan.items.length - 1].d : to, next: plan.next, items: plan.items }); window.scrollTo(0, 0); cancel && cancel(); };
     return h("section", { className: "page lpnew" }, h("h1", null, "Tạo Lernplan"),
-      h("p", { className: "lead" }, "Chọn trình độ, số buổi mỗi tuần và số ngày muốn học. App chia ngữ pháp và từ vựng thành từng buổi, cứ sáu buổi học có một buổi kiểm tra."),
+      h("p", { className: "lead" }, "Chọn trình độ, số buổi mỗi tuần và số ngày muốn học. App chia ngữ pháp và từ vựng thành từng buổi, mỗi buổi học từ theo một chủ đề, cứ sáu buổi học có một buổi kiểm tra."),
       h("div", { className: "fg" }, h("label", null, "Trình độ"), h(Chips, { opts: C.LEVELS.map((l) => [l, l]), val: lv, set: (x) => setLv(C.LEVELS.filter((l) => x.includes(l))) })),
       h("div", { className: "fg" }, h("label", null, "Phần từ vựng"), h(Chips, { multi: false, opts: [["a", "Tất cả"], ["w", "Từ vựng theo trình độ"], ["v", "Động từ và cấu trúc"]], val: src, set: setSrc })),
       src !== "w" && h("div", { className: "fg" }, h("label", null, "Thẻ không ghi cấp độ (chia đuôi, nhóm dễ nhầm, từ loại khác)"), h(Chips, { multi: false, opts: [["1", "Học cùng"], ["0", "Bỏ qua"]], val: none, set: setNone })),
@@ -165,9 +228,9 @@ window.Lernplan = function (ui) {
 
   function Again({ close }) {
     const [p] = useState(real), [wd, setWd] = useState(p.wd), [len, setLen] = useState(p.end > today() ? C.gap(today(), p.end) + 1 : null);
-    const probe = C.again(store.fav, p, today(), C.add(today(), 3), [0, 1, 2, 3, 4, 5, 6]);
+    const probe = C.again(store.fav, p, today(), C.add(today(), 3), [0, 1, 2, 3, 4, 5, 6], M());
     const best = wd.length ? C.gap(today(), C.nth(probe.from, wd, Math.max(1, probe.begun + (probe.T + probe.U ? C.comfy(probe.T, probe.U) : 0)))) + 1 : 30, n = len || best, to = C.add(today(), n - 1);
-    const r = C.again(store.fav, p, today(), to, wd), last = r.items.length ? r.items.reduce((a, x) => x.d > a ? x.d : a, "") : to, short = r.ok && C.dates(C.add(last, 1), to, wd).length > 0;
+    const r = C.again(store.fav, p, today(), to, wd, M()), last = r.items.length ? r.items.reduce((a, x) => x.d > a ? x.d : a, "") : to, short = r.ok && C.dates(C.add(last, 1), to, wd).length > 0;
     return h(Modal, { title: "Đổi lịch học", close },
       h("p", { className: "muted" }, "Các buổi đã học và số cúp được giữ nguyên. Phần chưa học được chia lại từ hôm nay."),
       h(Days, { wd, set: setWd }), h(Span, { n, set: setLen, best }),
@@ -203,9 +266,10 @@ window.Lernplan = function (ui) {
   }
   const End = ({ ok, n, again, done }) => { const w = C.worth(ok / n); return h("div", { className: "end gend" }, h("p", { className: "big" }, ok, "/", n, h("small", null, "câu đúng")), h("p", null, "Lần này được ", w, " cúp. ", w < 2 ? "Đúng từ 60% để được 2 cúp và hoàn thành phần này." : w < 3 ? "Đúng từ 90% để được 3 cúp." : "Bạn đạt số cúp cao nhất."), h("div", { className: "row" }, h("button", { type: "button", className: "btn" + (w > 1 ? " ghost" : ""), onClick: again }, "Làm lại"), h("button", { type: "button", className: "btn" + (w > 1 ? "" : " ghost"), onClick: done }, "Về buổi học"))); };
 
+  const count = (it) => { const n = it.h ? it.u.filter((id) => M()[id] && it.h.includes(M()[id].th)).length : 0, m = it.u.length - n; return n ? n + " từ theo chủ đề" + (m ? ", " + m + " từ và cấu trúc khác" : "") + (it.l ? " · " + it.l : "") : it.u.length + " từ và cấu trúc"; };
   const NAME = { w: "Từ vựng của buổi", x: "Kiểm tra ngữ pháp", y: "Kiểm tra từ vựng" };
   const title = (p) => p[0] === "g" ? topic(p.slice(2)).de : NAME[p[0]];
-  const note = (p, it) => p[0] === "g" ? topic(p.slice(2)).vi : p[0] === "w" ? it.u.length + " từ và cấu trúc" : p[0] === "x" ? "10 câu từ " + it.t.length + " chủ điểm vừa học" : "tối đa 15 câu về từ của các buổi trước";
+  const note = (p, it) => p[0] === "g" ? topic(p.slice(2)).vi : p[0] === "w" ? count(it) : p[0] === "x" ? "10 câu từ " + it.t.length + " chủ điểm vừa học" : "tối đa 15 câu về từ của các buổi trước";
 
   function Day({ it, go, start }) {
     useStore();
@@ -226,7 +290,7 @@ window.Lernplan = function (ui) {
     return h("section", { className: "page gtopic" }, h("div", { className: "gbar" }, h("button", { type: "button", className: "link", onClick: () => go("lernplan") }, "← Lernplan"), h(Cups, { n: s.got, max: s.max })),
       h("p", { className: "muted" }, day(it.d, { weekday: "long", day: "numeric", month: "numeric", year: "numeric" }), s.done && " · Đã hoàn thành"), h("h1", null, "Buổi ", no, it.x ? ": Kiểm tra" : ""),
       h("p", { className: "lead" }, s.done ? "Buổi này đã xong. Bạn vẫn làm lại được để lấy đủ cúp." : "Mỗi phần cần ít nhất 2 cúp (đúng từ 60%) để xong buổi học."),
-      h("ul", { className: "lpparts" }, C.parts(it).map((x) => h("li", { key: x, className: cup(x) >= 2 ? "ok" : "" }, h("div", null, h("b", { lang: x[0] === "g" ? "de" : "vi" }, title(x)), h("small", null, note(x, it))), h(Cups, { n: cup(x), max: 3 }),
+      h("ul", { className: "lpparts" }, C.parts(it).map((x) => h("li", { key: x, className: cup(x) >= 2 ? "ok" : "" }, h("div", null, h("b", { lang: x[0] === "g" ? "de" : "vi" }, x[0] === "w" && theme(it) ? "Từ vựng: " + theme(it) : title(x)), h("small", null, note(x, it))), h(Cups, { n: cup(x), max: 3 }),
         h("div", { className: "row" }, x[0] === "g" && h("button", { type: "button", className: "btn ghost", onClick: () => { location.hash = "grammatik/" + x.slice(2); } }, "Đọc bài"), x[0] === "w" && h("button", { type: "button", className: "btn ghost", onClick: learn }, "Học thẻ"),
           h("button", { type: "button", className: "btn" + (cup(x) >= 2 ? " ghost" : ""), onClick: () => setRun({ p: x, k: 0 }) }, "Kiểm tra lấy cúp"))))),
       due > 0 && h("p", null, "Ngoài ra có ", due, " thẻ cũ đến hạn ôn. ", h("button", { type: "button", className: "link", onClick: () => go("wiederholen") }, "Ôn ngay")),
@@ -241,7 +305,7 @@ window.Lernplan = function (ui) {
     const s = st(it), late = !s.done && it.d < today();
     return h("li", null, h("button", { type: "button", id: "lp-" + it.i, className: "lpt" + (s.done ? " done" : late ? " late" : "") + (now ? " now" : ""), onClick: () => { view.y = window.scrollY; location.hash = "lernplan/" + it.i; } },
       h("span", { className: "lph" }, h("b", null, "Buổi ", no, s.done ? " ✓" : ""), h(Cups, { n: s.got, max: s.max })),
-      it.x ? h("span", null, "Kiểm tra tổng hợp") : it.t.map((t) => h("span", { key: t, lang: "de" }, topic(t).de)), !it.x && it.u.length > 0 && h("span", null, it.u.length, " từ và cấu trúc"),
+      it.x ? h("span", null, "Kiểm tra tổng hợp") : it.t.map((t) => h("span", { key: t, lang: "de" }, topic(t).de)), !it.x && words(it) && h("span", { className: "lpth" }, words(it)),
       h("small", null, day(it.d), s.done ? " · Đã hoàn thành" : late ? " · Trễ" : it.d === today() ? " · Hôm nay" : s.begun ? " · Đang học" : "")));
   }
   function Month({ m, L, open }) {
@@ -266,7 +330,7 @@ window.Lernplan = function (ui) {
     const jump = () => { if (mode === "cal") return; const e = document.getElementById("lp-" + cur.i); if (e) e.scrollIntoView({ block: "center" }); };
     return h("section", { className: "page lp" }, h("div", { className: "lptop" }, h("h1", null, "Lernplan"), h("p", { className: "lead" }, p.lv.join(", "), ", ", p.wd.length, " buổi mỗi tuần, đến ", day(p.end, { day: "numeric", month: "numeric", year: "numeric" }))),
       h("aside", null,
-        h("div", { className: "lpnow" }, cur ? h(React.Fragment, null, h("p", null, h("b", null, cur.d > T ? "Hôm nay không còn buổi nào. Buổi tới: " + day(cur.d) : cur.d < T ? "Bạn còn buổi chưa xong từ " + day(cur.d) : "Buổi học hôm nay")), h("p", null, "Buổi ", no, ": ", cur.x ? "Kiểm tra tổng hợp" : [...cur.t.map((t) => topic(t).de), cur.u.length ? cur.u.length + " từ" : null].filter(Boolean).join(", ")), h("button", { type: "button", className: "btn", onClick: () => { view.y = window.scrollY; location.hash = "lernplan/" + cur.i; } }, cur.d > T ? "Học trước" : "Vào học")) : h("p", null, h("b", null, "Bạn đã học xong toàn bộ plan."))),
+        h("div", { className: "lpnow" }, cur ? h(React.Fragment, null, h("p", null, h("b", null, cur.d > T ? "Hôm nay không còn buổi nào. Buổi tới: " + day(cur.d) : cur.d < T ? "Bạn còn buổi chưa xong từ " + day(cur.d) : "Buổi học hôm nay")), h("p", null, "Buổi ", no, ": ", cur.x ? "Kiểm tra tổng hợp" : [...cur.t.map((t) => topic(t).de), words(cur)].filter(Boolean).join(" · ")), h("button", { type: "button", className: "btn", onClick: () => { view.y = window.scrollY; location.hash = "lernplan/" + cur.i; } }, cur.d > T ? "Học trước" : "Vào học")) : h("p", null, h("b", null, "Bạn đã học xong toàn bộ plan."))),
         h("div", { className: "lpstat" }, h("h2", null, "Tiến độ học", h("button", { type: "button", className: "link", onClick: () => setDlg("again"), disabled: !cur }, "Đổi lịch học")),
           h("p", null, "Số ngày còn lại", h("span", null, left, "/", all, " ngày")), h("p", null, "Số cúp đã đạt", h(Cups, { n: got, max })),
           h("span", { className: "bar", role: "img", "aria-label": `Đã xong ${done} trên ${n} buổi` }, h("b", { style: { width: pct(done, n) + "%" } })),
@@ -281,10 +345,16 @@ window.Lernplan = function (ui) {
 
   const Page = (props) => { useStore(); if (!store.plan) return h(Create, {}); const p = real(), it = props.focus && p.items.find((x) => String(x.i) === props.focus); return it ? h(Day, { key: p.id + it.i, it, ...props }) : h(Overview, { key: p.id, ...props }); };
   Page.award = award;
+  // once per plan; planT + 1, so a plan that was really changed on another device always wins
+  Page.upgrade = () => {
+    const p = store.plan; if (!p || p.v) return;
+    const cur = current(p), seen = cur && cur.u.some((id) => APP.E.cards.some((c) => c.u.id === id && store.P[c.id]));
+    store.plan = C.byTheme(store.fav, p, M(), (it) => seen && it === cur); store.planT = (store.planT || 0) + 1; store.touch("plan");
+  };
   Page.today = () => {
     if (!store.plan) return null;
     const p = real(), it = current(p), T = today(), done = p.items.filter((x) => st(x).done).length;
-    return !it ? { n: p.items.length, done } : { it, no: p.items.indexOf(it) + 1, n: p.items.length, done, future: it.d > T, when: it.d > T ? "Buổi tới: " + day(it.d) : it.d < T ? "Buổi chưa xong từ " + day(it.d) : "Buổi học hôm nay", text: it.x ? "Kiểm tra tổng hợp" : [...it.t.map((t) => topic(t).de), it.u.length ? it.u.length + " từ" : null].filter(Boolean).join(", ") };
+    return !it ? { n: p.items.length, done } : { it, no: p.items.indexOf(it) + 1, n: p.items.length, done, future: it.d > T, when: it.d > T ? "Buổi tới: " + day(it.d) : it.d < T ? "Buổi chưa xong từ " + day(it.d) : "Buổi học hôm nay", text: it.x ? "Kiểm tra tổng hợp" : [...it.t.map((t) => topic(t).de), words(it)].filter(Boolean).join(" · ") };
   };
   Page.now = () => { const c = store.plan && current(store.plan); return c ? String(c.i) : null; };
   return Page;
